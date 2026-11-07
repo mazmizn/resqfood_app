@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+import 'umkm_home_screen.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final controller = PageController();
+  int page = 0;
+
+  final slides = const [
+    (
+      image: 'assets/images/logo2.png',
+      title: 'Produce Just Enough,\nReduce Waste',
+      description:
+          'Get production recommendations based on demand\nto help prevent overproduction.'
+    ),
+    (
+      image: 'assets/images/logo1.png',
+      title: 'Rescue Food,\nCreate Impact',
+      description:
+          'Turn your surplus food into value for your business\nand your community.'
+    ),
+    (
+      image: 'assets/images/logo3.png',
+      title: 'Grow Your Business,\nResponsibly',
+      description:
+          'Manage your bakery operations while making a\npositive impact on the environment.'
+    ),
+  ];
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: controller,
+                itemCount: slides.length,
+                onPageChanged: (value) => setState(() => page = value),
+                itemBuilder: (_, index) {
+                  final item = slides[index];
+                  return Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 52, 20, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Center(
+                            child: Image.asset(item.image, height: 330),
+                          ),
+                        ),
+                        Text(item.title,
+                            style: const TextStyle(
+                                fontSize: 23, fontWeight: FontWeight.w500)),
+                        const SizedBox(height: 10),
+                        Text(item.description,
+                            style: const TextStyle(
+                                color: AppColors.pdfMuted, height: 1.45)),
+                        const SizedBox(height: 18),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            slides.length,
+                            (dot) => AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
+                              width: dot == page ? 26 : 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: dot == page
+                                    ? AppColors.pdfText
+                                    : AppColors.pdfBorder,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: _PdfButton(
+                label: page == slides.length - 1 ? 'Get Started' : 'Next',
+                onPressed: () {
+                  if (page == slides.length - 1) {
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                        builder: (_) => const UmkmLoginScreen()));
+                  } else {
+                    controller.nextPage(
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeOut,
+                    );
+                  }
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PdfButton extends StatelessWidget {
+  const _PdfButton({required this.label, required this.onPressed});
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: 48,
+        width: double.infinity,
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.pdfText,
+            foregroundColor: Colors.white,
+            shape: const StadiumBorder(),
+          ),
+          child: Text(label),
+        ),
+      );
+}
