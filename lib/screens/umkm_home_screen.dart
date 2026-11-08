@@ -2436,27 +2436,40 @@ class _ProfilePage extends StatelessWidget {
               _ProfileMenuItem(
                 icon: Icons.person_outline,
                 label: 'Personal Information',
-                onTap: () => _message(context, 'Personal Information'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const _PersonalInformationPage(),
+                  ),
+                ),
               ),
               _ProfileMenuItem(
                 icon: Icons.shopping_bag_outlined,
                 label: 'Shop Information',
-                onTap: () => _message(context, 'Shop Information'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const _ShopInformationPage(),
+                  ),
+                ),
               ),
               _ProfileMenuItem(
                 icon: Icons.phone_outlined,
                 label: 'Customer Service',
-                onTap: () => _message(context, 'Customer Service'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const _CustomerServicePage(),
+                  ),
+                ),
               ),
               _ProfileMenuItem(
                 icon: Icons.chat_bubble_outline,
                 label: 'FAQ',
-                onTap: () => _message(context, 'FAQ'),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const _FaqPage())),
               ),
               _ProfileMenuItem(
                 icon: Icons.logout,
                 label: 'Logout',
-                onTap: () => _message(context, 'Logout'),
+                onTap: () => _confirmLogout(context),
               ),
             ],
           ),
@@ -2464,6 +2477,440 @@ class _ProfilePage extends StatelessWidget {
       ],
     );
   }
+}
+
+void _confirmLogout(BuildContext context) {
+  showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Logout'),
+      content: const Text('Are you sure you want to logout?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            Navigator.of(dialogContext).pop();
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const UmkmLoginScreen()),
+              (route) => false,
+            );
+          },
+          style: FilledButton.styleFrom(backgroundColor: AppColors.pdfText),
+          child: const Text('Logout'),
+        ),
+      ],
+    ),
+  );
+}
+
+class _PersonalInformationPage extends StatefulWidget {
+  const _PersonalInformationPage();
+
+  @override
+  State<_PersonalInformationPage> createState() =>
+      _PersonalInformationPageState();
+}
+
+class _PersonalInformationPageState extends State<_PersonalInformationPage> {
+  final nameController = TextEditingController(text: 'Sweet Crumbs Owner');
+  final phoneController = TextEditingController(text: '0812 3456 7890');
+  final emailController = TextEditingController(text: 'sweetcrumbs@email.com');
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    emailController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _ProfileDetailPage(
+    title: 'Personal Information',
+    subtitle: 'Manage your personal account information.',
+    buttonLabel: 'Save Changes',
+    onButtonPressed: () {
+      _message(context, 'Personal information updated');
+      Navigator.of(context).pop();
+    },
+    children: [
+      _ProfileTextField(
+        label: 'Full Name',
+        controller: nameController,
+        hint: 'Enter your full name',
+      ),
+      _ProfileTextField(
+        label: 'Phone Number',
+        controller: phoneController,
+        hint: 'Enter your phone number',
+        keyboardType: TextInputType.phone,
+      ),
+      _ProfileTextField(
+        label: 'Email Address',
+        controller: emailController,
+        hint: 'Enter your email address',
+        keyboardType: TextInputType.emailAddress,
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton(
+        onPressed: () => _message(context, 'Change password'),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.pdfText,
+          minimumSize: const Size.fromHeight(48),
+          shape: const StadiumBorder(),
+        ),
+        child: const Text('Change Password'),
+      ),
+    ],
+  );
+}
+
+class _ShopInformationPage extends StatefulWidget {
+  const _ShopInformationPage();
+
+  @override
+  State<_ShopInformationPage> createState() => _ShopInformationPageState();
+}
+
+class _ShopInformationPageState extends State<_ShopInformationPage> {
+  final nameController = TextEditingController(text: 'Sweet Crumbs');
+  final descriptionController = TextEditingController(
+    text: 'A bakery that provides a variety of fresh pastries, breads and cakes every day at affordable prices.',
+  );
+  final addressController = TextEditingController(text: 'Bogor, Indonesia');
+  String category = 'Bakery & Pastry';
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    descriptionController.dispose();
+    addressController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _ProfileDetailPage(
+    title: 'Shop Information',
+    subtitle: 'Keep your store information accurate and up to date.',
+    buttonLabel: 'Save Changes',
+    onButtonPressed: () {
+      _message(context, 'Shop information updated');
+      Navigator.of(context).pop();
+    },
+    children: [
+      _ProfileTextField(
+        label: 'Business Name',
+        controller: nameController,
+        hint: 'Enter your business name',
+      ),
+      _ProfileTextField(
+        label: 'Description',
+        controller: descriptionController,
+        hint: 'Describe your shop',
+        maxLines: 4,
+      ),
+      _ProfileTextField(
+        label: 'Business Address',
+        controller: addressController,
+        hint: 'Enter your business address',
+      ),
+      const _PdfLabel('Food Category'),
+      const SizedBox(height: 8),
+      DropdownButtonFormField<String>(
+        initialValue: category,
+        items: const [
+          DropdownMenuItem(
+            value: 'Bakery & Pastry',
+            child: Text('Bakery & Pastry'),
+          ),
+          DropdownMenuItem(value: 'Restaurant', child: Text('Restaurant')),
+          DropdownMenuItem(value: 'Beverage', child: Text('Beverage')),
+        ],
+        onChanged: (value) => setState(() => category = value ?? category),
+      ),
+    ],
+  );
+}
+
+class _CustomerServicePage extends StatelessWidget {
+  const _CustomerServicePage();
+
+  @override
+  Widget build(BuildContext context) => _ProfileDetailPage(
+    title: 'Customer Service',
+    subtitle: 'We are here to help with your ResQFood account.',
+    children: [
+      const _SupportCard(
+        icon: Icons.support_agent,
+        title: 'ResQFood Support',
+        description: 'Get help with your account, products, or transactions.',
+      ),
+      const SizedBox(height: 16),
+      _SupportAction(
+        icon: Icons.chat_outlined,
+        title: 'Chat with Support',
+        subtitle: 'Usually replies within a few minutes',
+        onTap: () => _message(context, 'Support chat opened'),
+      ),
+      _SupportAction(
+        icon: Icons.email_outlined,
+        title: 'Email Support',
+        subtitle: 'resqfood@gmail.com',
+        onTap: () => _message(context, 'Email support selected'),
+      ),
+      _SupportAction(
+        icon: Icons.phone_outlined,
+        title: 'Call Support',
+        subtitle: '0812 3456 7890',
+        onTap: () => _message(context, 'Calling ResQFood Support'),
+      ),
+      const SizedBox(height: 16),
+      const Text(
+        'Support hours: Monday - Friday, 09:00 - 17:00',
+        style: TextStyle(color: AppColors.pdfMuted),
+      ),
+    ],
+  );
+}
+
+class _FaqPage extends StatelessWidget {
+  const _FaqPage();
+
+  static const faqs = [
+    (
+      'How do I add a new product?',
+      'Open the Production tab, choose View All, then select Add New Product.',
+    ),
+    (
+      'How do I start a production plan?',
+      'Open the Production tab and tap Start New Production. Complete the product, quantity, date, and time fields.',
+    ),
+    (
+      'How do I rescue surplus food?',
+      'Open the Rescue tab, tap Rescue or Start Rescue, then provide the pickup details and search for a community.',
+    ),
+    (
+      'How can I change my shop information?',
+      'Open Profile, select Shop Information, edit the fields, and tap Save Changes.',
+    ),
+    (
+      'What should I do if I forget my password?',
+      'Use Forgot password?? on the Login page and follow the phone verification and password reset steps.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) => _ProfileDetailPage(
+    title: 'FAQ',
+    subtitle: 'Find answers to common questions about ResQFood.',
+    children: [
+      ...faqs.map(
+        (faq) => Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            title: Text(faq.$1),
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  faq.$2,
+                  style: const TextStyle(
+                    color: AppColors.pdfMuted,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _ProfileDetailPage extends StatelessWidget {
+  const _ProfileDetailPage({
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    this.buttonLabel,
+    this.onButtonPressed,
+  });
+
+  final String title;
+  final String subtitle;
+  final List<Widget> children;
+  final String? buttonLabel;
+  final VoidCallback? onButtonPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                children: [
+                  IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.zero,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: AppColors.pdfMuted,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  ...children,
+                ],
+              ),
+            ),
+            if (buttonLabel != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                child: _PdfButton(
+                  label: buttonLabel!,
+                  onPressed: onButtonPressed!,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileTextField extends StatelessWidget {
+  const _ProfileTextField({
+    required this.label,
+    required this.controller,
+    required this.hint,
+    this.keyboardType,
+    this.maxLines = 1,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final String hint;
+  final TextInputType? keyboardType;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _PdfLabel(label),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          keyboardType: keyboardType,
+          maxLines: maxLines,
+          decoration: InputDecoration(hintText: hint),
+        ),
+      ],
+    ),
+  );
+}
+
+class _SupportCard extends StatelessWidget {
+  const _SupportCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  final IconData icon;
+  final String title;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      children: [
+        CircleAvatar(
+          radius: 25,
+          backgroundColor: AppColors.primary.withValues(alpha: .1),
+          child: Icon(icon, color: AppColors.primary),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(
+                description,
+                style: const TextStyle(color: AppColors.pdfMuted),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _SupportAction extends StatelessWidget {
+  const _SupportAction({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(top: 10),
+    elevation: 0,
+    color: Colors.white,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    child: ListTile(
+      onTap: onTap,
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 15),
+    ),
+  );
 }
 
 class _ProfileStat extends StatelessWidget {
