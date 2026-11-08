@@ -1171,6 +1171,429 @@ class _ProductionPage extends StatefulWidget {
 }
 
 class _ProductionPageState extends State<_ProductionPage> {
+  @override
+  Widget build(BuildContext context) => _ProductionDashboard(
+    onStartProduction: () => Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const _StartProductionPage())),
+    onViewAll: () =>
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const _AllProductsPage())),
+  );
+}
+
+class _ProductionProduct {
+  const _ProductionProduct({
+    required this.name,
+    required this.price,
+    required this.icon,
+    this.optimal = false,
+  });
+
+  final String name;
+  final String price;
+  final IconData icon;
+  final bool optimal;
+}
+
+const _productionProducts = [
+  _ProductionProduct(
+    name: 'Raspberry Danish',
+    price: 'Rp 20.000',
+    icon: Icons.bakery_dining_outlined,
+    optimal: true,
+  ),
+  _ProductionProduct(
+    name: 'Berry Swiss Roll',
+    price: 'Rp 18.000',
+    icon: Icons.cake_outlined,
+  ),
+  _ProductionProduct(
+    name: 'Apricot Danish',
+    price: 'Rp 15.000',
+    icon: Icons.bakery_dining,
+  ),
+  _ProductionProduct(
+    name: 'Danish Pastry',
+    price: 'Rp 18.000',
+    icon: Icons.cookie_outlined,
+  ),
+  _ProductionProduct(
+    name: 'Choco Croissant',
+    price: 'Rp 20.000',
+    icon: Icons.cake,
+  ),
+  _ProductionProduct(
+    name: 'Cherry Croissant',
+    price: 'Rp 20.000',
+    icon: Icons.bakery_dining_outlined,
+  ),
+];
+
+class _ProductionDashboard extends StatelessWidget {
+  const _ProductionDashboard({
+    required this.onStartProduction,
+    required this.onViewAll,
+  });
+
+  final VoidCallback onStartProduction;
+  final VoidCallback onViewAll;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(15, 18, 15, 100),
+      children: [
+        const Text(
+          'Monitor your pastry production',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 18),
+        _ProductionActionButton(
+          icon: Icons.add,
+          label: 'Start New Production',
+          onPressed: onStartProduction,
+        ),
+        const SizedBox(height: 22),
+        SizedBox(
+          height: 368,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: 3,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (_, index) {
+              final product = _productionProducts[index];
+              return _ProductionStatusCard(product: product);
+            },
+          ),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            const Text(
+              'Product',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: onViewAll,
+              child: const Text(
+                'View All',
+                style: TextStyle(color: AppColors.pdfMuted),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 4,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: .86,
+          ),
+          itemBuilder: (_, index) =>
+              _ProductTile(product: _productionProducts[index]),
+        ),
+      ],
+    );
+  }
+}
+
+class _ProductionStatusCard extends StatelessWidget {
+  const _ProductionStatusCard({required this.product});
+
+  final _ProductionProduct product;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 260,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  product.name,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (product.optimal)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE6FFF3),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Text(
+                    'Optimal',
+                    style: TextStyle(color: AppColors.success, fontSize: 12),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          const Text('20 pcs', style: TextStyle(color: AppColors.pdfMuted)),
+          Expanded(
+            child: Center(
+              child: Icon(product.icon, size: 130, color: AppColors.pdfOrange),
+            ),
+          ),
+          const Text(
+            'Production Life:',
+            style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+          ),
+          const SizedBox(height: 4),
+          const Text('1 days 4 hours left', style: TextStyle(fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProductTile extends StatelessWidget {
+  const _ProductTile({required this.product});
+
+  final _ProductionProduct product;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Center(
+              child: Icon(product.icon, size: 88, color: AppColors.pdfOrange),
+            ),
+          ),
+          Text(
+            product.name,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            product.price,
+            style: const TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProductionActionButton extends StatelessWidget {
+  const _ProductionActionButton({
+    required this.label,
+    required this.onPressed,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 48,
+      child: FilledButton.icon(
+        onPressed: onPressed,
+        icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 18),
+        label: Text(label),
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.pdfText,
+          foregroundColor: Colors.white,
+          shape: const StadiumBorder(),
+        ),
+      ),
+    );
+  }
+}
+
+class _AllProductsPage extends StatelessWidget {
+  const _AllProductsPage();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 100),
+                children: [
+                  IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.zero,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(height: 18),
+                  const Text(
+                    'All Product',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'View and manage all your products',
+                    style: TextStyle(color: AppColors.pdfMuted),
+                  ),
+                  const SizedBox(height: 22),
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: _productionProducts.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          childAspectRatio: .8,
+                        ),
+                    itemBuilder: (_, index) =>
+                        _ProductTile(product: _productionProducts[index]),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: _ProductionActionButton(
+                icon: Icons.add_box_outlined,
+                label: 'Add New Product',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const _AddProductPage()),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AddProductPage extends StatefulWidget {
+  const _AddProductPage();
+
+  @override
+  State<_AddProductPage> createState() => _AddProductPageState();
+}
+
+class _AddProductPageState extends State<_AddProductPage> {
+  final nameController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final priceController = TextEditingController();
+  String category = 'Select product category';
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    descriptionController.dispose();
+    priceController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _ProductionFormPage(
+      title: 'Add New Product',
+      subtitle: 'Add a pastry to your product list.',
+      button: 'Add Product',
+      onSubmit: () {
+        if (nameController.text.trim().isEmpty) {
+          _message(context, 'Masukkan nama produk');
+          return;
+        }
+        _message(context, 'Produk berhasil ditambahkan');
+        Navigator.of(context).pop();
+      },
+      children: [
+        const _PdfLabel('Product Image'),
+        const SizedBox(height: 8),
+        Container(
+          height: 140,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Center(
+            child: FilledButton.icon(
+              onPressed: () => _message(context, 'Pilih gambar produk'),
+              icon: const Icon(Icons.file_upload_outlined, size: 18),
+              label: const Text('Upload image'),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.pdfText,
+                shape: const StadiumBorder(),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        _WorkflowInput(
+          label: 'Product Name',
+          hint: 'Chocolate Croissant',
+          controller: nameController,
+        ),
+        _WorkflowDropdown(
+          label: 'Category',
+          value: category,
+          values: const ['Select product category', 'Pastry', 'Cake', 'Bread'],
+          onChanged: (value) => setState(() => category = value),
+        ),
+        _WorkflowInput(
+          label: 'Description',
+          hint: 'Describe your product ingredients, taste, and characteristics...',
+          maxLines: 3,
+          controller: descriptionController,
+        ),
+        _WorkflowInput(
+          label: 'Regular Price',
+          hint: '0',
+          suffix: 'Rp',
+          controller: priceController,
+        ),
+      ],
+    );
+  }
+}
+
+class _StartProductionPage extends StatefulWidget {
+  const _StartProductionPage();
+
+  @override
+  State<_StartProductionPage> createState() => _StartProductionPageState();
+}
+
+class _StartProductionPageState extends State<_StartProductionPage> {
   String product = 'Select product to produce';
   final quantity = TextEditingController();
 
@@ -1181,11 +1604,19 @@ class _ProductionPageState extends State<_ProductionPage> {
   }
 
   @override
-  Widget build(BuildContext context) => _WorkflowPage(
+  Widget build(BuildContext context) => _ProductionFormPage(
     title: 'Start New Production',
     subtitle: 'Record your production plan and monitor surplus risk\nbased on demand prediction.',
     button: 'Start Production',
-    onSubmit: () => _message(context, 'Production plan started'),
+    onSubmit: () {
+      if (product == 'Select product to produce' ||
+          quantity.text.trim().isEmpty) {
+        _message(context, 'Lengkapi produk dan jumlah produksi');
+        return;
+      }
+      _message(context, 'Production plan started');
+      Navigator.of(context).pop();
+    },
     children: [
       _WorkflowDropdown(
         label: 'Product to Produce',
@@ -1203,6 +1634,14 @@ class _ProductionPageState extends State<_ProductionPage> {
         suffix: 'pcs',
         controller: quantity,
       ),
+      if (product != 'Select product to produce')
+        const Padding(
+          padding: EdgeInsets.only(top: 0, bottom: 8),
+          child: Text(
+            'Recommended: 20 pcs',
+            style: TextStyle(color: AppColors.success, fontSize: 12),
+          ),
+        ),
       const _WorkflowInput(
         label: 'Production Date',
         hint: 'DD/MM/YYYY',
@@ -1213,13 +1652,75 @@ class _ProductionPageState extends State<_ProductionPage> {
         hint: '10:00 am',
         icon: Icons.schedule_outlined,
       ),
-      if (product != 'Select product to produce')
-        const Text(
-          'Recommended: 20 pcs',
-          style: TextStyle(color: AppColors.success, fontSize: 12),
-        ),
     ],
   );
+}
+
+class _ProductionFormPage extends StatelessWidget {
+  const _ProductionFormPage({
+    required this.title,
+    required this.subtitle,
+    required this.button,
+    required this.onSubmit,
+    required this.children,
+  });
+
+  final String title;
+  final String subtitle;
+  final String button;
+  final VoidCallback onSubmit;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                children: [
+                  IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.zero,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: AppColors.pdfMuted,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  ...children,
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: _ProductionActionButton(
+                label: button,
+                onPressed: onSubmit,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _RescuePage extends StatefulWidget {
