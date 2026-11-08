@@ -33,26 +33,39 @@ class RoleCard extends StatelessWidget {
                   color: AppColors.primary.withValues(alpha: .1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.storefront_outlined,
-                    color: AppColors.primary),
+                child: const Icon(
+                  Icons.storefront_outlined,
+                  color: AppColors.primary,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(role.title,
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(
+                      role.title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(role.subtitle,
-                        style: const TextStyle(
-                            color: AppColors.muted, fontSize: 12)),
+                    Text(
+                      role.subtitle,
+                      style: const TextStyle(
+                        color: AppColors.muted,
+                        fontSize: 12,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded,
-                  size: 16, color: AppColors.muted),
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: AppColors.muted,
+              ),
             ],
           ),
         ),
