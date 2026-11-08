@@ -545,12 +545,12 @@ class PolicyDetailScreen extends StatelessWidget {
           ),
           if (isPrivacyPolicy)
             const Text(
-              'ResQFood Support Team\nEmail: [Insert Official ResQFood Support Email]',
+              'ResQFood Support Team\nEmail: resqfood@gmail.com',
               style: TextStyle(height: 1.45),
             )
           else
             const Text(
-              'ResQFood Support Team\nEmail: [Insert Official ResQFood Support Email]',
+              'ResQFood Support Team\nEmail: resqfood@gmail.com',
               style: TextStyle(height: 1.45),
             ),
         ],
