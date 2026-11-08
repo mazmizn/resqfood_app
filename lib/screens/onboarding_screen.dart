@@ -16,22 +16,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final slides = const [
     (
+      image: 'assets/images/logo3.png',
+      title: 'Don\'t Let Good Food \nGo to Waste',
+      description: 'ResQFood helps reduce surplus products and prevent \nperfectly good food from ending up as waste.',
+    ),
+    (
       image: 'assets/images/logo2.png',
       title: 'Produce Just Enough,\nReduce Waste',
-      description:
-          'Get production recommendations based on demand\nto help prevent overproduction.'
+      description: 'Get production recommendations based on demand\nto help prevent overproduction.',
     ),
     (
       image: 'assets/images/logo1.png',
-      title: 'Rescue Food,\nCreate Impact',
-      description:
-          'Turn your surplus food into value for your business\nand your community.'
-    ),
-    (
-      image: 'assets/images/logo3.png',
-      title: 'Grow Your Business,\nResponsibly',
-      description:
-          'Manage your bakery operations while making a\npositive impact on the environment.'
+      title: 'Give Your Products a \nSecond Chance',
+      description: 'Sell, donate, or redistribute unsold products to people and organizations that can put them to good use.',
     ),
   ];
 
@@ -65,13 +62,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: Image.asset(item.image, height: 330),
                           ),
                         ),
-                        Text(item.title,
-                            style: const TextStyle(
-                                fontSize: 23, fontWeight: FontWeight.w500)),
+                        Text(
+                          item.title,
+                          style: const TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                         const SizedBox(height: 10),
-                        Text(item.description,
-                            style: const TextStyle(
-                                color: AppColors.pdfMuted, height: 1.45)),
+                        Text(
+                          item.description,
+                          style: const TextStyle(
+                            color: AppColors.pdfMuted,
+                            height: 1.45,
+                          ),
+                        ),
                         const SizedBox(height: 18),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -103,8 +108,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 label: page == slides.length - 1 ? 'Get Started' : 'Next',
                 onPressed: () {
                   if (page == slides.length - 1) {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (_) => const UmkmLoginScreen()));
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (_) => const UmkmLoginScreen(),
+                      ),
+                    );
                   } else {
                     controller.nextPage(
                       duration: const Duration(milliseconds: 250),
@@ -128,16 +136,16 @@ class _PdfButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 48,
-        width: double.infinity,
-        child: FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.pdfText,
-            foregroundColor: Colors.white,
-            shape: const StadiumBorder(),
-          ),
-          child: Text(label),
-        ),
-      );
+    height: 48,
+    width: double.infinity,
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.pdfText,
+        foregroundColor: Colors.white,
+        shape: const StadiumBorder(),
+      ),
+      child: Text(label),
+    ),
+  );
 }

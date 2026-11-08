@@ -12,6 +12,7 @@ class UmkmLoginScreen extends StatefulWidget {
 class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
+  bool rememberMe = false;
 
   @override
   void dispose() {
@@ -28,11 +29,15 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 72, 20, 24),
           children: [
-            const Text('Welcome back!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
+            const Text(
+              'Welcome back!',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 4),
-            const Text('Log in to your account to continue.',
-                style: TextStyle(color: AppColors.pdfMuted)),
+            const Text(
+              'Log in to your account to continue.',
+              style: TextStyle(color: AppColors.pdfMuted),
+            ),
             const SizedBox(height: 32),
             const _PdfLabel('Phone Number'),
             const SizedBox(height: 8),
@@ -55,22 +60,34 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
             const SizedBox(height: 16),
             Row(
               children: [
-                SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: Checkbox(
-                    value: false,
-                    onChanged: (_) {},
-                    side: const BorderSide(color: AppColors.pdfBorder),
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() => rememberMe = !rememberMe),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: Checkbox(
+                            value: rememberMe,
+                            onChanged: (value) =>
+                                setState(() => rememberMe = value ?? false),
+                            side: const BorderSide(color: AppColors.pdfBorder),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Text('Remember me'),
+                      ],
+                    ),
                   ),
                 ),
-                const SizedBox(width: 6),
-                const Text('Remember me'),
-                const Spacer(),
                 TextButton(
                   onPressed: () => _message(context, 'Fitur lupa password'),
-                  child: const Text('Forgot password??',
-                      style: TextStyle(color: AppColors.pdfText)),
+                  child: const Text(
+                    'Forgot password??',
+                    style: TextStyle(color: AppColors.pdfText),
+                  ),
                 ),
               ],
             ),
@@ -84,15 +101,18 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
             const SizedBox(height: 10),
             Center(
               child: TextButton(
-                onPressed: () => _message(context, 'Form pendaftaran'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                ),
                 child: const Text.rich(
                   TextSpan(
                     text: "Don't have an account? ",
                     style: TextStyle(color: AppColors.pdfText),
                     children: [
                       TextSpan(
-                          text: 'Sign Up',
-                          style: TextStyle(fontWeight: FontWeight.w700)),
+                        text: 'Sign Up',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
                     ],
                   ),
                 ),
@@ -104,6 +124,600 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
     );
   }
 }
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final fullNameController = TextEditingController();
+  final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+  final storeNameController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final addressController = TextEditingController();
+  final operationalHoursController = TextEditingController();
+
+  int step = 0;
+  bool showPassword = false;
+  bool showConfirmPassword = false;
+  bool agreedToPolicies = false;
+  String foodCategory = '';
+  String operationalHours = '';
+
+  @override
+  void dispose() {
+    fullNameController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    storeNameController.dispose();
+    descriptionController.dispose();
+    addressController.dispose();
+    operationalHoursController.dispose();
+    super.dispose();
+  }
+
+  void _continue() {
+    if (step == 0 &&
+        (fullNameController.text.trim().isEmpty ||
+            phoneController.text.trim().isEmpty ||
+            passwordController.text.isEmpty ||
+            confirmPasswordController.text.isEmpty)) {
+      _message(context, 'Lengkapi semua data pribadi terlebih dahulu');
+      return;
+    }
+    if (step == 0 &&
+        passwordController.text != confirmPasswordController.text) {
+      _message(context, 'Password dan konfirmasi password harus sama');
+      return;
+    }
+    if (step == 1 &&
+        (storeNameController.text.trim().isEmpty ||
+            descriptionController.text.trim().isEmpty ||
+            addressController.text.trim().isEmpty ||
+            foodCategory.isEmpty ||
+            operationalHours.isEmpty)) {
+      _message(context, 'Lengkapi semua informasi toko terlebih dahulu');
+      return;
+    }
+    if (step == 2) {
+      if (!agreedToPolicies) {
+        _message(context, 'Setujui Privacy Policy dan Terms & Conditions');
+        return;
+      }
+      _message(context, 'Registrasi berhasil');
+      Navigator.of(context).pop();
+      return;
+    }
+    setState(() => step++);
+  }
+
+  void _showLogin() => Navigator.of(context).pop();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                children: [
+                  IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.zero,
+                    onPressed: step == 0
+                        ? _showLogin
+                        : () => setState(() => step--),
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    'Step ${step + 1} of 3',
+                    style: const TextStyle(color: AppColors.pdfMuted),
+                  ),
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(
+                    value: (step + 1) / 3,
+                    minHeight: 4,
+                    backgroundColor: AppColors.pdfBorder,
+                    color: AppColors.pdfOrange,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  const SizedBox(height: 22),
+                  if (step == 0) _buildPersonalIdentity(),
+                  if (step == 1) _buildStoreInformation(),
+                  if (step == 2) _buildPolicies(),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: Column(
+                children: [
+                  _PdfButton(
+                    label: step == 2 ? 'I Agree & Sign Up' : 'Continue',
+                    onPressed: _continue,
+                  ),
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: _showLogin,
+                    child: const Text.rich(
+                      TextSpan(
+                        text: 'Already have an account? ',
+                        style: TextStyle(color: AppColors.pdfText),
+                        children: [
+                          TextSpan(
+                            text: 'Login',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPersonalIdentity() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Personal Identity',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Complete your personal information to create a shop owner account.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 24),
+        _registerField('Full Name', 'John Grisham', fullNameController),
+        _registerField(
+          'Phone Number',
+          '0812 3456 7890',
+          phoneController,
+          keyboardType: TextInputType.phone,
+        ),
+        _registerField(
+          'Password',
+          'Enter password',
+          passwordController,
+          obscureText: !showPassword,
+          suffixIcon: IconButton(
+            onPressed: () => setState(() => showPassword = !showPassword),
+            icon: Icon(
+              showPassword
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+            ),
+          ),
+        ),
+        _registerField(
+          'Confirm Password',
+          'Enter confirm password',
+          confirmPasswordController,
+          obscureText: !showConfirmPassword,
+          suffixIcon: IconButton(
+            onPressed: () =>
+                setState(() => showConfirmPassword = !showConfirmPassword),
+            icon: Icon(
+              showConfirmPassword
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStoreInformation() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Store Information',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Provide information about your store so customers can get to know and find your store.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 24),
+        _registerField('Store Name', 'Toko ResQFood', storeNameController),
+        _registerField(
+          'Description',
+          'Tell us briefly about your store...',
+          descriptionController,
+          maxLines: 3,
+        ),
+        _registerField('Address', 'Jl. Pajajaran No. 10', addressController),
+        const _PdfLabel('Food Category'),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          initialValue: foodCategory.isEmpty ? null : foodCategory,
+          hint: const Text('Select food category'),
+          items: const [
+            DropdownMenuItem(
+              value: 'Bakery & Pastry',
+              child: Text('Bakery & Pastry'),
+            ),
+            DropdownMenuItem(value: 'Restaurant', child: Text('Restaurant')),
+            DropdownMenuItem(value: 'Beverage', child: Text('Beverage')),
+          ],
+          onChanged: (value) => setState(() => foodCategory = value ?? ''),
+        ),
+        const SizedBox(height: 16),
+        const _PdfLabel('Operational Hours'),
+        const SizedBox(height: 8),
+        TextFormField(
+          readOnly: true,
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: const TimeOfDay(hour: 9, minute: 0),
+            );
+            if (picked != null && mounted) {
+              setState(() {
+                operationalHours = picked.format(context);
+                operationalHoursController.text = operationalHours;
+              });
+            }
+          },
+          controller: operationalHoursController,
+          decoration: const InputDecoration(
+            hintText: '09:00 - 20:00',
+            suffixIcon: Icon(Icons.access_time_outlined),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPolicies() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Policies & Consent',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'This Privacy Policy explains how we collect, use, store, and protect your information.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 24),
+        const Text(
+          'Last Updated: 10/08/2026',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 22),
+        _policySection(
+          'Privacy Policy',
+          'ResQFood does not sell your personal data. Some information, such as store and product details, may be shown to other users when needed for app features. Private information will not be publicly displayed unless necessary.',
+        ),
+        const SizedBox(height: 22),
+        _policySection(
+          'Terms & Conditions',
+          'Store owners are responsible for providing food that matches the listed information. Users should check the food before consuming it. Do not consume food if it appears unsafe, damaged, spoiled, or unusual.',
+        ),
+        const SizedBox(height: 18),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Checkbox(
+              value: agreedToPolicies,
+              onChanged: (value) =>
+                  setState(() => agreedToPolicies = value ?? false),
+              fillColor: WidgetStateProperty.resolveWith(
+                (states) => states.contains(WidgetState.selected)
+                    ? AppColors.pdfText
+                    : Colors.white,
+              ),
+              side: const BorderSide(color: AppColors.pdfBorder),
+            ),
+            const Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(top: 11),
+                child: Text(
+                  "I have read and agree to ResQFood's Privacy Policy and Terms & Conditions.",
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _policySection(String title, String description) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+        const SizedBox(height: 8),
+        Text(
+          description,
+          style: const TextStyle(color: AppColors.pdfMuted, height: 1.4),
+        ),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => PolicyDetailScreen(documentTitle: title),
+            ),
+          ),
+          child: const Row(
+            children: [
+              Text('Read more', style: TextStyle(fontWeight: FontWeight.w600)),
+              Spacer(),
+              Icon(Icons.arrow_forward, size: 20),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _registerField(
+    String label,
+    String hint,
+    TextEditingController controller, {
+    TextInputType? keyboardType,
+    bool obscureText = false,
+    int maxLines = 1,
+    Widget? suffixIcon,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _PdfLabel(label),
+          const SizedBox(height: 8),
+          TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            obscureText: obscureText,
+            maxLines: obscureText ? 1 : maxLines,
+            decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PolicyDetailScreen extends StatelessWidget {
+  const PolicyDetailScreen({required this.documentTitle, super.key});
+
+  final String documentTitle;
+
+  bool get isPrivacyPolicy => documentTitle == 'Privacy Policy';
+
+  @override
+  Widget build(BuildContext context) {
+    final sections = isPrivacyPolicy
+        ? _privacyPolicySections
+        : _termsAndConditionsSections;
+
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.pdfBackground,
+        surfaceTintColor: Colors.transparent,
+        title: Text(documentTitle),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          Text(
+            'For UMKM / Store Owners',
+            style: const TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Last Updated: November 8, 2026',
+            style: TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 24),
+          ...sections.map(
+            (section) => Padding(
+              padding: const EdgeInsets.only(bottom: 22),
+              child: _PolicyDetailSection(section: section),
+            ),
+          ),
+          if (isPrivacyPolicy)
+            const Text(
+              'ResQFood Support Team\nEmail: [Insert Official ResQFood Support Email]',
+              style: TextStyle(height: 1.45),
+            )
+          else
+            const Text(
+              'ResQFood Support Team\nEmail: [Insert Official ResQFood Support Email]',
+              style: TextStyle(height: 1.45),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PolicyDetailSection extends StatelessWidget {
+  const _PolicyDetailSection({required this.section});
+
+  final _PolicySectionData section;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          section.title,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        ...section.paragraphs.map(
+          (paragraph) => Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              paragraph,
+              style: const TextStyle(color: AppColors.pdfMuted, height: 1.45),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PolicySectionData {
+  const _PolicySectionData(this.title, this.paragraphs);
+
+  final String title;
+  final List<String> paragraphs;
+}
+
+const _privacyPolicySections = [
+  _PolicySectionData('1. Introduction', [
+    'ResQFood is a digital platform designed to help Micro, Small, and Medium Enterprises (MSMEs/UMKM) manage food surplus, reduce food waste, and connect with customers who are interested in purchasing surplus food products.',
+    'This Privacy Policy explains how ResQFood collects, uses, stores, processes, and protects your personal and business information when you register and use the platform as a Store Owner.',
+    'By creating an UMKM account, you acknowledge that you have read and understood this Privacy Policy.',
+  ]),
+  _PolicySectionData('2. Information We Collect', [
+    'Personal Information\n• Full name of the store owner or account administrator.\n• Email address and phone number.\n• Login credentials and account authentication information.',
+    'Business Information\n• Store or business name.\n• Business address and location.\n• Business category and description.\n• Store profile picture, logo, and other business-related information.\n• Business identification or supporting documents, if requested.',
+    'Operational Information\n• Daily production and sales records.\n• Product inventory and stock availability.\n• Product names, descriptions, quantities, and prices.\n• Food surplus records and product expiration information.\n• Production recommendations and operational history.',
+    'Technical Information\n• Device type and operating system.\n• Application usage and activity logs.\n• Technical diagnostics and error reports.',
+  ]),
+  _PolicySectionData('3. How We Use Your Information', [
+    'ResQFood uses collected information for the following purposes:\n• To create, verify, and manage your UMKM account.\n• To display your store profile and available products to customers.\n• To manage product listings, food surplus, and inventory.\n• To record production, sales, and operational activities.\n• To provide production recommendations based on available business data.\n• To improve food surplus management and reduce food waste.\n• To communicate important account updates and platform notifications.\n• To maintain application security and prevent fraudulent activities.\n• To improve the overall performance and functionality of ResQFood.',
+  ]),
+  _PolicySectionData('4. Information Sharing and Disclosure', [
+    'ResQFood does not sell your personal data to third parties.',
+    'With Customers: Your public store information, product listings, prices, product descriptions, and store location may be displayed to customers to support product discovery and transactions.',
+    'With Platform Service Providers: We may share necessary information with trusted third-party service providers that support application hosting, database management, analytics, authentication, and other technical operations.',
+    'For Legal Purposes: We may disclose relevant information when required by applicable laws, regulations, legal processes, or authorized government requests.',
+    'With Your Permission: Information may be shared for other purposes when you have provided the necessary consent.',
+    'Private operational records and account credentials are not intended to be publicly displayed.',
+  ]),
+  _PolicySectionData('5. Data Storage and Security', [
+    'ResQFood applies reasonable technical and organizational measures to protect your information against unauthorized access, alteration, disclosure, loss, or misuse.',
+    'These measures may include:\n• Secure account authentication.\n• Access restrictions for sensitive information.\n• Secure data transmission and storage practices.\n• Monitoring and maintenance of application systems.',
+    'However, no electronic system or internet transmission can be guaranteed to be completely secure.',
+  ]),
+  _PolicySectionData('6. Data Retention', [
+    'We retain your information for as long as necessary to provide our services, maintain operational records, fulfill legitimate business purposes, and comply with applicable legal obligations.',
+    'When information is no longer required, we will take reasonable steps to delete, anonymize, or securely dispose of it in accordance with applicable regulations.',
+  ]),
+  _PolicySectionData('7. Your Privacy Rights', [
+    'As a ResQFood user, you have the right to:\n• Access and review your personal information.\n• Request corrections to inaccurate or incomplete information.\n• Update your business profile and account details.\n• Request the deletion of personal information, subject to applicable legal requirements.\n• Withdraw consent where processing is based on consent.\n• Request information about how your personal data is processed.\n• Submit complaints regarding the handling of your personal information.',
+    'To exercise these rights, you may contact the ResQFood support team.',
+  ]),
+  _PolicySectionData('8. Account and Data Responsibility', [
+    'You are responsible for maintaining the confidentiality of your login credentials and ensuring that information submitted through your account is accurate and up to date.',
+    'If you suspect unauthorized access to your account, you should notify the ResQFood team as soon as possible. You should not share your account credentials with unauthorized individuals.',
+  ]),
+  _PolicySectionData('9. Changes to This Privacy Policy', [
+    'ResQFood may update this Privacy Policy from time to time to reflect changes in platform functionality, operational practices, or applicable regulations.',
+    'Any significant changes will be communicated through the application or other appropriate communication channels.',
+    'Continued use of ResQFood after the updated policy becomes effective will be subject to the revised terms, with consent obtained again where required by law.',
+  ]),
+  _PolicySectionData('10. Contact Us', [
+    'If you have questions, concerns, or requests regarding this Privacy Policy or your personal information, please contact:',
+  ]),
+];
+
+const _termsAndConditionsSections = [
+  _PolicySectionData('1. Introduction', [
+    'Welcome to ResQFood. These Terms & Conditions govern your access to and use of ResQFood as an UMKM Store Owner.',
+    'ResQFood provides a digital platform that helps businesses manage food production, inventory, sales, and surplus food products while connecting businesses with customers and supporting efforts to reduce food waste.',
+    'By registering and using ResQFood, you agree to comply with these Terms & Conditions.',
+  ]),
+  _PolicySectionData('2. Account Registration', [
+    'To use ResQFood as a Store Owner, you must:\n• Provide accurate and complete registration information.\n• Use a valid email address and active phone number.\n• Provide truthful business information.\n• Maintain the confidentiality of your account credentials.\n• Keep your account information updated.\n• Use the platform only for legitimate business purposes.',
+    'You are responsible for all activities conducted through your account. ResQFood reserves the right to restrict, suspend, or terminate accounts that contain false information or violate these Terms & Conditions.',
+  ]),
+  _PolicySectionData('3. Store Owner Responsibilities', [
+    'As an UMKM Store Owner, you are responsible for:\n• Ensuring that your store information is accurate and up to date.\n• Providing clear and truthful product descriptions.\n• Maintaining accurate inventory and product availability.\n• Recording production and sales information correctly.\n• Updating product listings when stock or availability changes.\n• Responding appropriately to customer inquiries and orders.\n• Complying with applicable business, food safety, and consumer protection regulations.',
+    'You must not use ResQFood to distribute misleading information, fraudulent listings, or products that violate applicable laws.',
+  ]),
+  _PolicySectionData('4. Product Information and Food Safety', [
+    'Store Owners are fully responsible for the accuracy and safety of the food products they list on ResQFood.',
+    'You must ensure that:\n• All listed products are safe and suitable for consumption.\n• Products are stored and handled under appropriate conditions.\n• Product descriptions accurately reflect the actual condition of the food.\n• Ingredients and relevant allergen information are disclosed where applicable.\n• Production dates, expiration dates, and consumption recommendations are accurate where applicable.\n• Products that are spoiled, contaminated, damaged, or otherwise unsafe are not offered for sale.\n• Any applicable food safety and labeling requirements are followed.',
+    'Food surplus products must remain suitable for consumption and must never be listed solely because they are nearing expiration if their safety or quality can no longer be guaranteed. ResQFood encourages responsible food surplus management but does not authorize the sale of unsafe or unsuitable food.',
+  ]),
+  _PolicySectionData('5. Production and Inventory Management', [
+    'ResQFood may provide features that allow Store Owners to record production, monitor inventory, manage sales, and track food surplus.',
+    'You acknowledge that:\n• Operational records should reflect actual business activities.\n• Inventory quantities must be updated regularly.\n• Production and sales data should be entered accurately.\n• You are responsible for reviewing and correcting inaccurate records.\n• Historical operational data may be used to support business insights and production recommendations.',
+    'You remain responsible for business decisions made using the information available in the application.',
+  ]),
+  _PolicySectionData('6. Production Recommendations', [
+    'ResQFood may provide production recommendations based on available operational data, sales history, inventory information, and other relevant factors. These recommendations are intended to assist business planning and reduce potential food surplus.',
+    'Recommendations are provided as decision-support information and are not guaranteed to produce accurate sales forecasts or business outcomes. Actual production decisions remain the responsibility of the Store Owner.',
+    'Store Owners should consider market conditions, ingredient availability, customer demand, and other relevant factors before implementing recommendations. ResQFood is not responsible for business losses resulting solely from decisions made based on automated recommendations without appropriate independent consideration.',
+  ]),
+  _PolicySectionData('7. Product Listings and Transactions', [
+    'Store Owners are responsible for ensuring that all products listed on ResQFood are available and accurately described.',
+    'When participating in transactions through the platform, you agree to:\n• Honor the product information and prices displayed at the time of the transaction.\n• Provide products that match the descriptions and conditions presented.\n• Follow the applicable order confirmation and fulfillment procedures.\n• Communicate relevant product or availability changes to customers.\n• Handle customer complaints and transaction issues fairly and responsibly.',
+    'Any applicable payment, pickup, delivery, cancellation, or refund procedures will follow the specific policies and features provided by ResQFood.',
+  ]),
+  _PolicySectionData('8. Prohibited Activities', [
+    'Store Owners must not:\n• Upload false, misleading, or deceptive business information.\n• Offer expired, spoiled, contaminated, or unsafe food products.\n• Manipulate product prices or inventory information to mislead customers.\n• Use ResQFood for illegal business activities.\n• Access or attempt to access another user’s account without authorization.\n• Misuse customer information or disclose it without a valid purpose or legal basis.\n• Upload malicious files or attempt to disrupt platform operations.\n• Use the platform to distribute unauthorized or harmful content.',
+    'Violations may result in warnings, listing removal, account suspension, or permanent account termination.',
+  ]),
+  _PolicySectionData('9. Platform Availability and Limitations', [
+    'ResQFood aims to provide reliable access to its services. However, temporary interruptions may occur due to scheduled maintenance, technical issues or system failures, internet connectivity problems, third-party service disruptions, security incidents, or circumstances beyond our reasonable control.',
+    'ResQFood may modify, update, or discontinue certain features to improve the platform or maintain service quality. Where reasonably possible, important changes will be communicated to users.',
+  ]),
+  _PolicySectionData('10. Intellectual Property', [
+    'All ResQFood platform elements, including its branding, logos, interface designs, application content, and software components, are protected by applicable intellectual property laws.',
+    'You may not copy, modify, distribute, or commercially exploit ResQFood’s intellectual property without prior authorization.',
+    'Store Owners retain their rights to the original business content, product photographs, and information they upload. By submitting such content, you grant ResQFood permission to use, display, and process it as necessary to operate, maintain, and promote relevant platform services.',
+    'You must ensure that any content you upload does not infringe the rights of other parties.',
+  ]),
+  _PolicySectionData('11. Account Suspension and Termination', [
+    'ResQFood may restrict, suspend, or terminate an account if the Store Owner violates these Terms & Conditions, uses the account for fraudulent or unlawful activities, repeatedly provides inaccurate or misleading information, lists unsafe or prohibited products, or creates security risks or harm to other users.',
+    'Store Owners may request account deactivation or deletion through the available account settings or by contacting ResQFood support. Certain records may be retained where required by applicable laws or necessary to resolve outstanding transactions and disputes.',
+  ]),
+  _PolicySectionData('12. Limitation of Responsibility', [
+    'ResQFood operates as a digital platform to support UMKM operations and facilitate connections between Store Owners and customers.',
+    'Unless expressly stated otherwise, ResQFood does not manufacture, prepare, package, or directly inspect every food product listed by Store Owners.',
+    'Store Owners remain responsible for their business operations, product quality, food safety, and compliance with applicable regulations.',
+    'Nothing in these Terms & Conditions is intended to exclude or limit any rights or responsibilities that cannot legally be excluded or limited under applicable law.',
+  ]),
+  _PolicySectionData('13. Dispute Resolution', [
+    'Any disputes arising from the use of ResQFood should initially be addressed through good-faith communication between the relevant parties.',
+    'If a resolution cannot be reached, the dispute may be handled through the applicable dispute resolution mechanisms under Indonesian law. These Terms & Conditions are governed by the laws of the Republic of Indonesia.',
+  ]),
+  _PolicySectionData('14. Changes to These Terms & Conditions', [
+    'ResQFood reserves the right to revise these Terms & Conditions when necessary to reflect changes in platform features, business operations, or applicable regulations.',
+    'Users will be informed of significant changes through the application or other appropriate communication channels. Where required, users may be asked to review and accept the revised Terms & Conditions before continuing to use certain services.',
+  ]),
+  _PolicySectionData('15. Contact Information', [
+    'For questions, complaints, or assistance regarding these Terms & Conditions, please contact:',
+  ]),
+  _PolicySectionData('Agreement', [
+    'By selecting "I Agree & Sign Up", you confirm that you have read and understood the ResQFood Privacy Policy and agree to comply with the Terms & Conditions applicable to UMKM Store Owners.',
+  ]),
+];
 
 class UmkmHomeScreen extends StatefulWidget {
   const UmkmHomeScreen({super.key});
@@ -152,19 +766,25 @@ class _DashboardPage extends StatelessWidget {
             const CircleAvatar(
               radius: 21,
               backgroundColor: Colors.white,
-              child: Icon(Icons.bakery_dining_outlined,
-                  color: AppColors.pdfOrange, size: 24),
+              child: Icon(
+                Icons.bakery_dining_outlined,
+                color: AppColors.pdfOrange,
+                size: 24,
+              ),
             ),
             const SizedBox(width: 10),
             const Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sweet Crumbs',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
-                  Text('Bogor, Indonesia',
-                      style: TextStyle(
-                          color: AppColors.pdfMuted, fontSize: 12)),
+                  Text(
+                    'Sweet Crumbs',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  Text(
+                    'Bogor, Indonesia',
+                    style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+                  ),
                 ],
               ),
             ),
@@ -177,10 +797,14 @@ class _DashboardPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 24),
-        const Text('Good afternoon!',
-            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500)),
-        const Text('Here’s today’s bakery update.',
-            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500)),
+        const Text(
+          'Good afternoon!',
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500),
+        ),
+        const Text(
+          'Here’s today’s bakery update.',
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 18),
         Row(
           children: [
@@ -200,30 +824,39 @@ class _DashboardPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 22),
-        const _DashboardHeader(title: "Today's Overview", action: 'View Detail'),
+        const _DashboardHeader(
+          title: "Today's Overview",
+          action: 'View Detail',
+        ),
         const SizedBox(height: 10),
         const Row(
           children: [
             Expanded(
-                child: _OverviewCard(
-                    icon: Icons.bar_chart_rounded,
-                    value: '65 pcs',
-                    label: 'Produced',
-                    color: Color(0xFFE6F0FF))),
+              child: _OverviewCard(
+                icon: Icons.bar_chart_rounded,
+                value: '65 pcs',
+                label: 'Produced',
+                color: Color(0xFFE6F0FF),
+              ),
+            ),
             SizedBox(width: 8),
             Expanded(
-                child: _OverviewCard(
-                    icon: Icons.shopping_cart_outlined,
-                    value: '53 pcs',
-                    label: 'Sold',
-                    color: Color(0xFFE4FAF1))),
+              child: _OverviewCard(
+                icon: Icons.shopping_cart_outlined,
+                value: '53 pcs',
+                label: 'Sold',
+                color: Color(0xFFE4FAF1),
+              ),
+            ),
             SizedBox(width: 8),
             Expanded(
-                child: _OverviewCard(
-                    icon: Icons.receipt_long_outlined,
-                    value: '12 pcs',
-                    label: 'Remaining',
-                    color: Color(0xFFFFEEE8))),
+              child: _OverviewCard(
+                icon: Icons.receipt_long_outlined,
+                value: '12 pcs',
+                label: 'Remaining',
+                color: Color(0xFFFFEEE8),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 20),
@@ -278,30 +911,44 @@ class _ProductionPageState extends State<_ProductionPage> {
 
   @override
   Widget build(BuildContext context) => _WorkflowPage(
-        title: 'Start New Production',
-        subtitle:
-            'Record your production plan and monitor surplus risk\nbased on demand prediction.',
-        button: 'Start Production',
-        onSubmit: () => _message(context, 'Production plan started'),
-        children: [
-          _WorkflowDropdown(
-            label: 'Product to Produce',
-            value: product,
-            values: const ['Select product to produce', 'Raspberry Danish', 'Choco Croissant'],
-            onChanged: (value) => setState(() => product = value),
-          ),
-          _WorkflowInput(
-              label: 'Production Quantity',
-              hint: '0',
-              suffix: 'pcs',
-              controller: quantity),
-          const _WorkflowInput(label: 'Production Date', hint: 'DD/MM/YYYY', icon: Icons.calendar_today_outlined),
-          const _WorkflowInput(label: 'Production Time', hint: '10:00 am', icon: Icons.schedule_outlined),
-          if (product != 'Select product to produce')
-            const Text('Recommended: 20 pcs',
-                style: TextStyle(color: AppColors.success, fontSize: 12)),
+    title: 'Start New Production',
+    subtitle: 'Record your production plan and monitor surplus risk\nbased on demand prediction.',
+    button: 'Start Production',
+    onSubmit: () => _message(context, 'Production plan started'),
+    children: [
+      _WorkflowDropdown(
+        label: 'Product to Produce',
+        value: product,
+        values: const [
+          'Select product to produce',
+          'Raspberry Danish',
+          'Choco Croissant',
         ],
-      );
+        onChanged: (value) => setState(() => product = value),
+      ),
+      _WorkflowInput(
+        label: 'Production Quantity',
+        hint: '0',
+        suffix: 'pcs',
+        controller: quantity,
+      ),
+      const _WorkflowInput(
+        label: 'Production Date',
+        hint: 'DD/MM/YYYY',
+        icon: Icons.calendar_today_outlined,
+      ),
+      const _WorkflowInput(
+        label: 'Production Time',
+        hint: '10:00 am',
+        icon: Icons.schedule_outlined,
+      ),
+      if (product != 'Select product to produce')
+        const Text(
+          'Recommended: 20 pcs',
+          style: TextStyle(color: AppColors.success, fontSize: 12),
+        ),
+    ],
+  );
 }
 
 class _RescuePage extends StatefulWidget {
@@ -317,29 +964,40 @@ class _RescuePageState extends State<_RescuePage> {
 
   @override
   Widget build(BuildContext context) => _WorkflowPage(
-        title: 'Start Rescue',
-        subtitle:
-            'Provide details about your surplus products and\nchoose their next destination.',
-        button: 'Find a Community',
-        onSubmit: () => _message(context, 'Searching for a community'),
-        children: [
-          _WorkflowDropdown(
-            label: 'Product Name',
-            value: product,
-            values: const ['Choco Croissant', 'Raspberry Danish'],
-            onChanged: (value) => setState(() => product = value),
-          ),
-          const _WorkflowInput(label: 'Quantity', hint: '5', suffix: 'pcs'),
-          _WorkflowDropdown(
-            label: 'Pickup Method',
-            value: pickup,
-            values: const ['Select pickup method', 'Self Pickup', 'Community Pickup'],
-            onChanged: (value) => setState(() => pickup = value),
-          ),
-          const _WorkflowInput(label: 'Pickup Deadline', hint: '10:00 am', icon: Icons.schedule_outlined),
-          const _WorkflowInput(label: 'Notes (Optional)', hint: 'Add any additional notes...', maxLines: 3),
+    title: 'Start Rescue',
+    subtitle: 'Provide details about your surplus products and\nchoose their next destination.',
+    button: 'Find a Community',
+    onSubmit: () => _message(context, 'Searching for a community'),
+    children: [
+      _WorkflowDropdown(
+        label: 'Product Name',
+        value: product,
+        values: const ['Choco Croissant', 'Raspberry Danish'],
+        onChanged: (value) => setState(() => product = value),
+      ),
+      const _WorkflowInput(label: 'Quantity', hint: '5', suffix: 'pcs'),
+      _WorkflowDropdown(
+        label: 'Pickup Method',
+        value: pickup,
+        values: const [
+          'Select pickup method',
+          'Self Pickup',
+          'Community Pickup',
         ],
-      );
+        onChanged: (value) => setState(() => pickup = value),
+      ),
+      const _WorkflowInput(
+        label: 'Pickup Deadline',
+        hint: '10:00 am',
+        icon: Icons.schedule_outlined,
+      ),
+      const _WorkflowInput(
+        label: 'Notes (Optional)',
+        hint: 'Add any additional notes...',
+        maxLines: 3,
+      ),
+    ],
+  );
 }
 
 class _ProfilePage extends StatelessWidget {
@@ -354,8 +1012,10 @@ class _ProfilePage extends StatelessWidget {
           children: [
             Icon(Icons.arrow_back, size: 22),
             SizedBox(width: 14),
-            Text('Profile',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500)),
+            Text(
+              'Profile',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+            ),
           ],
         ),
         const SizedBox(height: 24),
@@ -363,24 +1023,37 @@ class _ProfilePage extends StatelessWidget {
           child: CircleAvatar(
             radius: 42,
             backgroundColor: Colors.white,
-            child: Icon(Icons.bakery_dining_outlined,
-                color: AppColors.pdfOrange, size: 44),
+            child: Icon(
+              Icons.bakery_dining_outlined,
+              color: AppColors.pdfOrange,
+              size: 44,
+            ),
           ),
         ),
         const SizedBox(height: 10),
         const Center(
-            child: Text('Sweet Crumbs',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600))),
+          child: Text(
+            'Sweet Crumbs',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          ),
+        ),
         const Center(
-            child: Text('Bogor, Indonesia',
-                style: TextStyle(color: AppColors.pdfMuted))),
+          child: Text(
+            'Bogor, Indonesia',
+            style: TextStyle(color: AppColors.pdfMuted),
+          ),
+        ),
         const SizedBox(height: 26),
         const _ProfileField(label: 'Business Name', value: 'Sweet Crumbs'),
         const _ProfileField(label: 'Phone Number', value: '0812 3456 7890'),
         const _ProfileField(
-            label: 'Email Address', value: 'sweetcrumbs@email.com'),
+          label: 'Email Address',
+          value: 'sweetcrumbs@email.com',
+        ),
         const _ProfileField(
-            label: 'Business Address', value: 'Bogor, Indonesia'),
+          label: 'Business Address',
+          value: 'Bogor, Indonesia',
+        ),
         const SizedBox(height: 10),
         _PdfButton(
           label: 'Edit Profile',
@@ -398,31 +1071,34 @@ class _ProfileField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _PdfLabel(label),
-            const SizedBox(height: 7),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-              decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(14)),
-              child: Text(value),
-            ),
-          ],
+    padding: const EdgeInsets.only(bottom: 15),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _PdfLabel(label),
+        const SizedBox(height: 7),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(value),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _WorkflowPage extends StatelessWidget {
-  const _WorkflowPage(
-      {required this.title,
-      required this.subtitle,
-      required this.children,
-      required this.button,
-      required this.onSubmit});
+  const _WorkflowPage({
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    required this.button,
+    required this.onSubmit,
+  });
   final String title;
   final String subtitle;
   final List<Widget> children;
@@ -431,32 +1107,37 @@ class _WorkflowPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-        children: [
-          const Align(
-              alignment: Alignment.centerLeft,
-              child: Icon(Icons.arrow_back, size: 22)),
-          const SizedBox(height: 22),
-          Text(title,
-              style:
-                  const TextStyle(fontSize: 22, fontWeight: FontWeight.w500)),
-          const SizedBox(height: 4),
-          Text(subtitle,
-              style: const TextStyle(color: AppColors.pdfMuted, height: 1.4)),
-          const SizedBox(height: 24),
-          ...children,
-          const SizedBox(height: 92),
-          _WorkflowButton(label: button, onPressed: onSubmit),
-        ],
-      );
+    padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+    children: [
+      const Align(
+        alignment: Alignment.centerLeft,
+        child: Icon(Icons.arrow_back, size: 22),
+      ),
+      const SizedBox(height: 22),
+      Text(
+        title,
+        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        subtitle,
+        style: const TextStyle(color: AppColors.pdfMuted, height: 1.4),
+      ),
+      const SizedBox(height: 24),
+      ...children,
+      const SizedBox(height: 92),
+      _WorkflowButton(label: button, onPressed: onSubmit),
+    ],
+  );
 }
 
 class _WorkflowDropdown extends StatelessWidget {
-  const _WorkflowDropdown(
-      {required this.label,
-      required this.value,
-      required this.values,
-      required this.onChanged});
+  const _WorkflowDropdown({
+    required this.label,
+    required this.value,
+    required this.values,
+    required this.onChanged,
+  });
   final String label;
   final String value;
   final List<String> values;
@@ -464,36 +1145,36 @@ class _WorkflowDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _PdfLabel(label),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: value,
-              items: values
-                  .map((item) =>
-                      DropdownMenuItem(value: item, child: Text(item)))
-                  .toList(),
-              onChanged: (item) {
-                if (item != null) onChanged(item);
-              },
-              icon: const Icon(Icons.keyboard_arrow_down, size: 20),
-            ),
-          ],
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _PdfLabel(label),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          initialValue: value,
+          items: values
+              .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+              .toList(),
+          onChanged: (item) {
+            if (item != null) onChanged(item);
+          },
+          icon: const Icon(Icons.keyboard_arrow_down, size: 20),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _WorkflowInput extends StatelessWidget {
-  const _WorkflowInput(
-      {required this.label,
-      required this.hint,
-      this.suffix,
-      this.icon,
-      this.controller,
-      this.maxLines = 1});
+  const _WorkflowInput({
+    required this.label,
+    required this.hint,
+    this.suffix,
+    this.icon,
+    this.controller,
+    this.maxLines = 1,
+  });
   final String label;
   final String hint;
   final String? suffix;
@@ -503,26 +1184,27 @@ class _WorkflowInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _PdfLabel(label),
-            const SizedBox(height: 8),
-            TextField(
-              controller: controller,
-              maxLines: maxLines,
-              keyboardType:
-                  label.contains('Quantity') ? TextInputType.number : null,
-              decoration: InputDecoration(
-                hintText: hint,
-                suffixText: suffix,
-                suffixIcon: icon == null ? null : Icon(icon, size: 18),
-              ),
-            ),
-          ],
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _PdfLabel(label),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          maxLines: maxLines,
+          keyboardType: label.contains('Quantity')
+              ? TextInputType.number
+              : null,
+          decoration: InputDecoration(
+            hintText: hint,
+            suffixText: suffix,
+            suffixIcon: icon == null ? null : Icon(icon, size: 18),
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _WorkflowButton extends StatelessWidget {
@@ -532,16 +1214,17 @@ class _WorkflowButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 48,
-        child: FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-              backgroundColor: AppColors.pdfText,
-              foregroundColor: Colors.white,
-              shape: const StadiumBorder()),
-          child: Text(label),
-        ),
-      );
+    height: 48,
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.pdfText,
+        foregroundColor: Colors.white,
+        shape: const StadiumBorder(),
+      ),
+      child: Text(label),
+    ),
+  );
 }
 
 class _NotificationsPage extends StatefulWidget {
@@ -557,87 +1240,100 @@ class _NotificationsPageState extends State<_NotificationsPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.pdfBackground,
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+    backgroundColor: AppColors.pdfBackground,
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(Icons.arrow_back, size: 22),
-                  ),
-                  const SizedBox(width: 14),
-                  const Text('Notifications',
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.w500)),
-                ],
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: const Icon(Icons.arrow_back, size: 22),
               ),
-              const SizedBox(height: 18),
-              Row(
-                children: filters
-                    .asMap()
-                    .entries
-                    .map((entry) => Expanded(
-                          child: GestureDetector(
-                            onTap: () =>
-                                setState(() => filter = entry.key),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 11),
-                              decoration: BoxDecoration(
-                                color: filter == entry.key
-                                    ? AppColors.pdfText
-                                    : Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(entry.value,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: filter == entry.key
-                                          ? Colors.white
-                                          : AppColors.pdfMuted,
-                                      fontSize: 12)),
-                            ),
-                          ),
-                        ))
-                    .toList(),
+              const SizedBox(width: 14),
+              const Text(
+                'Notifications',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
               ),
-              const SizedBox(height: 22),
-              const Text('Today, Sep 13',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 10),
-              const _NotificationTile(
-                  icon: Icons.auto_awesome,
-                  title: 'Production recommendation is ready',
-                  detail: 'Your demand prediction has been updated.',
-                  time: '10:24 AM'),
-              const _NotificationTile(
-                  icon: Icons.volunteer_activism_outlined,
-                  title: 'New rescue request',
-                  detail: 'A community wants to collect your surplus.',
-                  time: '09:10 AM'),
-              const SizedBox(height: 16),
-              const Text('Earlier',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 10),
-              const _NotificationTile(
-                  icon: Icons.check_circle_outline,
-                  title: 'Rescue completed',
-                  detail: 'Your food rescue was successfully collected.',
-                  time: 'Yesterday'),
             ],
           ),
-        ),
-      );
+          const SizedBox(height: 18),
+          Row(
+            children: filters
+                .asMap()
+                .entries
+                .map(
+                  (entry) => Expanded(
+                    child: GestureDetector(
+                      onTap: () => setState(() => filter = entry.key),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        decoration: BoxDecoration(
+                          color: filter == entry.key
+                              ? AppColors.pdfText
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          entry.value,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: filter == entry.key
+                                ? Colors.white
+                                : AppColors.pdfMuted,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+          const SizedBox(height: 22),
+          const Text(
+            'Today, Sep 13',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 10),
+          const _NotificationTile(
+            icon: Icons.auto_awesome,
+            title: 'Production recommendation is ready',
+            detail: 'Your demand prediction has been updated.',
+            time: '10:24 AM',
+          ),
+          const _NotificationTile(
+            icon: Icons.volunteer_activism_outlined,
+            title: 'New rescue request',
+            detail: 'A community wants to collect your surplus.',
+            time: '09:10 AM',
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Earlier',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 10),
+          const _NotificationTile(
+            icon: Icons.check_circle_outline,
+            title: 'Rescue completed',
+            detail: 'Your food rescue was successfully collected.',
+            time: 'Yesterday',
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _NotificationTile extends StatelessWidget {
-  const _NotificationTile(
-      {required this.icon,
-      required this.title,
-      required this.detail,
-      required this.time});
+  const _NotificationTile({
+    required this.icon,
+    required this.title,
+    required this.detail,
+    required this.time,
+  });
   final IconData icon;
   final String title;
   final String detail;
@@ -645,36 +1341,40 @@ class _NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(15)),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CircleAvatar(
-                backgroundColor: const Color(0xFFFFEEE8),
-                child: Icon(icon, color: AppColors.pdfOrange, size: 19)),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 4),
-                  Text(detail,
-                      style: const TextStyle(
-                          color: AppColors.pdfMuted, fontSize: 12)),
-                ],
-              ),
-            ),
-            Text(time,
-                style: const TextStyle(
-                    color: AppColors.pdfMuted, fontSize: 10)),
-          ],
+    margin: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(15),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          backgroundColor: const Color(0xFFFFEEE8),
+          child: Icon(icon, color: AppColors.pdfOrange, size: 19),
         ),
-      );
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(
+                detail,
+                style: const TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        Text(
+          time,
+          style: const TextStyle(color: AppColors.pdfMuted, fontSize: 10),
+        ),
+      ],
+    ),
+  );
 }
 
 class _DashboardHeader extends StatelessWidget {
@@ -684,21 +1384,24 @@ class _DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(title,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-          Text(action, style: const TextStyle(fontSize: 12)),
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Text(
+        title,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+      Text(action, style: const TextStyle(fontSize: 12)),
+    ],
+  );
 }
 
 class _OverviewCard extends StatelessWidget {
-  const _OverviewCard(
-      {required this.icon,
-      required this.value,
-      required this.label,
-      required this.color});
+  const _OverviewCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+    required this.color,
+  });
   final IconData icon;
   final String value;
   final String label;
@@ -706,35 +1409,42 @@ class _OverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(10, 12, 8, 12),
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(15)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CircleAvatar(
-                radius: 16,
-                backgroundColor: color,
-                child: Icon(icon, size: 17, color: AppColors.pdfText)),
-            const SizedBox(height: 13),
-            Text(value,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-            Text(label,
-                style: const TextStyle(color: AppColors.pdfMuted, fontSize: 11)),
-          ],
+    padding: const EdgeInsets.fromLTRB(10, 12, 8, 12),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(15),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          radius: 16,
+          backgroundColor: color,
+          child: Icon(icon, size: 17, color: AppColors.pdfText),
         ),
-      );
+        const SizedBox(height: 13),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+        Text(
+          label,
+          style: const TextStyle(color: AppColors.pdfMuted, fontSize: 11),
+        ),
+      ],
+    ),
+  );
 }
 
 class _FoodCard extends StatelessWidget {
-  const _FoodCard(
-      {required this.title,
-      required this.quantity,
-      required this.time,
-      required this.color,
-      required this.icon,
-      required this.onTap});
+  const _FoodCard({
+    required this.title,
+    required this.quantity,
+    required this.time,
+    required this.color,
+    required this.icon,
+    required this.onTap,
+  });
   final String title;
   final String quantity;
   final String time;
@@ -744,40 +1454,48 @@ class _FoodCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          height: 102,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(child: Icon(icon, size: 66, color: Colors.white)),
+        ),
+        const SizedBox(height: 9),
+        Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 3),
+        Row(
           children: [
-            Container(
-              height: 102,
-              decoration: BoxDecoration(
-                  color: color, borderRadius: BorderRadius.circular(12)),
-              child: Center(child: Icon(icon, size: 66, color: Colors.white)),
+            Text(
+              quantity,
+              style: const TextStyle(color: AppColors.pdfMuted, fontSize: 11),
             ),
-            const SizedBox(height: 9),
-            Text(title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(height: 3),
-            Row(
-              children: [
-                Text(quantity,
-                    style: const TextStyle(
-                        color: AppColors.pdfMuted, fontSize: 11)),
-                const Spacer(),
-                Text(time,
-                    style: const TextStyle(
-                        color: AppColors.pdfMuted, fontSize: 10)),
-              ],
+            const Spacer(),
+            Text(
+              time,
+              style: const TextStyle(color: AppColors.pdfMuted, fontSize: 10),
             ),
-            const SizedBox(height: 9),
-            _PdfButton(label: 'Rescue', onPressed: onTap, height: 36),
           ],
         ),
-      );
+        const SizedBox(height: 9),
+        _PdfButton(label: 'Rescue', onPressed: onTap, height: 36),
+      ],
+    ),
+  );
 }
 
 class _RoundIcon extends StatelessWidget {
@@ -787,55 +1505,79 @@ class _RoundIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: const BoxDecoration(
-              color: Colors.white, shape: BoxShape.circle),
-          child: Icon(icon, size: 21),
-        ),
-      );
+    onTap: onTap,
+    child: Container(
+      width: 42,
+      height: 42,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: 21),
+    ),
+  );
 }
 
 class _PdfNavigationBar extends StatelessWidget {
-  const _PdfNavigationBar(
-      {required this.selectedIndex, required this.onSelected});
+  const _PdfNavigationBar({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(
-            color: AppColors.pdfText, borderRadius: BorderRadius.circular(30)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _NavItem(index: 0, icon: Icons.home_outlined, label: 'Home',
-                selectedIndex: selectedIndex, onSelected: onSelected),
-            _NavItem(index: 1, icon: Icons.bar_chart_outlined,
-                label: 'Production',
-                selectedIndex: selectedIndex, onSelected: onSelected),
-            _NavItem(index: 2, icon: Icons.explore_outlined,
-                label: 'Rescue',
-                selectedIndex: selectedIndex, onSelected: onSelected),
-            _NavItem(index: 3, icon: Icons.person_outline,
-                label: 'Profile',
-                selectedIndex: selectedIndex, onSelected: onSelected),
-          ],
+    margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    padding: const EdgeInsets.all(5),
+    decoration: BoxDecoration(
+      color: AppColors.pdfText,
+      borderRadius: BorderRadius.circular(30),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        _NavItem(
+          index: 0,
+          icon: Icons.home_outlined,
+          label: 'Home',
+          selectedIndex: selectedIndex,
+          onSelected: onSelected,
         ),
-      );
+        _NavItem(
+          index: 1,
+          icon: Icons.bar_chart_outlined,
+          label: 'Production',
+          selectedIndex: selectedIndex,
+          onSelected: onSelected,
+        ),
+        _NavItem(
+          index: 2,
+          icon: Icons.explore_outlined,
+          label: 'Rescue',
+          selectedIndex: selectedIndex,
+          onSelected: onSelected,
+        ),
+        _NavItem(
+          index: 3,
+          icon: Icons.person_outline,
+          label: 'Profile',
+          selectedIndex: selectedIndex,
+          onSelected: onSelected,
+        ),
+      ],
+    ),
+  );
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem(
-      {required this.index,
-      required this.icon,
-      required this.selectedIndex,
-      required this.onSelected,
-      this.label});
+  const _NavItem({
+    required this.index,
+    required this.icon,
+    required this.selectedIndex,
+    required this.onSelected,
+    this.label,
+  });
   final int index;
   final IconData icon;
   final int selectedIndex;
@@ -845,23 +1587,32 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selected = index == selectedIndex;
-    final child = Icon(icon, color: selected ? AppColors.pdfText : Colors.white);
+    final child = Icon(
+      icon,
+      color: selected ? AppColors.pdfText : Colors.white,
+    );
     return InkWell(
       onTap: () => onSelected(index),
       borderRadius: BorderRadius.circular(24),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 10, vertical: 9),
+        padding: EdgeInsets.symmetric(
+          horizontal: selected ? 18 : 10,
+          vertical: 9,
+        ),
         decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
-            borderRadius: BorderRadius.circular(24)),
-        child: Row(children: [
-          child,
-          if (selected && label != null) ...[
-            const SizedBox(width: 7),
-            Text(label!, style: const TextStyle(fontWeight: FontWeight.w600)),
+          color: selected ? Colors.white : Colors.transparent,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Row(
+          children: [
+            child,
+            if (selected && label != null) ...[
+              const SizedBox(width: 7),
+              Text(label!, style: const TextStyle(fontWeight: FontWeight.w600)),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -884,17 +1635,18 @@ class _PdfButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: height ?? 48,
-        width: double.infinity,
-        child: FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-              backgroundColor: AppColors.pdfText,
-              foregroundColor: Colors.white,
-              shape: const StadiumBorder()),
-          child: Text(label),
-        ),
-      );
+    height: height ?? 48,
+    width: double.infinity,
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.pdfText,
+        foregroundColor: Colors.white,
+        shape: const StadiumBorder(),
+      ),
+      child: Text(label),
+    ),
+  );
 }
 
 void _message(BuildContext context, String message) {
