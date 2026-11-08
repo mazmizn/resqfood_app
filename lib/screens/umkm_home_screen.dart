@@ -1731,15 +1731,377 @@ class _RescuePage extends StatefulWidget {
 }
 
 class _RescuePageState extends State<_RescuePage> {
-  String product = 'Choco Croissant';
-  String pickup = 'Select pickup method';
+  @override
+  Widget build(BuildContext context) => _RescueDashboard(
+    onStartRescue: () =>
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const _StartRescuePage())),
+  );
+}
+
+class _RescueDashboard extends StatelessWidget {
+  const _RescueDashboard({required this.onStartRescue});
+
+  final VoidCallback onStartRescue;
 
   @override
-  Widget build(BuildContext context) => _WorkflowPage(
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(15, 18, 15, 100),
+      children: [
+        const Text(
+          'Give surplus food\na second chance',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 22),
+        Row(
+          children: [
+            const Text(
+              'Rescue Overview',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: () => _message(context, 'Rescue details'),
+              child: const Text(
+                'View Detail',
+                style: TextStyle(color: AppColors.pdfMuted),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        const Row(
+          children: [
+            Expanded(
+              child: _RescueSummaryCard(
+                icon: Icons.explore_outlined,
+                value: '50',
+                label: 'Surplus Total',
+                color: AppColors.info,
+              ),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: _RescueSummaryCard(
+                icon: Icons.favorite_border,
+                value: '45',
+                label: 'Donation',
+                color: AppColors.success,
+              ),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: _RescueSummaryCard(
+                icon: Icons.delete_outline,
+                value: '5',
+                label: 'Waste',
+                color: AppColors.pdfOrange,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            const Text(
+              'Food Rescue',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: onStartRescue,
+              child: const Text(
+                'View All',
+                style: TextStyle(color: AppColors.pdfMuted),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        SizedBox(
+          height: 274,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: 2,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, index) => _RescueProductCard(
+              title: index == 0 ? 'Choco Croissant' : 'Raspberry Danish',
+              quantity: index == 0 ? '5 pcs' : '2 pcs',
+              icon: index == 0
+                  ? Icons.bakery_dining_outlined
+                  : Icons.cake_outlined,
+              onRescue: onStartRescue,
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            const Text(
+              'Food Rescue',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: () => _message(context, 'Semua riwayat rescue'),
+              child: const Text(
+                'View All',
+                style: TextStyle(color: AppColors.pdfMuted),
+              ),
+            ),
+          ],
+        ),
+        const Row(
+          children: [
+            Expanded(child: _RescueFilter(label: 'Semua Status')),
+            SizedBox(width: 8),
+            Expanded(child: _RescueFilter(label: 'Semua Jenis Transaksi')),
+          ],
+        ),
+        const SizedBox(height: 12),
+        const _RescueHistoryCard(),
+      ],
+    );
+  }
+}
+
+class _RescueSummaryCard extends StatelessWidget {
+  const _RescueSummaryCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String value;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 126,
+      padding: const EdgeInsets.fromLTRB(12, 12, 8, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: color, size: 22),
+          ),
+          const Spacer(),
+          Text(label, style: const TextStyle(color: AppColors.pdfMuted)),
+          const SizedBox(height: 2),
+          Text('$value pcs', style: const TextStyle(fontSize: 17)),
+        ],
+      ),
+    );
+  }
+}
+
+class _RescueProductCard extends StatelessWidget {
+  const _RescueProductCard({
+    required this.title,
+    required this.quantity,
+    required this.icon,
+    required this.onRescue,
+  });
+
+  final String title;
+  final String quantity;
+  final IconData icon;
+  final VoidCallback onRescue;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 177,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Center(
+              child: Icon(icon, size: 105, color: AppColors.pdfOrange),
+            ),
+          ),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Text(
+                quantity,
+                style: const TextStyle(color: AppColors.pdfMuted, fontSize: 11),
+              ),
+              const Spacer(),
+              const Text(
+                'Made at 9:00',
+                style: TextStyle(color: AppColors.pdfMuted, fontSize: 11),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 36,
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: onRescue,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.pdfText,
+                shape: const StadiumBorder(),
+              ),
+              child: const Text('Rescue'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RescueFilter extends StatelessWidget {
+  const _RescueFilter({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+            ),
+          ),
+          const Icon(Icons.keyboard_arrow_down, size: 18),
+        ],
+      ),
+    );
+  }
+}
+
+class _RescueHistoryCard extends StatelessWidget {
+  const _RescueHistoryCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.calendar_today_outlined, size: 18),
+              SizedBox(width: 8),
+              Text(
+                'Sep 14, 2026 10:00 am',
+                style: TextStyle(color: AppColors.pdfMuted),
+              ),
+              Spacer(),
+              _RescueStatusBadge(),
+            ],
+          ),
+          SizedBox(height: 18),
+          Text(
+            'Yayasan Harapan',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+          SizedBox(height: 4),
+          Text(
+            '10 pcs rescued',
+            style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RescueStatusBadge extends StatelessWidget {
+  const _RescueStatusBadge();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      color: const Color(0xFFE6FFF3),
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: const Text(
+      'Completed',
+      style: TextStyle(color: AppColors.success, fontSize: 12),
+    ),
+  );
+}
+
+class _StartRescuePage extends StatefulWidget {
+  const _StartRescuePage();
+
+  @override
+  State<_StartRescuePage> createState() => _StartRescuePageState();
+}
+
+class _StartRescuePageState extends State<_StartRescuePage> {
+  String product = 'Choco Croissant';
+  String pickup = 'Select pickup method';
+  final quantity = TextEditingController(text: '5');
+  final notes = TextEditingController();
+
+  @override
+  void dispose() {
+    quantity.dispose();
+    notes.dispose();
+    super.dispose();
+  }
+
+  void _findCommunity() {
+    if (pickup == 'Select pickup method') {
+      _message(context, 'Pilih pickup method terlebih dahulu');
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const _SearchingCommunitiesPage()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => _ProductionFormPage(
     title: 'Start Rescue',
     subtitle: 'Provide details about your surplus products and\nchoose their next destination.',
     button: 'Find a Community',
-    onSubmit: () => _message(context, 'Searching for a community'),
+    onSubmit: _findCommunity,
     children: [
       _WorkflowDropdown(
         label: 'Product Name',
@@ -1747,7 +2109,12 @@ class _RescuePageState extends State<_RescuePage> {
         values: const ['Choco Croissant', 'Raspberry Danish'],
         onChanged: (value) => setState(() => product = value),
       ),
-      const _WorkflowInput(label: 'Quantity', hint: '5', suffix: 'pcs'),
+      _WorkflowInput(
+        label: 'Quantity',
+        hint: '5',
+        suffix: 'pcs',
+        controller: quantity,
+      ),
       _WorkflowDropdown(
         label: 'Pickup Method',
         value: pickup,
@@ -1763,13 +2130,232 @@ class _RescuePageState extends State<_RescuePage> {
         hint: '10:00 am',
         icon: Icons.schedule_outlined,
       ),
-      const _WorkflowInput(
+      _WorkflowInput(
         label: 'Notes (Optional)',
         hint: 'Add any additional notes...',
         maxLines: 3,
+        controller: notes,
       ),
     ],
   );
+}
+
+class _SearchingCommunitiesPage extends StatelessWidget {
+  const _SearchingCommunitiesPage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.pdfBackground,
+    body: SafeArea(
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(Icons.arrow_back),
+            ),
+          ),
+          const Spacer(),
+          Image.asset('assets/images/logo2.png', height: 220),
+          const SizedBox(height: 34),
+          const Text(
+            'Searching for Communities...',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 4),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              'We’re finding nearby communities and organizations\nthat can receive your surplus products',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+            ),
+          ),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+            child: Column(
+              children: [
+                _ProductionActionButton(
+                  label: 'Keep Waiting',
+                  onPressed: () => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(
+                      builder: (_) => const _CommunityFoundPage(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: 48,
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        Navigator.of(context)
+                            .popUntil((route) => route.isFirst),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.pdfText,
+                      shape: const StadiumBorder(),
+                    ),
+                    child: const Text('Cancel'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _CommunityFoundPage extends StatelessWidget {
+  const _CommunityFoundPage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.pdfBackground,
+    body: SafeArea(
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(Icons.arrow_back),
+            ),
+          ),
+          const Spacer(),
+          const Text(
+            'Community Found!',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 4),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 22),
+            child: Text(
+              'Here’s the nearby community that can receive your\nsurplus products.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+            ),
+          ),
+          const SizedBox(height: 30),
+          const _CommunityCard(),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+            child: Column(
+              children: [
+                _ProductionActionButton(
+                  label: 'Accept',
+                  onPressed: () {
+                    _message(context, 'Community berhasil dipilih');
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: 48,
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.pdfText,
+                      shape: const StadiumBorder(),
+                    ),
+                    child: const Text('Search Again'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _CommunityCard extends StatelessWidget {
+  const _CommunityCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 22,
+                backgroundColor: Color(0xFF00C878),
+                child: Icon(Icons.volunteer_activism, color: Colors.white),
+              ),
+              Spacer(),
+              Icon(Icons.north_east),
+            ],
+          ),
+          SizedBox(height: 14),
+          Text(
+            'Yayasan Harapan',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+          ),
+          SizedBox(height: 8),
+          Text(
+            'A community-based foundation focused on providing food support for underprivileged families.',
+            style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+          ),
+          SizedBox(height: 12),
+          Row(
+            children: [
+              Icon(
+                Icons.location_on_outlined,
+                size: 18,
+                color: AppColors.pdfMuted,
+              ),
+              SizedBox(width: 5),
+              Text(
+                'Sempur, Bogor',
+                style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+              ),
+              Spacer(),
+              Icon(Icons.phone_outlined, size: 18, color: AppColors.pdfMuted),
+              SizedBox(width: 5),
+              Text(
+                '0812 3456 7890',
+                style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+              ),
+            ],
+          ),
+          SizedBox(height: 10),
+          Row(
+            children: [
+              Icon(Icons.info_outline, size: 18, color: AppColors.pdfMuted),
+              SizedBox(width: 5),
+              Text(
+                'Non-Profit Organization',
+                style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+              ),
+              Spacer(),
+              Icon(Icons.groups_outlined, size: 18, color: AppColors.pdfMuted),
+              SizedBox(width: 5),
+              Text(
+                '120+ beneficiaries',
+                style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _ProfilePage extends StatelessWidget {
@@ -1863,46 +2449,6 @@ class _ProfileField extends StatelessWidget {
   );
 }
 
-class _WorkflowPage extends StatelessWidget {
-  const _WorkflowPage({
-    required this.title,
-    required this.subtitle,
-    required this.children,
-    required this.button,
-    required this.onSubmit,
-  });
-  final String title;
-  final String subtitle;
-  final List<Widget> children;
-  final String button;
-  final VoidCallback onSubmit;
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-    children: [
-      const Align(
-        alignment: Alignment.centerLeft,
-        child: Icon(Icons.arrow_back, size: 22),
-      ),
-      const SizedBox(height: 22),
-      Text(
-        title,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        subtitle,
-        style: const TextStyle(color: AppColors.pdfMuted, height: 1.4),
-      ),
-      const SizedBox(height: 24),
-      ...children,
-      const SizedBox(height: 92),
-      _WorkflowButton(label: button, onPressed: onSubmit),
-    ],
-  );
-}
-
 class _WorkflowDropdown extends StatelessWidget {
   const _WorkflowDropdown({
     required this.label,
@@ -1975,26 +2521,6 @@ class _WorkflowInput extends StatelessWidget {
           ),
         ),
       ],
-    ),
-  );
-}
-
-class _WorkflowButton extends StatelessWidget {
-  const _WorkflowButton({required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 48,
-    child: FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.pdfText,
-        foregroundColor: Colors.white,
-        shape: const StadiumBorder(),
-      ),
-      child: Text(label),
     ),
   );
 }
