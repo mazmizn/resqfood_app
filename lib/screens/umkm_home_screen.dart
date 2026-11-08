@@ -2364,89 +2364,181 @@ class _ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
       children: [
-        const Row(
-          children: [
-            Icon(Icons.arrow_back, size: 22),
-            SizedBox(width: 14),
-            Text(
-              'Profile',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 4),
         const Center(
           child: CircleAvatar(
-            radius: 42,
-            backgroundColor: Colors.white,
+            radius: 50,
+            backgroundColor: Color(0xFFFFF7E8),
             child: Icon(
               Icons.bakery_dining_outlined,
-              color: AppColors.pdfOrange,
-              size: 44,
+              color: Color(0xFF8C4528),
+              size: 52,
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 22),
         const Center(
           child: Text(
             'Sweet Crumbs',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
           ),
         ),
+        const SizedBox(height: 4),
         const Center(
           child: Text(
-            'Bogor, Indonesia',
-            style: TextStyle(color: AppColors.pdfMuted),
+            'A bakery that provides a variety of fresh pastries,\nbreads and cakes every day at affordable prices.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
           ),
         ),
-        const SizedBox(height: 26),
-        const _ProfileField(label: 'Business Name', value: 'Sweet Crumbs'),
-        const _ProfileField(label: 'Phone Number', value: '0812 3456 7890'),
-        const _ProfileField(
-          label: 'Email Address',
-          value: 'sweetcrumbs@email.com',
+        const SizedBox(height: 20),
+        const Row(
+          children: [
+            Expanded(
+              child: _ProfileStat(
+                icon: Icons.star_border,
+                label: 'Rating',
+                value: '4.8',
+                color: Color(0xFFFFC400),
+              ),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: _ProfileStat(
+                icon: Icons.favorite_border,
+                label: 'Likes',
+                value: '1.1k',
+                color: Color(0xFFFF4E63),
+              ),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: _ProfileStat(
+                icon: Icons.delete_outline,
+                label: 'Ranking',
+                value: '#5',
+                color: AppColors.success,
+              ),
+            ),
+          ],
         ),
-        const _ProfileField(
-          label: 'Business Address',
-          value: 'Bogor, Indonesia',
-        ),
-        const SizedBox(height: 10),
-        _PdfButton(
-          label: 'Edit Profile',
-          onPressed: () => _message(context, 'Profile editing enabled'),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(22)),
+          ),
+          child: Column(
+            children: [
+              _ProfileMenuItem(
+                icon: Icons.person_outline,
+                label: 'Personal Information',
+                onTap: () => _message(context, 'Personal Information'),
+              ),
+              _ProfileMenuItem(
+                icon: Icons.shopping_bag_outlined,
+                label: 'Shop Information',
+                onTap: () => _message(context, 'Shop Information'),
+              ),
+              _ProfileMenuItem(
+                icon: Icons.phone_outlined,
+                label: 'Customer Service',
+                onTap: () => _message(context, 'Customer Service'),
+              ),
+              _ProfileMenuItem(
+                icon: Icons.chat_bubble_outline,
+                label: 'FAQ',
+                onTap: () => _message(context, 'FAQ'),
+              ),
+              _ProfileMenuItem(
+                icon: Icons.logout,
+                label: 'Logout',
+                onTap: () => _message(context, 'Logout'),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-class _ProfileField extends StatelessWidget {
-  const _ProfileField({required this.label, required this.value});
+class _ProfileStat extends StatelessWidget {
+  const _ProfileStat({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
   final String label;
   final String value;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 15),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _PdfLabel(label),
-        const SizedBox(height: 7),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+  Widget build(BuildContext context) {
+    return Container(
+      height: 126,
+      padding: const EdgeInsets.fromLTRB(12, 12, 8, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: color, size: 22),
           ),
-          child: Text(value),
+          const Spacer(),
+          Text(label, style: const TextStyle(color: AppColors.pdfMuted)),
+          const SizedBox(height: 2),
+          Text(value, style: const TextStyle(fontSize: 17)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileMenuItem extends StatelessWidget {
+  const _ProfileMenuItem({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: SizedBox(
+        height: 48,
+        child: Row(
+          children: [
+            Icon(icon, size: 22),
+            const SizedBox(width: 12),
+            Expanded(child: Text(label, style: const TextStyle(fontSize: 16))),
+            const Icon(Icons.arrow_forward_ios_rounded, size: 15),
+          ],
         ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 class _WorkflowDropdown extends StatelessWidget {
