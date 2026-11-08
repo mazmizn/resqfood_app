@@ -83,7 +83,11 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => _message(context, 'Fitur lupa password'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ForgotPasswordScreen(),
+                    ),
+                  ),
                   child: const Text(
                     'Forgot password??',
                     style: TextStyle(color: AppColors.pdfText),
@@ -120,6 +124,273 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class ForgotPasswordScreen extends StatefulWidget {
+  const ForgotPasswordScreen({super.key});
+
+  @override
+  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  final phoneController = TextEditingController();
+  final newPasswordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+  final otpControllers = List.generate(4, (_) => TextEditingController());
+  final otpFocusNodes = List.generate(4, (_) => FocusNode());
+
+  int step = 0;
+  bool showNewPassword = false;
+  bool showConfirmPassword = false;
+
+  @override
+  void dispose() {
+    phoneController.dispose();
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    for (final controller in otpControllers) {
+      controller.dispose();
+    }
+    for (final node in otpFocusNodes) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  void _continue() {
+    if (step == 0) {
+      if (phoneController.text.trim().isEmpty) {
+        _message(context, 'Masukkan nomor telepon terlebih dahulu');
+        return;
+      }
+      setState(() => step = 1);
+      return;
+    }
+    if (step == 1) {
+      if (otpControllers.any((controller) => controller.text.isEmpty)) {
+        _message(context, 'Masukkan kode OTP 4 digit');
+        return;
+      }
+      setState(() => step = 2);
+      return;
+    }
+    if (newPasswordController.text.isEmpty ||
+        confirmPasswordController.text.isEmpty) {
+      _message(context, 'Lengkapi password baru terlebih dahulu');
+      return;
+    }
+    if (newPasswordController.text != confirmPasswordController.text) {
+      _message(context, 'Password baru dan konfirmasi harus sama');
+      return;
+    }
+    _message(context, 'Password berhasil diubah');
+    Navigator.of(context).pop();
+  }
+
+  void _goBack() {
+    if (step == 0) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => step--);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                children: [
+                  IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.zero,
+                    onPressed: _goBack,
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(height: 18),
+                  if (step == 0) _buildPhoneStep(),
+                  if (step == 1) _buildOtpStep(),
+                  if (step == 2) _buildNewPasswordStep(),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: Column(
+                children: [
+                  _PdfButton(
+                    label: step == 0
+                        ? 'Send Verification Code'
+                        : step == 1
+                        ? 'Verification'
+                        : 'Save Password',
+                    onPressed: _continue,
+                  ),
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: step == 1
+                        ? () => _message(context, 'Kode OTP dikirim ulang')
+                        : () => Navigator.of(context).pop(),
+                    child: Text(
+                      step == 1
+                          ? "Haven't received the code? Resend"
+                          : 'Back to Login',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPhoneStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Forgot password??',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'We will send a verification code to reset your password.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 32),
+        const _PdfLabel('Phone Number'),
+        const SizedBox(height: 8),
+        TextField(
+          controller: phoneController,
+          keyboardType: TextInputType.phone,
+          decoration: const InputDecoration(hintText: '0812 3456 7890'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOtpStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'OTP Verification',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Log in with the verification code that was sent to your phone number.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 22),
+        Row(
+          children: List.generate(
+            otpControllers.length,
+            (index) => Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(right: index == 3 ? 0 : 8),
+                child: TextField(
+                  controller: otpControllers[index],
+                  focusNode: otpFocusNodes[index],
+                  textAlign: TextAlign.center,
+                  keyboardType: TextInputType.number,
+                  maxLength: 1,
+                  onChanged: (value) {
+                    if (value.isNotEmpty && index < otpFocusNodes.length - 1) {
+                      otpFocusNodes[index + 1].requestFocus();
+                    }
+                  },
+                  decoration: const InputDecoration(
+                    counterText: '',
+                    contentPadding: EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNewPasswordStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Create Password',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Create a new password to secure your account again.',
+          style: TextStyle(color: AppColors.pdfMuted),
+        ),
+        const SizedBox(height: 24),
+        _passwordField(
+          'New Password',
+          'Enter password baru',
+          newPasswordController,
+          obscureText: !showNewPassword,
+          suffixIcon: IconButton(
+            onPressed: () => setState(() => showNewPassword = !showNewPassword),
+            icon: Icon(
+              showNewPassword
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+            ),
+          ),
+        ),
+        _passwordField(
+          'Confirm New Password',
+          'Ulangi kata sandi baru',
+          confirmPasswordController,
+          obscureText: !showConfirmPassword,
+          suffixIcon: IconButton(
+            onPressed: () =>
+                setState(() => showConfirmPassword = !showConfirmPassword),
+            icon: Icon(
+              showConfirmPassword
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _passwordField(
+    String label,
+    String hint,
+    TextEditingController controller, {
+    required bool obscureText,
+    required Widget suffixIcon,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _PdfLabel(label),
+          const SizedBox(height: 8),
+          TextField(
+            controller: controller,
+            obscureText: obscureText,
+            decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
+          ),
+        ],
       ),
     );
   }
