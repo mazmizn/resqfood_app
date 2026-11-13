@@ -25,13 +25,17 @@ class RoleSelectionScreen extends StatelessWidget {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.restaurant_rounded,
-                        color: Colors.white, size: 22),
+                    child: const Icon(
+                      Icons.restaurant_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                   ),
                   const SizedBox(width: 10),
-                  const Text('ResQFood',
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                  const Text(
+                    'ResQFood',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
                 ],
               ),
               const SizedBox(height: 26),
@@ -39,11 +43,15 @@ class RoleSelectionScreen extends StatelessWidget {
                 child: Image.asset('assets/images/logo3.png', height: 205),
               ),
               const SizedBox(height: 8),
-              const Text('Selamat datang di ResQFood!',
-                  style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
+              const Text(
+                'Selamat datang di ResQFood!',
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
+              ),
               const SizedBox(height: 8),
-              const Text('Pilih peranmu untuk memulai perjalanan bersama kami.',
-                  style: TextStyle(color: AppColors.muted, fontSize: 14)),
+              const Text(
+                'Pilih peranmu untuk memulai perjalanan bersama kami.',
+                style: TextStyle(color: AppColors.muted, fontSize: 14),
+              ),
               const SizedBox(height: 24),
               ...StakeholderRole.values.map(
                 (role) => Padding(

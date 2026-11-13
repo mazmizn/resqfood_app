@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../localization/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'umkm_home_screen.dart';
 
@@ -40,6 +41,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final slides = [
+      (
+        image: 'assets/images/logo3.png',
+        title: l10n.text('onboarding_title_1'),
+        description: l10n.text('onboarding_description_1'),
+      ),
+      (
+        image: 'assets/images/logo2.png',
+        title: l10n.text('onboarding_title_2'),
+        description: l10n.text('onboarding_description_2'),
+      ),
+      (
+        image: 'assets/images/logo1.png',
+        title: l10n.text('onboarding_title_3'),
+        description: l10n.text('onboarding_description_3'),
+      ),
+    ];
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
       body: SafeArea(
@@ -105,7 +124,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               child: _PdfButton(
-                label: page == slides.length - 1 ? 'Get Started' : 'Next',
+                label: page == slides.length - 1
+                    ? l10n.text('get_started')
+                    : l10n.text('next'),
                 onPressed: () {
                   if (page == slides.length - 1) {
                     Navigator.of(context).pushReplacement(

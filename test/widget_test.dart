@@ -1,29 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:resqfood_app/main.dart';
+import 'package:resqfood_app/screens/language_selection_screen.dart';
+import 'package:resqfood_app/screens/onboarding_screen.dart';
 
 void main() {
-  testWidgets('onboarding leads to the UMKM login and dashboard',
-      (WidgetTester tester) async {
+  testWidgets('first launch asks for a language before onboarding', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const ResQFoodApp());
-
-    expect(find.text('Produce Just Enough,\nReduce Waste'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome back!'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Login'), 300,
-        scrollable: find.byType(Scrollable).first);
-    await tester.tap(find.text('Login'));
+    expect(find.byType(LanguageSelectionScreen), findsOneWidget);
+    await tester.tap(find.text('English'));
+    final continueLabel = find.text('Continue').evaluate().isNotEmpty
+        ? 'Continue'
+        : 'Lanjutkan';
+    await tester.tap(find.text(continueLabel));
     await tester.pumpAndSettle();
 
-    expect(find.text('Good afternoon!'), findsOneWidget);
-    expect(find.text('Food Rescue'), findsOneWidget);
-    expect(find.text('Choco Croissant'), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 }

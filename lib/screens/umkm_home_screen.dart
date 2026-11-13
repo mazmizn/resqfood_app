@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../localization/app_localizations.dart';
+import 'language_selection_screen.dart';
 import '../theme/app_theme.dart';
 
 class UmkmLoginScreen extends StatefulWidget {
@@ -23,23 +25,24 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 72, 20, 24),
           children: [
-            const Text(
-              'Welcome back!',
+            Text(
+              l10n.text('welcome_back'),
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Log in to your account to continue.',
+            Text(
+              l10n.text('login_subtitle'),
               style: TextStyle(color: AppColors.pdfMuted),
             ),
             const SizedBox(height: 32),
-            const _PdfLabel('Phone Number'),
+            _PdfLabel(l10n.text('phone_number')),
             const SizedBox(height: 8),
             TextField(
               controller: phoneController,
@@ -47,13 +50,13 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
               decoration: const InputDecoration(hintText: '0812 3456 7890'),
             ),
             const SizedBox(height: 18),
-            const _PdfLabel('Password'),
+            _PdfLabel(l10n.text('password')),
             const SizedBox(height: 8),
             TextField(
               controller: passwordController,
               obscureText: true,
-              decoration: const InputDecoration(
-                hintText: 'Enter password',
+              decoration: InputDecoration(
+                hintText: l10n.text('enter_password'),
                 suffixIcon: Icon(Icons.visibility_outlined, size: 19),
               ),
             ),
@@ -77,7 +80,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        const Text('Remember me'),
+                        Text(l10n.text('remember_me')),
                       ],
                     ),
                   ),
@@ -88,8 +91,8 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
                       builder: (_) => const ForgotPasswordScreen(),
                     ),
                   ),
-                  child: const Text(
-                    'Forgot password??',
+                  child: Text(
+                    l10n.text('forgot_password'),
                     style: TextStyle(color: AppColors.pdfText),
                   ),
                 ),
@@ -97,7 +100,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
             ),
             const SizedBox(height: 270),
             _PdfButton(
-              label: 'Login',
+              label: l10n.text('login'),
               onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (_) => const UmkmHomeScreen()),
               ),
@@ -108,13 +111,13 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const RegisterScreen()),
                 ),
-                child: const Text.rich(
+                child: Text.rich(
                   TextSpan(
-                    text: "Don't have an account? ",
+                    text: l10n.text('dont_have_account'),
                     style: TextStyle(color: AppColors.pdfText),
                     children: [
                       TextSpan(
-                        text: 'Sign Up',
+                        text: l10n.text('sign_up'),
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ],
@@ -1029,6 +1032,7 @@ class _DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       children: [
@@ -1068,12 +1072,12 @@ class _DashboardPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Good afternoon!',
+        Text(
+          l10n.text('good_afternoon'),
           style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500),
         ),
-        const Text(
-          'Here’s today’s bakery update.',
+        Text(
+          l10n.text('bakery_update'),
           style: TextStyle(fontSize: 23, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 18),
@@ -1082,7 +1086,7 @@ class _DashboardPage extends StatelessWidget {
             Expanded(
               child: TextField(
                 decoration: InputDecoration(
-                  hintText: 'Search...',
+                  hintText: l10n.text('search'),
                   prefixIcon: const Icon(Icons.search, size: 21),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: .7),
@@ -1095,18 +1099,18 @@ class _DashboardPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 22),
-        const _DashboardHeader(
-          title: "Today's Overview",
-          action: 'View Detail',
+        _DashboardHeader(
+          title: l10n.text('todays_overview'),
+          action: l10n.text('view_detail'),
         ),
         const SizedBox(height: 10),
-        const Row(
+        Row(
           children: [
             Expanded(
               child: _OverviewCard(
                 icon: Icons.bar_chart_rounded,
                 value: '65 pcs',
-                label: 'Produced',
+                label: l10n.text('produced'),
                 color: Color(0xFFE6F0FF),
               ),
             ),
@@ -1115,7 +1119,7 @@ class _DashboardPage extends StatelessWidget {
               child: _OverviewCard(
                 icon: Icons.shopping_cart_outlined,
                 value: '53 pcs',
-                label: 'Sold',
+                label: l10n.text('sold'),
                 color: Color(0xFFE4FAF1),
               ),
             ),
@@ -1124,14 +1128,17 @@ class _DashboardPage extends StatelessWidget {
               child: _OverviewCard(
                 icon: Icons.receipt_long_outlined,
                 value: '12 pcs',
-                label: 'Remaining',
+                label: l10n.text('remaining'),
                 color: Color(0xFFFFEEE8),
               ),
             ),
           ],
         ),
         const SizedBox(height: 20),
-        const _DashboardHeader(title: 'Food Rescue', action: 'View All'),
+        _DashboardHeader(
+          title: l10n.text('food_rescue'),
+          action: l10n.text('view_all'),
+        ),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -1139,7 +1146,7 @@ class _DashboardPage extends StatelessWidget {
               child: _FoodCard(
                 title: 'Choco Croissant',
                 quantity: '5 pcs',
-                time: 'Made at 9:00',
+                time: '${l10n.text('made_at')} 9:00',
                 color: const Color(0xFFF4D2B0),
                 icon: Icons.bakery_dining,
                 onTap: () => _message(context, 'Choco Croissant dipilih'),
@@ -1150,7 +1157,7 @@ class _DashboardPage extends StatelessWidget {
               child: _FoodCard(
                 title: 'Raspberry Danish',
                 quantity: '2 pcs',
-                time: 'Made at 9:00',
+                time: '${l10n.text('made_at')} 9:00',
                 color: const Color(0xFFFFD3C4),
                 icon: Icons.cookie_outlined,
                 onTap: () => _message(context, 'Raspberry Danish dipilih'),
@@ -1240,17 +1247,18 @@ class _ProductionDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(15, 18, 15, 100),
       children: [
-        const Text(
-          'Monitor your pastry production',
+        Text(
+          l10n.text('monitor_production'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 18),
         _ProductionActionButton(
           icon: Icons.add,
-          label: 'Start New Production',
+          label: l10n.text('start_new_production'),
           onPressed: onStartProduction,
         ),
         const SizedBox(height: 22),
@@ -1269,15 +1277,15 @@ class _ProductionDashboard extends StatelessWidget {
         const SizedBox(height: 20),
         Row(
           children: [
-            const Text(
-              'Product',
+            Text(
+              l10n.text('product'),
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
             ),
             const Spacer(),
             TextButton(
               onPressed: onViewAll,
-              child: const Text(
-                'View All',
+              child: Text(
+                l10n.text('view_all'),
                 style: TextStyle(color: AppColors.pdfMuted),
               ),
             ),
@@ -1309,6 +1317,7 @@ class _ProductionStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       width: 260,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
@@ -1342,8 +1351,8 @@ class _ProductionStatusCard extends StatelessWidget {
                     color: const Color(0xFFE6FFF3),
                     borderRadius: BorderRadius.circular(18),
                   ),
-                  child: const Text(
-                    'Optimal',
+                  child: Text(
+                    l10n.text('optimal'),
                     style: TextStyle(color: AppColors.success, fontSize: 12),
                   ),
                 ),
@@ -1356,8 +1365,8 @@ class _ProductionStatusCard extends StatelessWidget {
               child: Icon(product.icon, size: 130, color: AppColors.pdfOrange),
             ),
           ),
-          const Text(
-            'Production Life:',
+          Text(
+            l10n.text('production_life'),
             style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
           ),
           const SizedBox(height: 4),
@@ -1441,6 +1450,7 @@ class _AllProductsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
       body: SafeArea(
@@ -1457,13 +1467,13 @@ class _AllProductsPage extends StatelessWidget {
                     icon: const Icon(Icons.arrow_back),
                   ),
                   const SizedBox(height: 18),
-                  const Text(
-                    'All Product',
+                  Text(
+                    l10n.text('all_product'),
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'View and manage all your products',
+                  Text(
+                    l10n.text('manage_products'),
                     style: TextStyle(color: AppColors.pdfMuted),
                   ),
                   const SizedBox(height: 22),
@@ -1488,7 +1498,7 @@ class _AllProductsPage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
               child: _ProductionActionButton(
                 icon: Icons.add_box_outlined,
-                label: 'Add New Product',
+                label: l10n.text('add_new_product'),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const _AddProductPage()),
                 ),
@@ -1524,10 +1534,11 @@ class _AddProductPageState extends State<_AddProductPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return _ProductionFormPage(
-      title: 'Add New Product',
-      subtitle: 'Add a pastry to your product list.',
-      button: 'Add Product',
+      title: l10n.text('add_new_product'),
+      subtitle: l10n.text('add_product'),
+      button: l10n.text('add_product'),
       onSubmit: () {
         if (nameController.text.trim().isEmpty) {
           _message(context, 'Masukkan nama produk');
@@ -1537,7 +1548,7 @@ class _AddProductPageState extends State<_AddProductPage> {
         Navigator.of(context).pop();
       },
       children: [
-        const _PdfLabel('Product Image'),
+        _PdfLabel(l10n.text('product_image')),
         const SizedBox(height: 8),
         Container(
           height: 140,
@@ -1549,7 +1560,7 @@ class _AddProductPageState extends State<_AddProductPage> {
             child: FilledButton.icon(
               onPressed: () => _message(context, 'Pilih gambar produk'),
               icon: const Icon(Icons.file_upload_outlined, size: 18),
-              label: const Text('Upload image'),
+              label: Text(l10n.text('upload_image')),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.pdfText,
                 shape: const StadiumBorder(),
@@ -1559,24 +1570,24 @@ class _AddProductPageState extends State<_AddProductPage> {
         ),
         const SizedBox(height: 16),
         _WorkflowInput(
-          label: 'Product Name',
+          label: l10n.text('product_name'),
           hint: 'Chocolate Croissant',
           controller: nameController,
         ),
         _WorkflowDropdown(
-          label: 'Category',
+          label: l10n.text('category'),
           value: category,
           values: const ['Select product category', 'Pastry', 'Cake', 'Bread'],
           onChanged: (value) => setState(() => category = value),
         ),
         _WorkflowInput(
-          label: 'Description',
+          label: l10n.text('description'),
           hint: 'Describe your product ingredients, taste, and characteristics...',
           maxLines: 3,
           controller: descriptionController,
         ),
         _WorkflowInput(
-          label: 'Regular Price',
+          label: l10n.text('regular_price'),
           hint: '0',
           suffix: 'Rp',
           controller: priceController,
@@ -1604,56 +1615,59 @@ class _StartProductionPageState extends State<_StartProductionPage> {
   }
 
   @override
-  Widget build(BuildContext context) => _ProductionFormPage(
-    title: 'Start New Production',
-    subtitle: 'Record your production plan and monitor surplus risk\nbased on demand prediction.',
-    button: 'Start Production',
-    onSubmit: () {
-      if (product == 'Select product to produce' ||
-          quantity.text.trim().isEmpty) {
-        _message(context, 'Lengkapi produk dan jumlah produksi');
-        return;
-      }
-      _message(context, 'Production plan started');
-      Navigator.of(context).pop();
-    },
-    children: [
-      _WorkflowDropdown(
-        label: 'Product to Produce',
-        value: product,
-        values: const [
-          'Select product to produce',
-          'Raspberry Danish',
-          'Choco Croissant',
-        ],
-        onChanged: (value) => setState(() => product = value),
-      ),
-      _WorkflowInput(
-        label: 'Production Quantity',
-        hint: '0',
-        suffix: 'pcs',
-        controller: quantity,
-      ),
-      if (product != 'Select product to produce')
-        const Padding(
-          padding: EdgeInsets.only(top: 0, bottom: 8),
-          child: Text(
-            'Recommended: 20 pcs',
-            style: TextStyle(color: AppColors.success, fontSize: 12),
-          ),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return _ProductionFormPage(
+      title: l10n.text('start_new_production'),
+      subtitle: l10n.text('production_plan_subtitle'),
+      button: l10n.text('start_production'),
+      onSubmit: () {
+        if (product == 'Select product to produce' ||
+            quantity.text.trim().isEmpty) {
+          _message(context, 'Lengkapi produk dan jumlah produksi');
+          return;
+        }
+        _message(context, 'Production plan started');
+        Navigator.of(context).pop();
+      },
+      children: [
+        _WorkflowDropdown(
+          label: l10n.text('product_to_produce'),
+          value: product,
+          values: const [
+            'Select product to produce',
+            'Raspberry Danish',
+            'Choco Croissant',
+          ],
+          onChanged: (value) => setState(() => product = value),
         ),
-      const _WorkflowInput(
-        label: 'Production Date',
-        hint: 'DD/MM/YYYY',
-        icon: Icons.calendar_today_outlined,
-      ),
-      const _WorkflowInput(
-        label: 'Production Time',
-        hint: '10:00 am',
-        icon: Icons.schedule_outlined,
-      ),
-    ],
-  );
+        _WorkflowInput(
+          label: l10n.text('production_quantity'),
+          hint: '0',
+          suffix: 'pcs',
+          controller: quantity,
+        ),
+        if (product != 'Select product to produce')
+          Padding(
+            padding: EdgeInsets.only(top: 0, bottom: 8),
+            child: Text(
+              '${l10n.text('recommended')} 20 pcs',
+              style: TextStyle(color: AppColors.success, fontSize: 12),
+            ),
+          ),
+        _WorkflowInput(
+          label: l10n.text('production_date'),
+          hint: 'DD/MM/YYYY',
+          icon: Icons.calendar_today_outlined,
+        ),
+        _WorkflowInput(
+          label: l10n.text('production_time'),
+          hint: '10:00 am',
+          icon: Icons.schedule_outlined,
+        ),
+      ],
+    );
+  }
 }
 
 class _ProductionFormPage extends StatelessWidget {
@@ -1746,38 +1760,39 @@ class _RescueDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(15, 18, 15, 100),
       children: [
-        const Text(
-          'Give surplus food\na second chance',
+        Text(
+          l10n.text('rescue_subtitle'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 22),
         Row(
           children: [
-            const Text(
-              'Rescue Overview',
+            Text(
+              l10n.text('rescue_overview'),
               style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
             ),
             const Spacer(),
             TextButton(
               onPressed: () => _message(context, 'Rescue details'),
-              child: const Text(
-                'View Detail',
+              child: Text(
+                l10n.text('view_detail'),
                 style: TextStyle(color: AppColors.pdfMuted),
               ),
             ),
           ],
         ),
         const SizedBox(height: 4),
-        const Row(
+        Row(
           children: [
             Expanded(
               child: _RescueSummaryCard(
                 icon: Icons.explore_outlined,
                 value: '50',
-                label: 'Surplus Total',
+                label: l10n.text('surplus_total'),
                 color: AppColors.info,
               ),
             ),
@@ -1786,7 +1801,7 @@ class _RescueDashboard extends StatelessWidget {
               child: _RescueSummaryCard(
                 icon: Icons.favorite_border,
                 value: '45',
-                label: 'Donation',
+                label: l10n.text('donation'),
                 color: AppColors.success,
               ),
             ),
@@ -1795,7 +1810,7 @@ class _RescueDashboard extends StatelessWidget {
               child: _RescueSummaryCard(
                 icon: Icons.delete_outline,
                 value: '5',
-                label: 'Waste',
+                label: l10n.text('waste'),
                 color: AppColors.pdfOrange,
               ),
             ),
@@ -1804,15 +1819,15 @@ class _RescueDashboard extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
-            const Text(
-              'Food Rescue',
+            Text(
+              l10n.text('food_rescue'),
               style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
             ),
             const Spacer(),
             TextButton(
               onPressed: onStartRescue,
-              child: const Text(
-                'View All',
+              child: Text(
+                l10n.text('view_all'),
                 style: TextStyle(color: AppColors.pdfMuted),
               ),
             ),
@@ -1838,15 +1853,15 @@ class _RescueDashboard extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
-            const Text(
-              'Food Rescue',
+            Text(
+              l10n.text('food_rescue'),
               style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
             ),
             const Spacer(),
             TextButton(
               onPressed: () => _message(context, 'Semua riwayat rescue'),
-              child: const Text(
-                'View All',
+              child: Text(
+                l10n.text('view_all'),
                 style: TextStyle(color: AppColors.pdfMuted),
               ),
             ),
@@ -1925,6 +1940,7 @@ class _RescueProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       width: 177,
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -1952,8 +1968,8 @@ class _RescueProductCard extends StatelessWidget {
                 style: const TextStyle(color: AppColors.pdfMuted, fontSize: 11),
               ),
               const Spacer(),
-              const Text(
-                'Made at 9:00',
+              Text(
+                '${l10n.text('made_at')} 9:00',
                 style: TextStyle(color: AppColors.pdfMuted, fontSize: 11),
               ),
             ],
@@ -1968,7 +1984,7 @@ class _RescueProductCard extends StatelessWidget {
                 backgroundColor: AppColors.pdfText,
                 shape: const StadiumBorder(),
               ),
-              child: const Text('Rescue'),
+              child: Text(l10n.text('rescue')),
             ),
           ),
         ],
@@ -2386,20 +2402,22 @@ class _ProfilePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        const Center(
+        Center(
           child: Text(
-            'A bakery that provides a variety of fresh pastries,\nbreads and cakes every day at affordable prices.',
+            context.l10n.language == AppLanguage.indonesian
+                ? 'Toko roti yang menyediakan berbagai pastry, roti, dan kue segar setiap hari dengan harga terjangkau.'
+                : 'A bakery that provides a variety of fresh pastries, breads and cakes every day at affordable prices.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
           ),
         ),
         const SizedBox(height: 20),
-        const Row(
+        Row(
           children: [
             Expanded(
               child: _ProfileStat(
                 icon: Icons.star_border,
-                label: 'Rating',
+                label: context.l10n.text('rating'),
                 value: '4.8',
                 color: Color(0xFFFFC400),
               ),
@@ -2408,7 +2426,7 @@ class _ProfilePage extends StatelessWidget {
             Expanded(
               child: _ProfileStat(
                 icon: Icons.favorite_border,
-                label: 'Likes',
+                label: context.l10n.text('likes'),
                 value: '1.1k',
                 color: Color(0xFFFF4E63),
               ),
@@ -2417,7 +2435,7 @@ class _ProfilePage extends StatelessWidget {
             Expanded(
               child: _ProfileStat(
                 icon: Icons.delete_outline,
-                label: 'Ranking',
+                label: context.l10n.text('ranking'),
                 value: '#5',
                 color: AppColors.success,
               ),
@@ -2435,7 +2453,7 @@ class _ProfilePage extends StatelessWidget {
             children: [
               _ProfileMenuItem(
                 icon: Icons.person_outline,
-                label: 'Personal Information',
+                label: context.l10n.text('personal_information'),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const _PersonalInformationPage(),
@@ -2444,7 +2462,7 @@ class _ProfilePage extends StatelessWidget {
               ),
               _ProfileMenuItem(
                 icon: Icons.shopping_bag_outlined,
-                label: 'Shop Information',
+                label: context.l10n.text('shop_information'),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const _ShopInformationPage(),
@@ -2453,7 +2471,7 @@ class _ProfilePage extends StatelessWidget {
               ),
               _ProfileMenuItem(
                 icon: Icons.phone_outlined,
-                label: 'Customer Service',
+                label: context.l10n.text('customer_service'),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const _CustomerServicePage(),
@@ -2462,13 +2480,22 @@ class _ProfilePage extends StatelessWidget {
               ),
               _ProfileMenuItem(
                 icon: Icons.chat_bubble_outline,
-                label: 'FAQ',
+                label: context.l10n.text('faq'),
                 onTap: () => Navigator.of(context)
                     .push(MaterialPageRoute(builder: (_) => const _FaqPage())),
               ),
               _ProfileMenuItem(
+                icon: Icons.language_outlined,
+                label: context.l10n.text('language'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const LanguageSettingsScreen(),
+                  ),
+                ),
+              ),
+              _ProfileMenuItem(
                 icon: Icons.logout,
-                label: 'Logout',
+                label: context.l10n.text('logout'),
                 onTap: () => _confirmLogout(context),
               ),
             ],
@@ -2483,12 +2510,16 @@ void _confirmLogout(BuildContext context) {
   showDialog<void>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Logout'),
-      content: const Text('Are you sure you want to logout?'),
+      title: Text(context.l10n.text('logout')),
+      content: Text(
+        context.l10n.language == AppLanguage.indonesian
+            ? 'Apakah Anda yakin ingin keluar?'
+            : 'Are you sure you want to logout?',
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.text('cancel')),
         ),
         FilledButton(
           onPressed: () {
@@ -2499,7 +2530,7 @@ void _confirmLogout(BuildContext context) {
             );
           },
           style: FilledButton.styleFrom(backgroundColor: AppColors.pdfText),
-          child: const Text('Logout'),
+          child: Text(context.l10n.text('logout')),
         ),
       ],
     ),
@@ -2529,29 +2560,35 @@ class _PersonalInformationPageState extends State<_PersonalInformationPage> {
 
   @override
   Widget build(BuildContext context) => _ProfileDetailPage(
-    title: 'Personal Information',
-    subtitle: 'Manage your personal account information.',
-    buttonLabel: 'Save Changes',
+    title: context.l10n.text('personal_information'),
+    subtitle: context.l10n.text('personal_subtitle'),
+    buttonLabel: context.l10n.text('save_changes'),
     onButtonPressed: () {
       _message(context, 'Personal information updated');
       Navigator.of(context).pop();
     },
     children: [
       _ProfileTextField(
-        label: 'Full Name',
+        label: context.l10n.text('full_name'),
         controller: nameController,
-        hint: 'Enter your full name',
+        hint: context.l10n.language == AppLanguage.indonesian
+            ? 'Masukkan nama lengkap Anda'
+            : 'Enter your full name',
       ),
       _ProfileTextField(
-        label: 'Phone Number',
+        label: context.l10n.text('phone_number'),
         controller: phoneController,
-        hint: 'Enter your phone number',
+        hint: context.l10n.language == AppLanguage.indonesian
+            ? 'Masukkan nomor telepon Anda'
+            : 'Enter your phone number',
         keyboardType: TextInputType.phone,
       ),
       _ProfileTextField(
-        label: 'Email Address',
+        label: context.l10n.text('email_address'),
         controller: emailController,
-        hint: 'Enter your email address',
+        hint: context.l10n.language == AppLanguage.indonesian
+            ? 'Masukkan alamat email Anda'
+            : 'Enter your email address',
         keyboardType: TextInputType.emailAddress,
       ),
       const SizedBox(height: 8),
@@ -2562,7 +2599,7 @@ class _PersonalInformationPageState extends State<_PersonalInformationPage> {
           minimumSize: const Size.fromHeight(48),
           shape: const StadiumBorder(),
         ),
-        child: const Text('Change Password'),
+        child: Text(context.l10n.text('change_password')),
       ),
     ],
   );
@@ -2593,16 +2630,16 @@ class _ShopInformationPageState extends State<_ShopInformationPage> {
 
   @override
   Widget build(BuildContext context) => _ProfileDetailPage(
-    title: 'Shop Information',
-    subtitle: 'Keep your store information accurate and up to date.',
-    buttonLabel: 'Save Changes',
+    title: context.l10n.text('shop_information'),
+    subtitle: context.l10n.text('shop_subtitle'),
+    buttonLabel: context.l10n.text('save_changes'),
     onButtonPressed: () {
       _message(context, 'Shop information updated');
       Navigator.of(context).pop();
     },
     children: [
       _ProfileTextField(
-        label: 'Business Name',
+        label: context.l10n.text('business_name'),
         controller: nameController,
         hint: 'Enter your business name',
       ),
@@ -2613,11 +2650,11 @@ class _ShopInformationPageState extends State<_ShopInformationPage> {
         maxLines: 4,
       ),
       _ProfileTextField(
-        label: 'Business Address',
+        label: context.l10n.text('business_address'),
         controller: addressController,
         hint: 'Enter your business address',
       ),
-      const _PdfLabel('Food Category'),
+      _PdfLabel(context.l10n.text('category')),
       const SizedBox(height: 8),
       DropdownButtonFormField<String>(
         initialValue: category,
@@ -2640,8 +2677,8 @@ class _CustomerServicePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ProfileDetailPage(
-    title: 'Customer Service',
-    subtitle: 'We are here to help with your ResQFood account.',
+    title: context.l10n.text('customer_service'),
+    subtitle: context.l10n.text('customer_subtitle'),
     children: [
       const _SupportCard(
         icon: Icons.support_agent,
@@ -2668,8 +2705,8 @@ class _CustomerServicePage extends StatelessWidget {
         onTap: () => _message(context, 'Calling ResQFood Support'),
       ),
       const SizedBox(height: 16),
-      const Text(
-        'Support hours: Monday - Friday, 09:00 - 17:00',
+      Text(
+        context.l10n.text('support_hours'),
         style: TextStyle(color: AppColors.pdfMuted),
       ),
     ],
@@ -2704,8 +2741,8 @@ class _FaqPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ProfileDetailPage(
-    title: 'FAQ',
-    subtitle: 'Find answers to common questions about ResQFood.',
+    title: context.l10n.text('faq'),
+    subtitle: context.l10n.text('faq_subtitle'),
     children: [
       ...faqs.map(
         (faq) => Card(
@@ -3364,47 +3401,50 @@ class _PdfNavigationBar extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-    padding: const EdgeInsets.all(5),
-    decoration: BoxDecoration(
-      color: AppColors.pdfText,
-      borderRadius: BorderRadius.circular(30),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        _NavItem(
-          index: 0,
-          icon: Icons.home_outlined,
-          label: 'Home',
-          selectedIndex: selectedIndex,
-          onSelected: onSelected,
-        ),
-        _NavItem(
-          index: 1,
-          icon: Icons.bar_chart_outlined,
-          label: 'Production',
-          selectedIndex: selectedIndex,
-          onSelected: onSelected,
-        ),
-        _NavItem(
-          index: 2,
-          icon: Icons.explore_outlined,
-          label: 'Rescue',
-          selectedIndex: selectedIndex,
-          onSelected: onSelected,
-        ),
-        _NavItem(
-          index: 3,
-          icon: Icons.person_outline,
-          label: 'Profile',
-          selectedIndex: selectedIndex,
-          onSelected: onSelected,
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: AppColors.pdfText,
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _NavItem(
+            index: 0,
+            icon: Icons.home_outlined,
+            label: l10n.text('home'),
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          ),
+          _NavItem(
+            index: 1,
+            icon: Icons.bar_chart_outlined,
+            label: l10n.text('production'),
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          ),
+          _NavItem(
+            index: 2,
+            icon: Icons.explore_outlined,
+            label: l10n.text('rescue'),
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          ),
+          _NavItem(
+            index: 3,
+            icon: Icons.person_outline,
+            label: l10n.text('profile'),
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _NavItem extends StatelessWidget {
