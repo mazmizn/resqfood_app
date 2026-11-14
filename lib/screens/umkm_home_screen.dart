@@ -1522,7 +1522,7 @@ class _AddProductPageState extends State<_AddProductPage> {
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
   final priceController = TextEditingController();
-  String category = 'Select product category';
+  String category = 'select_product_category';
 
   @override
   void dispose() {
@@ -1576,8 +1576,15 @@ class _AddProductPageState extends State<_AddProductPage> {
         ),
         _WorkflowDropdown(
           label: l10n.text('category'),
-          value: category,
-          values: const ['Select product category', 'Pastry', 'Cake', 'Bread'],
+          value: category == 'select_product_category'
+              ? l10n.text('select_product_category')
+              : category,
+          values: [
+            l10n.text('select_product_category'),
+            l10n.text('pastry'),
+            l10n.text('cake'),
+            l10n.text('bread'),
+          ],
           onChanged: (value) => setState(() => category = value),
         ),
         _WorkflowInput(
@@ -1605,7 +1612,7 @@ class _StartProductionPage extends StatefulWidget {
 }
 
 class _StartProductionPageState extends State<_StartProductionPage> {
-  String product = 'Select product to produce';
+  String product = 'select_product';
   final quantity = TextEditingController();
 
   @override
@@ -1622,7 +1629,7 @@ class _StartProductionPageState extends State<_StartProductionPage> {
       subtitle: l10n.text('production_plan_subtitle'),
       button: l10n.text('start_production'),
       onSubmit: () {
-        if (product == 'Select product to produce' ||
+        if (product == l10n.text('select_product') ||
             quantity.text.trim().isEmpty) {
           _message(context, 'Lengkapi produk dan jumlah produksi');
           return;
@@ -1633,9 +1640,11 @@ class _StartProductionPageState extends State<_StartProductionPage> {
       children: [
         _WorkflowDropdown(
           label: l10n.text('product_to_produce'),
-          value: product,
-          values: const [
-            'Select product to produce',
+          value: product == 'select_product'
+              ? l10n.text('select_product')
+              : product,
+          values: [
+            l10n.text('select_product'),
             'Raspberry Danish',
             'Choco Croissant',
           ],
@@ -1647,7 +1656,7 @@ class _StartProductionPageState extends State<_StartProductionPage> {
           suffix: 'pcs',
           controller: quantity,
         ),
-        if (product != 'Select product to produce')
+        if (product != l10n.text('select_product'))
           Padding(
             padding: EdgeInsets.only(top: 0, bottom: 8),
             child: Text(
@@ -2091,7 +2100,7 @@ class _StartRescuePage extends StatefulWidget {
 
 class _StartRescuePageState extends State<_StartRescuePage> {
   String product = 'Choco Croissant';
-  String pickup = 'Select pickup method';
+  String pickup = 'select_pickup_method';
   final quantity = TextEditingController(text: '5');
   final notes = TextEditingController();
 
@@ -2103,7 +2112,7 @@ class _StartRescuePageState extends State<_StartRescuePage> {
   }
 
   void _findCommunity() {
-    if (pickup == 'Select pickup method') {
+    if (pickup == context.l10n.text('select_pickup_method')) {
       _message(context, 'Pilih pickup method terlebih dahulu');
       return;
     }
@@ -2114,41 +2123,43 @@ class _StartRescuePageState extends State<_StartRescuePage> {
 
   @override
   Widget build(BuildContext context) => _ProductionFormPage(
-    title: 'Start Rescue',
-    subtitle: 'Provide details about your surplus products and\nchoose their next destination.',
-    button: 'Find a Community',
+    title: context.l10n.text('start_rescue'),
+    subtitle: context.l10n.text('start_rescue_subtitle'),
+    button: context.l10n.text('find_community'),
     onSubmit: _findCommunity,
     children: [
       _WorkflowDropdown(
-        label: 'Product Name',
+        label: context.l10n.text('product_name'),
         value: product,
         values: const ['Choco Croissant', 'Raspberry Danish'],
         onChanged: (value) => setState(() => product = value),
       ),
       _WorkflowInput(
-        label: 'Quantity',
+        label: context.l10n.text('production_quantity'),
         hint: '5',
         suffix: 'pcs',
         controller: quantity,
       ),
       _WorkflowDropdown(
-        label: 'Pickup Method',
-        value: pickup,
-        values: const [
-          'Select pickup method',
-          'Self Pickup',
-          'Community Pickup',
+        label: context.l10n.text('pickup_method'),
+        value: pickup == 'select_pickup_method'
+            ? context.l10n.text('select_pickup_method')
+            : pickup,
+        values: [
+          context.l10n.text('select_pickup_method'),
+          context.l10n.text('self_pickup'),
+          context.l10n.text('community_pickup'),
         ],
         onChanged: (value) => setState(() => pickup = value),
       ),
-      const _WorkflowInput(
-        label: 'Pickup Deadline',
+      _WorkflowInput(
+        label: context.l10n.text('pickup_deadline'),
         hint: '10:00 am',
         icon: Icons.schedule_outlined,
       ),
       _WorkflowInput(
-        label: 'Notes (Optional)',
-        hint: 'Add any additional notes...',
+        label: context.l10n.text('notes_optional'),
+        hint: context.l10n.text('add_notes'),
         maxLines: 3,
         controller: notes,
       ),
@@ -2160,136 +2171,142 @@ class _SearchingCommunitiesPage extends StatelessWidget {
   const _SearchingCommunitiesPage();
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.pdfBackground,
-    body: SafeArea(
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(
-              onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(Icons.arrow_back),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.arrow_back),
+              ),
             ),
-          ),
-          const Spacer(),
-          Image.asset('assets/images/logo2.png', height: 220),
-          const SizedBox(height: 34),
-          const Text(
-            'Searching for Communities...',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
-          ),
-          const SizedBox(height: 4),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24),
-            child: Text(
-              'We’re finding nearby communities and organizations\nthat can receive your surplus products',
+            const Spacer(),
+            Image.asset('assets/images/logo2.png', height: 220),
+            const SizedBox(height: 34),
+            Text(
+              l10n.text('searching_communities'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
             ),
-          ),
-          const Spacer(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-            child: Column(
-              children: [
-                _ProductionActionButton(
-                  label: 'Keep Waiting',
-                  onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(
-                      builder: (_) => const _CommunityFoundPage(),
+            const SizedBox(height: 4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                l10n.text('communities_description'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+              ),
+            ),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: Column(
+                children: [
+                  _ProductionActionButton(
+                    label: l10n.text('keep_waiting'),
+                    onPressed: () => Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (_) => const _CommunityFoundPage(),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  height: 48,
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () =>
-                        Navigator.of(context)
-                            .popUntil((route) => route.isFirst),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.pdfText,
-                      shape: const StadiumBorder(),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 48,
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          Navigator.of(context)
+                              .popUntil((route) => route.isFirst),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.pdfText,
+                        shape: const StadiumBorder(),
+                      ),
+                      child: Text(l10n.text('cancel')),
                     ),
-                    child: const Text('Cancel'),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _CommunityFoundPage extends StatelessWidget {
   const _CommunityFoundPage();
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.pdfBackground,
-    body: SafeArea(
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(
-              onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(Icons.arrow_back),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.arrow_back),
+              ),
             ),
-          ),
-          const Spacer(),
-          const Text(
-            'Community Found!',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
-          ),
-          const SizedBox(height: 4),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 22),
-            child: Text(
-              'Here’s the nearby community that can receive your\nsurplus products.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+            const Spacer(),
+            Text(
+              l10n.text('community_found'),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
             ),
-          ),
-          const SizedBox(height: 30),
-          const _CommunityCard(),
-          const Spacer(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-            child: Column(
-              children: [
-                _ProductionActionButton(
-                  label: 'Accept',
-                  onPressed: () {
-                    _message(context, 'Community berhasil dipilih');
-                    Navigator.of(context).popUntil((route) => route.isFirst);
-                  },
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  height: 48,
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.pdfText,
-                      shape: const StadiumBorder(),
-                    ),
-                    child: const Text('Search Again'),
+            const SizedBox(height: 4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 22),
+              child: Text(
+                l10n.text('nearby_community_description'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
+              ),
+            ),
+            const SizedBox(height: 30),
+            const _CommunityCard(),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: Column(
+                children: [
+                  _ProductionActionButton(
+                    label: l10n.text('accept'),
+                    onPressed: () {
+                      _message(context, 'Community berhasil dipilih');
+                      Navigator.of(context).popUntil((route) => route.isFirst);
+                    },
                   ),
-                ),
-              ],
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 48,
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.pdfText,
+                        shape: const StadiumBorder(),
+                      ),
+                      child: Text(l10n.text('search_again')),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _CommunityCard extends StatelessWidget {
@@ -2297,6 +2314,7 @@ class _CommunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
@@ -2304,7 +2322,7 @@ class _CommunityCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -2325,7 +2343,7 @@ class _CommunityCard extends StatelessWidget {
           ),
           SizedBox(height: 8),
           Text(
-            'A community-based foundation focused on providing food support for underprivileged families.',
+            l10n.text('community_description'),
             style: TextStyle(color: AppColors.pdfMuted, height: 1.4),
           ),
           SizedBox(height: 12),
@@ -2338,7 +2356,7 @@ class _CommunityCard extends StatelessWidget {
               ),
               SizedBox(width: 5),
               Text(
-                'Sempur, Bogor',
+                l10n.text('location'),
                 style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
               ),
               Spacer(),
@@ -2356,14 +2374,14 @@ class _CommunityCard extends StatelessWidget {
               Icon(Icons.info_outline, size: 18, color: AppColors.pdfMuted),
               SizedBox(width: 5),
               Text(
-                'Non-Profit Organization',
+                l10n.text('non_profit'),
                 style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
               ),
               Spacer(),
               Icon(Icons.groups_outlined, size: 18, color: AppColors.pdfMuted),
               SizedBox(width: 5),
               Text(
-                '120+ beneficiaries',
+                l10n.text('beneficiaries'),
                 style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
               ),
             ],
@@ -2680,29 +2698,54 @@ class _CustomerServicePage extends StatelessWidget {
     title: context.l10n.text('customer_service'),
     subtitle: context.l10n.text('customer_subtitle'),
     children: [
-      const _SupportCard(
+      _SupportCard(
         icon: Icons.support_agent,
         title: 'ResQFood Support',
-        description: 'Get help with your account, products, or transactions.',
+        description: context.l10n.language == AppLanguage.indonesian
+            ? 'Dapatkan bantuan untuk akun, produk, atau transaksi Anda.'
+            : 'Get help with your account, products, or transactions.',
       ),
       const SizedBox(height: 16),
       _SupportAction(
         icon: Icons.chat_outlined,
-        title: 'Chat with Support',
-        subtitle: 'Usually replies within a few minutes',
-        onTap: () => _message(context, 'Support chat opened'),
+        title: context.l10n.language == AppLanguage.indonesian
+            ? 'Chat dengan Dukungan'
+            : 'Chat with Support',
+        subtitle: context.l10n.language == AppLanguage.indonesian
+            ? 'Biasanya membalas dalam beberapa menit'
+            : 'Usually replies within a few minutes',
+        onTap: () => _message(
+          context,
+          context.l10n.language == AppLanguage.indonesian
+              ? 'Chat dukungan dibuka'
+              : 'Support chat opened',
+        ),
       ),
       _SupportAction(
         icon: Icons.email_outlined,
-        title: 'Email Support',
+        title: context.l10n.language == AppLanguage.indonesian
+            ? 'Email Dukungan'
+            : 'Email Support',
         subtitle: 'resqfood@gmail.com',
-        onTap: () => _message(context, 'Email support selected'),
+        onTap: () => _message(
+          context,
+          context.l10n.language == AppLanguage.indonesian
+              ? 'Email dukungan dipilih'
+              : 'Email support selected',
+        ),
       ),
       _SupportAction(
         icon: Icons.phone_outlined,
-        title: 'Call Support',
+        title: context.l10n.language == AppLanguage.indonesian
+            ? 'Telepon Dukungan'
+            : 'Call Support',
         subtitle: '0812 3456 7890',
-        onTap: () => _message(context, 'Calling ResQFood Support'),
+        onTap: () => _message(
+          context,
+          context.l10n.language == AppLanguage.indonesian
+              ? 'Menghubungi Dukungan ResQFood'
+              : 'Calling ResQFood Support',
+        ),
       ),
       const SizedBox(height: 16),
       Text(
@@ -2716,63 +2759,50 @@ class _CustomerServicePage extends StatelessWidget {
 class _FaqPage extends StatelessWidget {
   const _FaqPage();
 
-  static const faqs = [
-    (
-      'How do I add a new product?',
-      'Open the Production tab, choose View All, then select Add New Product.',
-    ),
-    (
-      'How do I start a production plan?',
-      'Open the Production tab and tap Start New Production. Complete the product, quantity, date, and time fields.',
-    ),
-    (
-      'How do I rescue surplus food?',
-      'Open the Rescue tab, tap Rescue or Start Rescue, then provide the pickup details and search for a community.',
-    ),
-    (
-      'How can I change my shop information?',
-      'Open Profile, select Shop Information, edit the fields, and tap Save Changes.',
-    ),
-    (
-      'What should I do if I forget my password?',
-      'Use Forgot password?? on the Login page and follow the phone verification and password reset steps.',
-    ),
-  ];
-
   @override
-  Widget build(BuildContext context) => _ProfileDetailPage(
-    title: context.l10n.text('faq'),
-    subtitle: context.l10n.text('faq_subtitle'),
-    children: [
-      ...faqs.map(
-        (faq) => Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(horizontal: 16),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            title: Text(faq.$1),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  faq.$2,
-                  style: const TextStyle(
-                    color: AppColors.pdfMuted,
-                    height: 1.4,
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final faqs = [
+      (l10n.text('how_add_product'), l10n.text('faq_add_product')),
+      (l10n.text('how_start_production'), l10n.text('faq_start_production')),
+      (l10n.text('how_rescue_food'), l10n.text('faq_rescue_food')),
+      (l10n.text('how_change_shop'), l10n.text('faq_change_shop')),
+      (l10n.text('how_forgot_password'), l10n.text('faq_forgot_password')),
+    ];
+    return _ProfileDetailPage(
+      title: l10n.text('faq'),
+      subtitle: l10n.text('faq_subtitle'),
+      children: [
+        ...faqs.map(
+          (faq) => Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: ExpansionTile(
+              tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              title: Text(faq.$1),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    faq.$2,
+                    style: const TextStyle(
+                      color: AppColors.pdfMuted,
+                      height: 1.4,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class _ProfileDetailPage extends StatelessWidget {
@@ -3110,95 +3140,102 @@ class _NotificationsPage extends StatefulWidget {
 
 class _NotificationsPageState extends State<_NotificationsPage> {
   int filter = 0;
-  final filters = const ['All', 'Today', 'Earlier'];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.pdfBackground,
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-        children: [
-          Row(
-            children: [
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: const Icon(Icons.arrow_back, size: 22),
-              ),
-              const SizedBox(width: 14),
-              const Text(
-                'Notifications',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Row(
-            children: filters
-                .asMap()
-                .entries
-                .map(
-                  (entry) => Expanded(
-                    child: GestureDetector(
-                      onTap: () => setState(() => filter = entry.key),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 11),
-                        decoration: BoxDecoration(
-                          color: filter == entry.key
-                              ? AppColors.pdfText
-                              : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          entry.value,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final filters = [
+      l10n.text('all'),
+      l10n.text('today'),
+      l10n.text('earlier'),
+    ];
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+          children: [
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: const Icon(Icons.arrow_back, size: 22),
+                ),
+                const SizedBox(width: 14),
+                Text(
+                  l10n.text('notifications'),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Row(
+              children: filters
+                  .asMap()
+                  .entries
+                  .map(
+                    (entry) => Expanded(
+                      child: GestureDetector(
+                        onTap: () => setState(() => filter = entry.key),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 11),
+                          decoration: BoxDecoration(
                             color: filter == entry.key
-                                ? Colors.white
-                                : AppColors.pdfMuted,
-                            fontSize: 12,
+                                ? AppColors.pdfText
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            entry.value,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: filter == entry.key
+                                  ? Colors.white
+                                  : AppColors.pdfMuted,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                )
-                .toList(),
-          ),
-          const SizedBox(height: 22),
-          const Text(
-            'Today, Sep 13',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 10),
-          const _NotificationTile(
-            icon: Icons.auto_awesome,
-            title: 'Production recommendation is ready',
-            detail: 'Your demand prediction has been updated.',
-            time: '10:24 AM',
-          ),
-          const _NotificationTile(
-            icon: Icons.volunteer_activism_outlined,
-            title: 'New rescue request',
-            detail: 'A community wants to collect your surplus.',
-            time: '09:10 AM',
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Earlier',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 10),
-          const _NotificationTile(
-            icon: Icons.check_circle_outline,
-            title: 'Rescue completed',
-            detail: 'Your food rescue was successfully collected.',
-            time: 'Yesterday',
-          ),
-        ],
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 22),
+            Text(
+              l10n.text('today_date'),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            _NotificationTile(
+              icon: Icons.auto_awesome,
+              title: l10n.text('production_recommendation_ready'),
+              detail: l10n.text('demand_prediction_updated'),
+              time: '10:24 AM',
+            ),
+            _NotificationTile(
+              icon: Icons.volunteer_activism_outlined,
+              title: l10n.text('new_rescue_request'),
+              detail: l10n.text('community_collect_surplus'),
+              time: '09:10 AM',
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.text('earlier'),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            _NotificationTile(
+              icon: Icons.check_circle_outline,
+              title: l10n.text('rescue_completed'),
+              detail: l10n.text('food_rescue_collected'),
+              time: 'Yesterday',
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _NotificationTile extends StatelessWidget {
