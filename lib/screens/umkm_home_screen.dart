@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../localization/app_localizations.dart';
 import '../localization/language_scope.dart';
+import 'buyer_home_screen.dart';
 import 'language_selection_screen.dart';
 import '../theme/app_theme.dart';
 
@@ -88,6 +89,12 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
           MaterialPageRoute(builder: (_) => const UmkmHomeScreen()),
         );
       case _DemoAccountStatus.active:
+        if (account.roleKey == 'buyer') {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const BuyerHomeScreen()),
+          );
+          return;
+        }
         _message(
           context,
           l10n
