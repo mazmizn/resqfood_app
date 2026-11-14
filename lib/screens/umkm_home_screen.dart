@@ -4,6 +4,7 @@ import '../localization/app_localizations.dart';
 import '../localization/language_scope.dart';
 import 'buyer_home_screen.dart';
 import 'community_food_screen.dart';
+import 'community_waste_screen.dart';
 import 'language_selection_screen.dart';
 import '../theme/app_theme.dart';
 
@@ -99,6 +100,12 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
         if (account.roleKey == 'food_community') {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (_) => const FoodCommunityHomeScreen()),
+          );
+          return;
+        }
+        if (account.roleKey == 'waste_community') {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const WasteCommunityHomeScreen()),
           );
           return;
         }
