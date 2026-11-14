@@ -64,6 +64,10 @@ class AppLocalizations {
       'rejected_status': 'PENDAFTARAN DITOLAK',
       'rejected_title': 'Data belum dapat disetujui',
       'rejected_description': 'Alasan penolakan: dokumen usaha belum lengkap.',
+      'suspended_status': 'AKUN DINONAKTIFKAN',
+      'suspended_title': 'Akses akun dihentikan sementara',
+      'suspended_description': 'Hubungi tim ResQFood untuk mendapatkan bantuan terkait status akun Anda.',
+      'support_email': 'resqfood@gmail.com',
       'account_rejected_login': 'Pendaftaran akun ditolak.',
       'account_suspended_login': 'Akun sedang dinonaktifkan.',
       'invalid_account_login': 'Kredensial akun tidak valid.',
@@ -293,6 +297,11 @@ class AppLocalizations {
       'rejected_title': 'Data could not be approved',
       'rejected_description':
           'Reason for rejection: business documents are incomplete.',
+      'suspended_status': 'ACCOUNT SUSPENDED',
+      'suspended_title': 'Account access temporarily suspended',
+      'suspended_description':
+          'Contact the ResQFood team for help regarding your account status.',
+      'support_email': 'resqfood@gmail.com',
       'account_rejected_login': 'Account registration was rejected.',
       'account_suspended_login': 'The account has been suspended.',
       'invalid_account_login': 'The account credentials are invalid.',
