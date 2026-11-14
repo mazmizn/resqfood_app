@@ -56,6 +56,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
+  String? loginError;
 
   @override
   void dispose() {
@@ -69,7 +70,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
     final email = emailController.text.trim().toLowerCase();
     final password = passwordController.text;
     if (email.isEmpty || password.length < 6) {
-      _message(context, l10n.text('password_minimum_login'));
+      setState(() => loginError = l10n.text('invalid_credentials'));
       return;
     }
 
@@ -77,7 +78,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
         .where((candidate) => candidate.email == email)
         .firstOrNull;
     if (account == null) {
-      _message(context, l10n.text('account_not_found'));
+      setState(() => loginError = l10n.text('invalid_credentials'));
       return;
     }
 
@@ -106,7 +107,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
           MaterialPageRoute(builder: (_) => const SuspendedAccountScreen()),
         );
       case _DemoAccountStatus.invalid:
-        _message(context, l10n.text('invalid_account_login'));
+        setState(() => loginError = l10n.text('invalid_credentials'));
     }
   }
 
@@ -198,6 +199,11 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
               controller: emailController,
               keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(hintText: l10n.text('email_hint')),
+              onChanged: (_) {
+                if (loginError != null) {
+                  setState(() => loginError = null);
+                }
+              },
             ),
             const SizedBox(height: 18),
             _PdfLabel(l10n.text('password')),
@@ -208,7 +214,20 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
               decoration: InputDecoration(
                 hintText: l10n.text('enter_password'),
                 suffixIcon: Icon(Icons.visibility_outlined, size: 19),
+                errorText: loginError,
+                errorMaxLines: 2,
+                errorBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.red),
+                ),
+                focusedErrorBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.red, width: 2),
+                ),
               ),
+              onChanged: (_) {
+                if (loginError != null) {
+                  setState(() => loginError = null);
+                }
+              },
             ),
             const SizedBox(height: 16),
             Row(

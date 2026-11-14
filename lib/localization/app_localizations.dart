@@ -57,6 +57,8 @@ class AppLocalizations {
       'sign_up': 'Daftar',
       'password_minimum_login': 'Gunakan kata sandi minimal 6 karakter.',
       'account_not_found': 'Email atau kata sandi tidak valid.',
+      'invalid_credentials':
+          'Email atau kata sandi salah. Periksa kembali kredensial Anda.',
       'account_pending_login': 'Akun masih menunggu verifikasi.',
       'pending_status': 'STATUS PENDING',
       'pending_title': 'Pendaftaran sedang diperiksa',
@@ -289,6 +291,8 @@ class AppLocalizations {
       'sign_up': 'Sign Up',
       'password_minimum_login': 'Use a password with at least 6 characters.',
       'account_not_found': 'Invalid email or password.',
+      'invalid_credentials':
+          'Invalid email or password. Please check your credentials.',
       'account_pending_login': 'The account is waiting for verification.',
       'pending_status': 'STATUS PENDING',
       'pending_title': 'Registration is being reviewed',
