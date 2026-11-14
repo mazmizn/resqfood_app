@@ -109,7 +109,9 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
             Center(
               child: TextButton(
                 onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const RegistrationRoleSelectionScreen(),
+                  ),
                 ),
                 child: Text.rich(
                   TextSpan(
@@ -204,6 +206,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
       body: SafeArea(
@@ -232,10 +235,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 children: [
                   _PdfButton(
                     label: step == 0
-                        ? 'Send Verification Code'
+                        ? l10n.text('send_verification_code')
                         : step == 1
-                        ? 'Verification'
-                        : 'Save Password',
+                        ? l10n.text('verification')
+                        : l10n.text('save_password'),
                     onPressed: _continue,
                   ),
                   const SizedBox(height: 10),
@@ -245,8 +248,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         : () => Navigator.of(context).pop(),
                     child: Text(
                       step == 1
-                          ? "Haven't received the code? Resend"
-                          : 'Back to Login',
+                          ? l10n.text('resend_code')
+                          : l10n.text('back_to_login'),
                     ),
                   ),
                 ],
@@ -259,20 +262,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildPhoneStep() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Forgot password??',
+        Text(
+          l10n.text('forgot_password_title'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'We will send a verification code to reset your password.',
+        Text(
+          l10n.text('forgot_password_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 32),
-        const _PdfLabel('Phone Number'),
+        _PdfLabel(l10n.text('phone_number')),
         const SizedBox(height: 8),
         TextField(
           controller: phoneController,
@@ -284,16 +288,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildOtpStep() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'OTP Verification',
+        Text(
+          l10n.text('otp_verification'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Log in with the verification code that was sent to your phone number.',
+        Text(
+          l10n.text('otp_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 22),
@@ -328,22 +333,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildNewPasswordStep() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Create Password',
+        Text(
+          l10n.text('create_password'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Create a new password to secure your account again.',
+        Text(
+          l10n.text('create_password_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 24),
         _passwordField(
-          'New Password',
-          'Enter password baru',
+          l10n.text('new_password'),
+          l10n.text('enter_password'),
           newPasswordController,
           obscureText: !showNewPassword,
           suffixIcon: IconButton(
@@ -356,8 +362,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
         _passwordField(
-          'Confirm New Password',
-          'Ulangi kata sandi baru',
+          l10n.text('confirm_new_password'),
+          l10n.text('enter_password'),
           confirmPasswordController,
           obscureText: !showConfirmPassword,
           suffixIcon: IconButton(
@@ -394,6 +400,383 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class RegistrationRoleSelectionScreen extends StatelessWidget {
+  const RegistrationRoleSelectionScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.pdfBackground,
+        title: Text(l10n.text('choose_user_type')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(
+            l10n.text('choose_user_type_subtitle'),
+            style: const TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 24),
+          _RegistrationRoleCard(
+            icon: Icons.shopping_bag_outlined,
+            title: l10n.text('budget_buyer'),
+            subtitle: l10n.text('budget_buyer_subtitle'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const BuyerRegistrationScreen(),
+              ),
+            ),
+          ),
+          _RegistrationRoleCard(
+            icon: Icons.storefront_outlined,
+            title: l10n.text('umkm_owner'),
+            subtitle: l10n.text('umkm_owner_subtitle'),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
+          ),
+          _RegistrationRoleCard(
+            icon: Icons.groups_outlined,
+            title: l10n.text('community'),
+            subtitle: l10n.text('community_subtitle'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const CommunityPartnershipScreen(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RegistrationRoleCard extends StatelessWidget {
+  const _RegistrationRoleCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 14),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(16),
+        leading: Icon(icon, color: AppColors.pdfOrange, size: 30),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(subtitle),
+        ),
+        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+class BuyerRegistrationScreen extends StatefulWidget {
+  const BuyerRegistrationScreen({super.key});
+
+  @override
+  State<BuyerRegistrationScreen> createState() =>
+      _BuyerRegistrationScreenState();
+}
+
+class _BuyerRegistrationScreenState extends State<BuyerRegistrationScreen> {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmController = TextEditingController();
+  bool showPassword = false;
+  bool showConfirmPassword = false;
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmController.dispose();
+    super.dispose();
+  }
+
+  void _register() {
+    final l10n = context.l10n;
+    if ([
+      nameController,
+      emailController,
+      phoneController,
+      passwordController,
+      confirmController,
+    ].any((controller) => controller.text.trim().isEmpty)) {
+      _message(context, l10n.text('complete_required_data'));
+      return;
+    }
+    if (passwordController.text.length < 6 ||
+        passwordController.text != confirmController.text) {
+      _message(context, l10n.text('password_not_match'));
+      return;
+    }
+    _message(context, l10n.text('registration_success'));
+    Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.pdfBackground,
+        title: Text(l10n.text('buyer_registration')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        children: [
+          Text(
+            l10n.text('buyer_registration_subtitle'),
+            style: const TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 22),
+          _buyerField(
+            l10n.text('full_name'),
+            l10n.text('name_hint'),
+            nameController,
+          ),
+          _buyerField(
+            l10n.text('email'),
+            l10n.text('email_hint'),
+            emailController,
+            keyboardType: TextInputType.emailAddress,
+          ),
+          _buyerField(
+            l10n.text('phone_number'),
+            l10n.text('phone_hint'),
+            phoneController,
+            keyboardType: TextInputType.phone,
+          ),
+          _buyerField(
+            l10n.text('password'),
+            l10n.text('minimum_password'),
+            passwordController,
+            obscureText: !showPassword,
+            suffixIcon: _visibilityButton(
+              showPassword,
+              () => setState(() => showPassword = !showPassword),
+            ),
+          ),
+          _buyerField(
+            l10n.text('confirm_password'),
+            l10n.text('minimum_password'),
+            confirmController,
+            obscureText: !showConfirmPassword,
+            suffixIcon: _visibilityButton(
+              showConfirmPassword,
+              () => setState(() => showConfirmPassword = !showConfirmPassword),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.text('account_activation'),
+            style: const TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 24),
+          _PdfButton(
+            label: l10n.text('create_buyer_account'),
+            onPressed: _register,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buyerField(
+    String label,
+    String hint,
+    TextEditingController controller, {
+    TextInputType? keyboardType,
+    bool obscureText = false,
+    Widget? suffixIcon,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _PdfLabel(label),
+          const SizedBox(height: 8),
+          TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            obscureText: obscureText,
+            decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _visibilityButton(bool visible, VoidCallback onPressed) {
+    return IconButton(
+      onPressed: onPressed,
+      icon: Icon(
+        visible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+      ),
+    );
+  }
+}
+
+class CommunityPartnershipScreen extends StatelessWidget {
+  const CommunityPartnershipScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final steps = [
+      l10n.text('step_contact'),
+      l10n.text('step_evaluation'),
+      l10n.text('step_account'),
+      l10n.text('step_activation'),
+    ];
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.pdfBackground,
+        title: Text(l10n.text('community_partnership')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Icon(
+            Icons.handshake_outlined,
+            size: 72,
+            color: AppColors.pdfOrange,
+          ),
+          const SizedBox(height: 18),
+          Text(
+            l10n.text('community_account_created'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.text('community_partnership_description'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.pdfMuted),
+          ),
+          const SizedBox(height: 28),
+          Text(
+            l10n.text('partnership_steps'),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          ...steps.asMap().entries.map(
+            (entry) => ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: CircleAvatar(
+                backgroundColor: AppColors.pdfOrange,
+                child: Text(
+                  '${entry.key + 1}',
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+              title: Text(entry.value),
+            ),
+          ),
+          const SizedBox(height: 18),
+          _PdfButton(
+            label: l10n.text('contact_resqfood_team'),
+            onPressed: () => _message(context, l10n.text('contact_sent')),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const CommunityPartnershipStatusScreen(),
+              ),
+            ),
+            child: Text(l10n.text('view_partnership_status')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CommunityPartnershipStatusScreen extends StatelessWidget {
+  const CommunityPartnershipStatusScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.pdfBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.pdfBackground,
+        title: Text(l10n.text('partnership_status')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          _PartnershipStatusCard(
+            icon: Icons.hourglass_top_rounded,
+            title: l10n.text('partnership_under_review'),
+            color: AppColors.pdfOrange,
+          ),
+          const SizedBox(height: 14),
+          _PartnershipStatusCard(
+            icon: Icons.check_circle_outline_rounded,
+            title: l10n.text('partnership_approved'),
+            color: Colors.green,
+          ),
+          const SizedBox(height: 14),
+          _PartnershipStatusCard(
+            icon: Icons.info_outline_rounded,
+            title: l10n.text('partnership_not_approved'),
+            color: AppColors.pdfMuted,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PartnershipStatusCard extends StatelessWidget {
+  const _PartnershipStatusCard({
+    required this.icon,
+    required this.title,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String title;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(16),
+        leading: Icon(icon, color: color, size: 30),
+        title: Text(title),
       ),
     );
   }
@@ -437,17 +820,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void _continue() {
+    final l10n = context.l10n;
     if (step == 0 &&
         (fullNameController.text.trim().isEmpty ||
             phoneController.text.trim().isEmpty ||
             passwordController.text.isEmpty ||
             confirmPasswordController.text.isEmpty)) {
-      _message(context, 'Lengkapi semua data pribadi terlebih dahulu');
+      _message(context, l10n.text('complete_required_data'));
       return;
     }
     if (step == 0 &&
         passwordController.text != confirmPasswordController.text) {
-      _message(context, 'Password dan konfirmasi password harus sama');
+      _message(context, l10n.text('password_not_match'));
       return;
     }
     if (step == 1 &&
@@ -456,15 +840,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
             addressController.text.trim().isEmpty ||
             foodCategory.isEmpty ||
             operationalHours.isEmpty)) {
-      _message(context, 'Lengkapi semua informasi toko terlebih dahulu');
+      _message(context, l10n.text('complete_required_data'));
       return;
     }
     if (step == 2) {
       if (!agreedToPolicies) {
-        _message(context, 'Setujui Privacy Policy dan Terms & Conditions');
+        _message(context, l10n.text('accept_policies'));
         return;
       }
-      _message(context, 'Registrasi berhasil');
+      _message(context, l10n.text('registration_success'));
       Navigator.of(context).pop();
       return;
     }
@@ -475,6 +859,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
       body: SafeArea(
@@ -494,7 +879,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    'Step ${step + 1} of 3',
+                    l10n
+                        .text('register_step')
+                        .replaceFirst('{step}', '${step + 1}'),
                     style: const TextStyle(color: AppColors.pdfMuted),
                   ),
                   const SizedBox(height: 8),
@@ -517,19 +904,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 children: [
                   _PdfButton(
-                    label: step == 2 ? 'I Agree & Sign Up' : 'Continue',
+                    label: step == 2
+                        ? l10n.text('agree_and_sign_up')
+                        : l10n.text('continue'),
                     onPressed: _continue,
                   ),
                   const SizedBox(height: 10),
                   TextButton(
                     onPressed: _showLogin,
-                    child: const Text.rich(
+                    child: Text.rich(
                       TextSpan(
-                        text: 'Already have an account? ',
+                        text: l10n.text('already_have_account'),
                         style: TextStyle(color: AppColors.pdfText),
                         children: [
                           TextSpan(
-                            text: 'Login',
+                            text: l10n.text('login'),
                             style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ],
@@ -546,29 +935,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _buildPersonalIdentity() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Personal Identity',
+        Text(
+          l10n.text('personal_identity'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Complete your personal information to create a shop owner account.',
+        Text(
+          l10n.text('personal_identity_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 24),
-        _registerField('Full Name', 'John Grisham', fullNameController),
         _registerField(
-          'Phone Number',
+          l10n.text('full_name'),
+          'John Grisham',
+          fullNameController,
+        ),
+        _registerField(
+          l10n.text('phone_number'),
           '0812 3456 7890',
           phoneController,
           keyboardType: TextInputType.phone,
         ),
         _registerField(
-          'Password',
-          'Enter password',
+          l10n.text('password'),
+          l10n.text('enter_password'),
           passwordController,
           obscureText: !showPassword,
           suffixIcon: IconButton(
@@ -581,8 +975,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ),
         _registerField(
-          'Confirm Password',
-          'Enter confirm password',
+          l10n.text('confirm_password'),
+          l10n.text('enter_password'),
           confirmPasswordController,
           obscureText: !showConfirmPassword,
           suffixIcon: IconButton(
@@ -600,32 +994,41 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _buildStoreInformation() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Store Information',
+        Text(
+          l10n.text('store_information'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Provide information about your store so customers can get to know and find your store.',
+        Text(
+          l10n.text('store_information_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 24),
-        _registerField('Store Name', 'Toko ResQFood', storeNameController),
         _registerField(
-          'Description',
+          l10n.text('store_name'),
+          'Toko ResQFood',
+          storeNameController,
+        ),
+        _registerField(
+          l10n.text('description'),
           'Tell us briefly about your store...',
           descriptionController,
           maxLines: 3,
         ),
-        _registerField('Address', 'Jl. Pajajaran No. 10', addressController),
-        const _PdfLabel('Food Category'),
+        _registerField(
+          l10n.text('business_address'),
+          'Jl. Pajajaran No. 10',
+          addressController,
+        ),
+        _PdfLabel(l10n.text('food_category')),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: foodCategory.isEmpty ? null : foodCategory,
-          hint: const Text('Select food category'),
+          hint: Text(l10n.text('select_food_category')),
           items: const [
             DropdownMenuItem(
               value: 'Bakery & Pastry',
@@ -637,7 +1040,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           onChanged: (value) => setState(() => foodCategory = value ?? ''),
         ),
         const SizedBox(height: 16),
-        const _PdfLabel('Operational Hours'),
+        _PdfLabel(l10n.text('operational_hours')),
         const SizedBox(height: 8),
         TextFormField(
           readOnly: true,
@@ -664,16 +1067,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _buildPolicies() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Policies & Consent',
+        Text(
+          l10n.text('policies_consent'),
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'This Privacy Policy explains how we collect, use, store, and protect your information.',
+        Text(
+          l10n.text('policies_subtitle'),
           style: TextStyle(color: AppColors.pdfMuted),
         ),
         const SizedBox(height: 24),
