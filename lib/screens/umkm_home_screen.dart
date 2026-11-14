@@ -5,6 +5,46 @@ import '../localization/language_scope.dart';
 import 'language_selection_screen.dart';
 import '../theme/app_theme.dart';
 
+enum _DemoAccountStatus {
+  active,
+  approved,
+  pending,
+  rejected,
+  suspended,
+  invalid,
+}
+
+class _DemoAccount {
+  const _DemoAccount(this.email, this.roleKey, this.status);
+
+  final String email;
+  final String roleKey;
+  final _DemoAccountStatus status;
+}
+
+const _demoAccounts = [
+  _DemoAccount('buyer@resqfood.id', 'buyer', _DemoAccountStatus.active),
+  _DemoAccount('umkm@resqfood.id', 'umkm', _DemoAccountStatus.approved),
+  _DemoAccount(
+    'pangan@resqfood.id',
+    'food_community',
+    _DemoAccountStatus.active,
+  ),
+  _DemoAccount(
+    'limbah@resqfood.id',
+    'waste_community',
+    _DemoAccountStatus.active,
+  ),
+  _DemoAccount('pending@resqfood.id', 'pending', _DemoAccountStatus.pending),
+  _DemoAccount('rejected@resqfood.id', 'rejected', _DemoAccountStatus.rejected),
+  _DemoAccount(
+    'suspended@resqfood.id',
+    'suspended',
+    _DemoAccountStatus.suspended,
+  ),
+  _DemoAccount('invalid@resqfood.id', 'invalid', _DemoAccountStatus.invalid),
+];
+
 class UmkmLoginScreen extends StatefulWidget {
   const UmkmLoginScreen({super.key});
 
@@ -13,15 +53,55 @@ class UmkmLoginScreen extends StatefulWidget {
 }
 
 class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
-  final phoneController = TextEditingController();
+  final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
 
   @override
   void dispose() {
-    phoneController.dispose();
+    emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  void _signIn() {
+    final l10n = context.l10n;
+    final email = emailController.text.trim().toLowerCase();
+    final password = passwordController.text;
+    if (email.isEmpty || password.length < 6) {
+      _message(context, l10n.text('password_minimum_login'));
+      return;
+    }
+
+    final account = _demoAccounts
+        .where((candidate) => candidate.email == email)
+        .firstOrNull;
+    if (account == null) {
+      _message(context, l10n.text('account_not_found'));
+      return;
+    }
+
+    switch (account.status) {
+      case _DemoAccountStatus.approved:
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const UmkmHomeScreen()),
+        );
+      case _DemoAccountStatus.active:
+        _message(
+          context,
+          l10n
+              .text('role_page_unavailable')
+              .replaceFirst('{role}', l10n.text(account.roleKey)),
+        );
+      case _DemoAccountStatus.pending:
+        _message(context, l10n.text('account_pending_login'));
+      case _DemoAccountStatus.rejected:
+        _message(context, l10n.text('account_rejected_login'));
+      case _DemoAccountStatus.suspended:
+        _message(context, l10n.text('account_suspended_login'));
+      case _DemoAccountStatus.invalid:
+        _message(context, l10n.text('invalid_account_login'));
+    }
   }
 
   @override
@@ -106,12 +186,12 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
               style: TextStyle(color: AppColors.pdfMuted),
             ),
             const SizedBox(height: 32),
-            _PdfLabel(l10n.text('phone_number')),
+            _PdfLabel(l10n.text('email')),
             const SizedBox(height: 8),
             TextField(
-              controller: phoneController,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(hintText: '0812 3456 7890'),
+              controller: emailController,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(hintText: l10n.text('email_hint')),
             ),
             const SizedBox(height: 18),
             _PdfLabel(l10n.text('password')),
@@ -163,12 +243,7 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
               ],
             ),
             const SizedBox(height: 270),
-            _PdfButton(
-              label: l10n.text('login'),
-              onPressed: () => Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const UmkmHomeScreen()),
-              ),
-            ),
+            _PdfButton(label: l10n.text('login'), onPressed: _signIn),
             const SizedBox(height: 10),
             Center(
               child: TextButton(
