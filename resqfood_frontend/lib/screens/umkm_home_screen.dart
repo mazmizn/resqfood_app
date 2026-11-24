@@ -2079,8 +2079,19 @@ class _ProductionPageState extends State<_ProductionPage> {
     )),
   );
 }
+
 class _ProductionDashboard extends StatelessWidget {
-  const _ProductionDashboard({required this.onStartProduction, required this.onViewAll, required this.onProductionChanged, required this.onProductChanged, required this.products, required this.productions, required this.loading});
+  const _ProductionDashboard(
+    {
+      required this.onStartProduction, 
+      required this.onViewAll, 
+      required this.onProductionChanged, 
+      required this.onProductChanged, 
+      required this.products, 
+      required this.productions, 
+      required this.loading
+    }
+  );
 
   final VoidCallback onStartProduction;
   final VoidCallback onViewAll;
@@ -2093,15 +2104,26 @@ class _ProductionDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(15, 18, 15, 100),
       children: [
-        Text(l10n.text('monitor_production'), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500)),
+        Text(
+          l10n.text('monitor_production'), 
+          style: const TextStyle(
+            fontSize: 24, 
+            fontWeight: FontWeight.w500
+          )
+        ),
         const SizedBox(height: 18),
-        _ProductionActionButton(icon: Icons.add, label: l10n.text('start_new_production'), onPressed: onStartProduction),
+        _ProductionActionButton(
+          icon: Icons.add, 
+          label: l10n.text('start_new_production'), 
+          onPressed: onStartProduction
+        ),
         const SizedBox(height: 22),
-        if (loading) const Center(child: CircularProgressIndicator())
-        else if (productions.isEmpty) const Text('Belum ada produksi.'),
+        if (loading) Center(child: CircularProgressIndicator())
+        else if (productions.isEmpty) Text('Belum ada produksi.'),
         if (productions.isNotEmpty) SizedBox(
           height: 368,
           child: ListView.separated(
@@ -2113,16 +2135,35 @@ class _ProductionDashboard extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         Row(children: [
-          Text(l10n.text('product'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500)),
+          Text(
+            l10n.text('product'), 
+            style: const TextStyle(
+              fontSize: 20, 
+              fontWeight: FontWeight.w500
+            )
+          ),
           const Spacer(),
-          TextButton(onPressed: onViewAll, child: Text(l10n.text('add_new_product'), style: const TextStyle(color: AppColors.pdfMuted))),
+          TextButton(
+            onPressed: onViewAll, 
+            child: Text(
+              l10n.text('add_new_product'), 
+              style: const TextStyle(
+                color: AppColors.pdfMuted
+              )
+            )
+          ),
         ]),
         const SizedBox(height: 4),
         if (products.isNotEmpty) GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: products.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: .86),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, 
+            crossAxisSpacing: 10, 
+            mainAxisSpacing: 10, 
+            childAspectRatio: .86
+          ),
           itemBuilder: (_, index) => _ProductTile(product: products[index], onChanged: onProductChanged),
         ),
       ],
@@ -2130,7 +2171,14 @@ class _ProductionDashboard extends StatelessWidget {
   }
 }
 class _ProductionStatusCard extends StatelessWidget {
-  const _ProductionStatusCard({required this.production, required this.products, required this.onChanged});
+  const _ProductionStatusCard(
+    {
+      required this.production, 
+      required this.products, 
+      required this.onChanged
+    }
+  );
+
   final ProductionPlan production;
   final List<ProductionProduct> products;
   final VoidCallback onChanged;
@@ -2142,15 +2190,53 @@ class _ProductionStatusCard extends StatelessWidget {
     child: Container(
       width: 260,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(production.productName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis),
-        const SizedBox(height: 4),
-        Text('${production.quantity} pcs', style: const TextStyle(color: AppColors.pdfMuted)),
-        const Expanded(child: Center(child: Icon(Icons.bakery_dining_outlined, size: 130, color: AppColors.pdfOrange))),
-        Text('ID ${production.id}', style: const TextStyle(color: AppColors.pdfMuted, fontSize: 12)),
-        Text('${production.productionDate}  ${production.productionTime}', style: const TextStyle(fontSize: 12)),
-      ]),
+      decoration: BoxDecoration(
+        color: Colors.white, 
+        borderRadius: BorderRadius.circular(24)
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start, 
+        children: [
+          Text(
+            production.productName, 
+            style: const TextStyle(
+              fontSize: 18, 
+              fontWeight: FontWeight.w500
+            ), 
+            maxLines: 1, 
+            overflow: TextOverflow.ellipsis
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${production.quantity} pcs', 
+            style: const TextStyle(
+              color: AppColors.pdfMuted
+            )
+          ),
+          const Expanded(
+            child: Center(
+              child: Icon(
+                Icons.bakery_dining_outlined, 
+                size: 130, 
+                color: AppColors.pdfOrange
+              )
+            )
+          ),
+          Text(
+            'ID ${production.id}', 
+            style: const TextStyle(
+              color: AppColors.pdfMuted, 
+              fontSize: 12
+            )
+          ),
+          Text(
+            '${production.productionDate}  ${production.productionTime}', 
+            style: const TextStyle(
+              fontSize: 12
+            )
+          ),
+        ]
+      ),
     ),
   );
 }

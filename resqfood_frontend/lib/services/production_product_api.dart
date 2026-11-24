@@ -77,6 +77,7 @@ class ProductionProductApi {
     }
   }
 }
+
 class ProductionPlan {
   ProductionPlan({
     required this.id,
@@ -152,6 +153,7 @@ class ProductionApi {
     }
   }
 }
+
 class SurplusSale {
   SurplusSale({
     required this.id,
