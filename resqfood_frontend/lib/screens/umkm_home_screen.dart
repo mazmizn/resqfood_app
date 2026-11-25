@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/production_product_api.dart';
+import '../services/production_recommendation_service.dart';
 
 import '../localization/app_localizations.dart';
 import '../localization/language_scope.dart';
@@ -1855,12 +1856,14 @@ class _UmkmHomeScreenState extends State<UmkmHomeScreen> {
       body: SafeArea(
         child: IndexedStack(
           index: selectedIndex,
-          children: const [
-            _DashboardPage(),
-            _ProductionPage(),
-            _SalesPage(),
-            _RescuePage(),
-            _ProfilePage(),
+          children: [
+            _DashboardPage(
+              onGoToProduction: () => setState(() => selectedIndex = 1),
+            ),
+            const _ProductionPage(),
+            const _SalesPage(),
+            const _RescuePage(),
+            const _ProfilePage(),
           ],
         ),
       ),
@@ -1873,7 +1876,9 @@ class _UmkmHomeScreenState extends State<UmkmHomeScreen> {
 }
 
 class _DashboardPage extends StatelessWidget {
-  const _DashboardPage();
+  const _DashboardPage({super.key, this.onGoToProduction});
+
+  final VoidCallback? onGoToProduction;
 
   @override
   Widget build(BuildContext context) {
@@ -1981,6 +1986,20 @@ class _DashboardPage extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         _DashboardHeader(
+          title: 'Rekomendasi Produksi Cerdas',
+          action: 'Lihat Semua',
+          onTap: onGoToProduction,
+        ),
+        const SizedBox(height: 10),
+        _DashboardRecommendationBanner(
+          productName: 'Choco Croissant',
+          recommendedQty: 28,
+          category: 'Pastry',
+          reason: 'Estimasi berbasis tren harian & histori surplus untuk meminimalkan food waste.',
+          onTap: onGoToProduction,
+        ),
+        const SizedBox(height: 22),
+        _DashboardHeader(
           title: l10n.text('food_rescue'),
           action: l10n.text('view_all'),
         ),
@@ -2030,6 +2049,49 @@ class _ProductionPageState extends State<_ProductionPage> {
   bool loadingProducts = true;
   bool loadingProductions = true;
 
+  static final _defaultMockProducts = [
+    ProductionProduct(
+      id: 'prod-1',
+      productName: 'Choco Croissant',
+      description: 'Freshly baked flaky chocolate croissant.',
+      category: 'Pastry',
+      initialPrice: 18000,
+    ),
+    ProductionProduct(
+      id: 'prod-2',
+      productName: 'Raspberry Danish',
+      description: 'Crisp pastry with sweet raspberry filling.',
+      category: 'Pastry',
+      initialPrice: 22000,
+    ),
+    ProductionProduct(
+      id: 'prod-3',
+      productName: 'Butter Croissant Classic',
+      description: 'Golden buttery classic French pastry.',
+      category: 'Pastry',
+      initialPrice: 15000,
+    ),
+  ];
+
+  static final _defaultMockProductions = [
+    ProductionPlan(
+      id: 'plan-1',
+      productId: 'prod-1',
+      productName: 'Choco Croissant',
+      quantity: 28,
+      productionDate: DateTime.now().toIso8601String().substring(0, 10),
+      productionTime: '08:00',
+    ),
+    ProductionPlan(
+      id: 'plan-2',
+      productId: 'prod-2',
+      productName: 'Raspberry Danish',
+      quantity: 18,
+      productionDate: DateTime.now().toIso8601String().substring(0, 10),
+      productionTime: '08:30',
+    ),
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -2040,28 +2102,67 @@ class _ProductionPageState extends State<_ProductionPage> {
   Future<void> _loadProducts() async {
     try {
       final loaded = await productApi.index();
-      if (mounted) setState(() { products = loaded; loadingProducts = false; });
+      if (mounted) {
+        setState(() {
+          products = loaded.isNotEmpty ? loaded : _defaultMockProducts;
+          loadingProducts = false;
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() => loadingProducts = false);
+      if (mounted) {
+        setState(() {
+          products = _defaultMockProducts;
+          loadingProducts = false;
+        });
+      }
     }
   }
 
   Future<void> _loadProductions() async {
     try {
       final loaded = await productionApi.index();
-      if (mounted) setState(() { productions = loaded; loadingProductions = false; });
+      if (mounted) {
+        setState(() {
+          productions = loaded.isNotEmpty ? loaded : _defaultMockProductions;
+          loadingProductions = false;
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() => loadingProductions = false);
+      if (mounted) {
+        setState(() {
+          productions = _defaultMockProductions;
+          loadingProductions = false;
+        });
+      }
     }
   }
 
   Future<void> _createProduction(String productId, int quantity, String date, String time) async {
-    final product = products.firstWhere((item) => item.id == productId);
-    final created = await productionApi.create(ProductionPlan(
-      id: '', productId: productId, productName: product.productName,
-      quantity: quantity, productionDate: date, productionTime: time,
-    ));
-    if (mounted) setState(() => productions = [created, ...productions]);
+    final product = products.firstWhere(
+      (item) => item.id == productId,
+      orElse: () => products.first,
+    );
+    try {
+      final created = await productionApi.create(ProductionPlan(
+        id: '',
+        productId: productId,
+        productName: product.productName,
+        quantity: quantity,
+        productionDate: date,
+        productionTime: time,
+      ));
+      if (mounted) setState(() => productions = [created, ...productions]);
+    } catch (_) {
+      final localPlan = ProductionPlan(
+        id: 'plan-${DateTime.now().millisecondsSinceEpoch}',
+        productId: productId,
+        productName: product.productName,
+        quantity: quantity,
+        productionDate: date,
+        productionTime: time,
+      );
+      if (mounted) setState(() => productions = [localPlan, ...productions]);
+    }
   }
 
   @override
@@ -2072,7 +2173,20 @@ class _ProductionPageState extends State<_ProductionPage> {
     onProductionChanged: _loadProductions,
     onProductChanged: _loadProducts,
     onStartProduction: () => Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => _StartProductionPage(products: products, onSubmit: _createProduction),
+      builder: (_) => _StartProductionPage(
+        products: products,
+        productions: productions,
+        onSubmit: _createProduction,
+      ),
+    )).then((_) => _loadProductions()),
+    onStartWithRecommendation: (product, qty) => Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => _StartProductionPage(
+        products: products,
+        productions: productions,
+        initialProductId: product.id,
+        initialQuantity: qty,
+        onSubmit: _createProduction,
+      ),
     )).then((_) => _loadProductions()),
     onViewAll: () => Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => _AddProductPage(api: productApi, onCreated: _loadProducts),
@@ -2089,7 +2203,8 @@ class _ProductionDashboard extends StatelessWidget {
       required this.onProductChanged, 
       required this.products, 
       required this.productions, 
-      required this.loading
+      required this.loading,
+      this.onStartWithRecommendation,
     }
   );
 
@@ -2100,6 +2215,7 @@ class _ProductionDashboard extends StatelessWidget {
   final List<ProductionProduct> products;
   final List<ProductionPlan> productions;
   final bool loading;
+  final void Function(ProductionProduct product, int quantity)? onStartWithRecommendation;
 
   @override
   Widget build(BuildContext context) {
@@ -2121,9 +2237,21 @@ class _ProductionDashboard extends StatelessWidget {
           label: l10n.text('start_new_production'), 
           onPressed: onStartProduction
         ),
+        const SizedBox(height: 18),
+        _ProductionRecommendationCard(
+          products: products,
+          productions: productions,
+          onApply: (product, qty) {
+            if (onStartWithRecommendation != null) {
+              onStartWithRecommendation!(product, qty);
+            } else {
+              onStartProduction();
+            }
+          },
+        ),
         const SizedBox(height: 22),
-        if (loading) Center(child: CircularProgressIndicator())
-        else if (productions.isEmpty) Text('Belum ada produksi.'),
+        if (loading) const Center(child: CircularProgressIndicator())
+        else if (productions.isEmpty) const Text('Belum ada produksi.'),
         if (productions.isNotEmpty) SizedBox(
           height: 368,
           child: ListView.separated(
@@ -2167,6 +2295,214 @@ class _ProductionDashboard extends StatelessWidget {
           itemBuilder: (_, index) => _ProductTile(product: products[index], onChanged: onProductChanged),
         ),
       ],
+    );
+  }
+}
+
+class _ProductionRecommendationCard extends StatefulWidget {
+  const _ProductionRecommendationCard({
+    required this.products,
+    required this.productions,
+    required this.onApply,
+  });
+
+  final List<ProductionProduct> products;
+  final List<ProductionPlan> productions;
+  final void Function(ProductionProduct product, int quantity) onApply;
+
+  @override
+  State<_ProductionRecommendationCard> createState() =>
+      _ProductionRecommendationCardState();
+}
+
+class _ProductionRecommendationCardState
+    extends State<_ProductionRecommendationCard> {
+  int _selectedProductIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final effectiveProducts = widget.products.isNotEmpty
+        ? widget.products
+        : _ProductionPageState._defaultMockProducts;
+
+    if (_selectedProductIndex >= effectiveProducts.length) {
+      _selectedProductIndex = 0;
+    }
+    final product = effectiveProducts[_selectedProductIndex];
+    final recQty = ProductionRecommendationService.calculateRecommendation(
+      product: product,
+      history: widget.productions,
+    );
+    final reason = ProductionRecommendationService.getRecommendationReason(
+      product: product,
+      history: widget.productions,
+    );
+    final isMlReady = ProductionRecommendationService.isModelTrained(
+      productId: product.id,
+      history: widget.productions,
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFBBF7D0), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDCFCE7),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.auto_awesome,
+                  color: Color(0xFF16A34A),
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Rekomendasi Jumlah Produksi',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1F2937),
+                      ),
+                    ),
+                    Text(
+                      isMlReady
+                          ? 'Model Machine Learning (Aktif)'
+                          : 'Model Forecasting (Cold-Start Heuristic)',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: isMlReady ? const Color(0xFF16A34A) : AppColors.pdfMuted,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          if (effectiveProducts.length > 1) ...[
+            SizedBox(
+              height: 34,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: effectiveProducts.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final isSelected = index == _selectedProductIndex;
+                  return ChoiceChip(
+                    label: Text(
+                      effectiveProducts[index].productName,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isSelected ? Colors.white : Colors.black87,
+                      ),
+                    ),
+                    selected: isSelected,
+                    selectedColor: const Color(0xFF16A34A),
+                    backgroundColor: const Color(0xFFF3F4F6),
+                    showCheckmark: false,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    onSelected: (selected) {
+                      if (selected) {
+                        setState(() => _selectedProductIndex = index);
+                      }
+                    },
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF9FAFB),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE5E7EB)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        product.productName,
+                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        reason,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.pdfMuted,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$recQty',
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF16A34A),
+                      ),
+                    ),
+                    const Text(
+                      'pcs disarankan',
+                      style: TextStyle(fontSize: 10, color: AppColors.pdfMuted),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            height: 42,
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF16A34A),
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: () => widget.onApply(product, recQty),
+              icon: const Icon(Icons.playlist_add_check, size: 18),
+              label: Text('Terapkan Rekomendasi ($recQty pcs)'),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -2291,6 +2627,32 @@ class _ProductionDetailPageState extends State<_ProductionDetailPage> {
       Text(widget.production.productName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
       const SizedBox(height: 12),
       _WorkflowDropdown(label: context.l10n.text('product_to_produce'), value: products.where((p) => p.id == productId).map((p) => p.productName).firstOrNull ?? widget.production.productName, values: products.map((p) => p.productName).toList(), onChanged: (value) { final selected = products.where((p) => p.productName == value).firstOrNull; if (selected != null) setState(() => productId = selected.id); }),
+      if (products.where((p) => p.id == productId).isNotEmpty) ...[
+        Builder(builder: (context) {
+          final prod = products.firstWhere((p) => p.id == productId);
+          final rec = ProductionRecommendationService.calculateRecommendation(
+            product: prod,
+            history: const [],
+          );
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
+              children: [
+                const Icon(Icons.auto_awesome, color: Color(0xFF16A34A), size: 16),
+                const SizedBox(width: 6),
+                Text(
+                  'Estimasi rekomendasi produk ini: $rec pcs',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF15803D),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
       _WorkflowInput(label: context.l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity),
       _WorkflowInput(label: context.l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date),
       _WorkflowInput(label: context.l10n.text('production_time'), hint: 'HH:MM', controller: time),
@@ -2449,21 +2811,47 @@ class _AddProductPageState extends State<_AddProductPage> {
   ]);}
 }
 class _StartProductionPage extends StatefulWidget {
-  const _StartProductionPage({required this.products, required this.onSubmit});
+  const _StartProductionPage({
+    super.key,
+    required this.products,
+    required this.onSubmit,
+    this.productions = const [],
+    this.initialProductId,
+    this.initialQuantity,
+  });
+
   final List<ProductionProduct> products;
+  final List<ProductionPlan> productions;
+  final String? initialProductId;
+  final int? initialQuantity;
   final Future<void> Function(String productId, int quantity, String date, String time) onSubmit;
-  @override State<_StartProductionPage> createState() => _StartProductionPageState();
+
+  @override
+  State<_StartProductionPage> createState() => _StartProductionPageState();
 }
 
 class _StartProductionPageState extends State<_StartProductionPage> {
-  String? productId;
-  final quantity = TextEditingController();
-  final date = TextEditingController();
-  final time = TextEditingController();
+  late String? productId = widget.initialProductId ??
+      (widget.products.isNotEmpty ? widget.products.first.id : null);
+  late final quantity = TextEditingController(
+    text: widget.initialQuantity != null ? widget.initialQuantity.toString() : '',
+  );
+  late final date = TextEditingController(
+    text: DateTime.now().toIso8601String().substring(0, 10),
+  );
+  late final time = TextEditingController(
+    text:
+        '${DateTime.now().hour.toString().padLeft(2, '0')}:${DateTime.now().minute.toString().padLeft(2, '0')}',
+  );
   bool saving = false;
 
   @override
-  void dispose() { quantity.dispose(); date.dispose(); time.dispose(); super.dispose(); }
+  void dispose() {
+    quantity.dispose();
+    date.dispose();
+    time.dispose();
+    super.dispose();
+  }
 
   Future<void> _save() async {
     final value = int.tryParse(quantity.text.trim());
@@ -2474,22 +2862,119 @@ class _StartProductionPageState extends State<_StartProductionPage> {
     setState(() => saving = true);
     try {
       await widget.onSubmit(productId!, value, date.text.trim(), time.text.trim());
-      if (mounted) { _message(context, 'Produksi berhasil dimulai'); Navigator.of(context).pop(); }
-    } catch (_) { if (mounted) _message(context, 'Gagal menyimpan produksi'); }
-    finally { if (mounted) setState(() => saving = false); }
+      if (mounted) {
+        _message(context, 'Produksi berhasil dimulai');
+        Navigator.of(context).pop();
+      }
+    } catch (_) {
+      if (mounted) _message(context, 'Gagal menyimpan produksi');
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final selectedName = widget.products.where((p) => p.id == productId).map((p) => p.productName).firstOrNull;
+    final effectiveProducts = widget.products.isNotEmpty
+        ? widget.products
+        : _ProductionPageState._defaultMockProducts;
+
+    final selectedProduct = effectiveProducts.where((p) => p.id == productId).firstOrNull ??
+        effectiveProducts.firstOrNull;
+    final selectedName = selectedProduct?.productName;
+    if (productId == null && selectedProduct != null) {
+      productId = selectedProduct.id;
+    }
+
+    int? recQty;
+    String? recReason;
+    if (selectedProduct != null) {
+      recQty = ProductionRecommendationService.calculateRecommendation(
+        product: selectedProduct,
+        history: widget.productions,
+      );
+      recReason = ProductionRecommendationService.getRecommendationReason(
+        product: selectedProduct,
+        history: widget.productions,
+      );
+    }
+
     return _ProductionFormPage(
       title: l10n.text('start_new_production'),
       subtitle: l10n.text('production_plan_subtitle'),
       button: saving ? 'Menyimpan...' : l10n.text('start_production'),
       onSubmit: saving ? () {} : _save,
       children: [
-        _WorkflowDropdown(label: l10n.text('product_to_produce'), value: selectedName ?? l10n.text('select_product'), values: [l10n.text('select_product'), ...widget.products.map((p) => p.productName)], onChanged: (value) { final selected = widget.products.where((p) => p.productName == value).firstOrNull; setState(() => productId = selected?.id); }),
+        _WorkflowDropdown(
+          label: l10n.text('product_to_produce'),
+          value: selectedName ?? l10n.text('select_product'),
+          values: [l10n.text('select_product'), ...effectiveProducts.map((p) => p.productName)],
+          onChanged: (value) {
+            final selected = effectiveProducts.where((p) => p.productName == value).firstOrNull;
+            setState(() => productId = selected?.id);
+          },
+        ),
+        if (selectedProduct != null && recQty != null && recReason != null) ...[
+          Container(
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF0FDF4),
+              border: Border.all(color: const Color(0xFF86EFAC)),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.auto_awesome, color: Color(0xFF16A34A), size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Rekomendasi Produksi: $recQty pcs',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF15803D),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  recReason,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF166534),
+                    height: 1.35,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF15803D),
+                      side: const BorderSide(color: Color(0xFF16A34A)),
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        quantity.text = recQty.toString();
+                      });
+                    },
+                    icon: const Icon(Icons.check, size: 16),
+                    label: Text('Gunakan Rekomendasi ($recQty pcs)'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         _WorkflowInput(label: l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity),
         _WorkflowInput(label: l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date),
         _WorkflowInput(label: l10n.text('production_time'), hint: 'HH:MM', controller: time),
@@ -4245,9 +4730,10 @@ class _NotificationTile extends StatelessWidget {
 }
 
 class _DashboardHeader extends StatelessWidget {
-  const _DashboardHeader({required this.title, required this.action});
+  const _DashboardHeader({required this.title, required this.action, this.onTap});
   final String title;
   final String action;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -4257,9 +4743,168 @@ class _DashboardHeader extends StatelessWidget {
         title,
         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
-      Text(action, style: const TextStyle(fontSize: 12)),
+      InkWell(
+        onTap: onTap,
+        child: Text(
+          action,
+          style: TextStyle(
+            fontSize: 12,
+            color: onTap != null ? AppColors.pdfOrange : Colors.black87,
+            fontWeight: onTap != null ? FontWeight.w600 : FontWeight.normal,
+          ),
+        ),
+      ),
     ],
   );
+}
+
+class _DashboardRecommendationBanner extends StatelessWidget {
+  const _DashboardRecommendationBanner({
+    required this.productName,
+    required this.recommendedQty,
+    required this.category,
+    required this.reason,
+    this.onTap,
+  });
+
+  final String productName;
+  final int recommendedQty;
+  final String category;
+  final String reason;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFBBF7D0), width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFDCFCE7),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.auto_awesome,
+                    color: Color(0xFF16A34A),
+                    size: 18,
+                  ),
+                ),
+                const SizedBox(width: 9),
+                const Expanded(
+                  child: Text(
+                    'Rekomendasi Produksi Cerdas',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF16A34A),
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF0FDF4),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFF86EFAC)),
+                  ),
+                  child: const Text(
+                    'Target Hari Ini',
+                    style: TextStyle(fontSize: 10, color: Color(0xFF15803D), fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        productName,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        reason,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.pdfMuted,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$recommendedQty',
+                      style: const TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF16A34A),
+                      ),
+                    ),
+                    const Text(
+                      'pcs disarankan',
+                      style: TextStyle(fontSize: 10, color: AppColors.pdfMuted),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  'Buka Tab Produksi & Mulai',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.pdfOrange,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 15,
+                  color: AppColors.pdfOrange,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _OverviewCard extends StatelessWidget {

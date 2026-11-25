@@ -639,7 +639,7 @@ class CommunityProductDetailScreen extends StatelessWidget {
               ),
               _CommunityDetailLine(
                 label: l10n.text('unit_price'),
-                value: 'Rp 5.000 / pcs',
+                value: l10n.text('free_price'),
               ),
               Text(
                 l10n.text('community_stock_detail'),
@@ -808,7 +808,7 @@ class CommunityConfirmScreen extends StatelessWidget {
               ),
               _CommunityDetailLine(
                 label: l10n.text('unit_price'),
-                value: 'Rp 5.000 / pcs',
+                value: l10n.text('free_price'),
               ),
               _CommunityDetailLine(
                 label: l10n.text('community_pickup_location'),
