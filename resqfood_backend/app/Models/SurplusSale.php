@@ -12,6 +12,7 @@ class SurplusSale extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
+        'account_id',
         'product_id',
         'image_path',
         'surplus_quantity',

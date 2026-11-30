@@ -17,9 +17,18 @@ import 'language_selection_screen.dart';
 import '../theme/app_theme.dart';
 
 
-part 'umkm/auth_screens.dart';
+part 'umkm/authentication/login/login_screen.dart';
+part 'umkm/authentication/login/login_screen_view.dart';
+part 'umkm/authentication/login/login_language_selector.dart';
+part 'umkm/authentication/login/login_form_fields.dart';
+part 'umkm/authentication/login/login_options.dart';
+part 'umkm/authentication/login/login_actions.dart';
+part 'umkm/authentication/account_status_screens.dart';
 part 'umkm/forgot_password_screen.dart';
-part 'umkm/registration_screens.dart';
+part 'umkm/authentication/register/registration_role_selection_screen.dart';
+part 'umkm/authentication/register/register_screen.dart';
+part 'umkm/authentication/register/register_form_sections.dart';
+part 'umkm/authentication/register/register_policy_section.dart';
 part 'umkm/homepage/home_screen.dart';
 part 'umkm/homepage/dashboard_home_screen.dart';
 part 'umkm/homepage/update_sales_status_page.dart';

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class UmkmAuthApi {
-  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/umkm';
+  static const _baseUrl = 'http://127.0.0.1:8000/api/umkm';
 
   Future<Map<String, dynamic>> login({required String phone, required String password}) async {
     final response = await http.post(

@@ -12,6 +12,7 @@ class Production extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
+        'account_id',
         'product_id',
         'quantity',
         'production_date',

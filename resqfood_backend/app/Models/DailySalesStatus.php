@@ -9,7 +9,7 @@ class DailySalesStatus extends Model
 {
     protected $table = 'daily_sales_statuses';
 
-    protected $fillable = ['production_id', 'status_date', 'sold_quantity', 'remaining_quantity'];
+    protected $fillable = ['account_id', 'production_id', 'status_date', 'sold_quantity', 'remaining_quantity'];
 
     protected function casts(): array
     {

@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'umkm_account_context.dart';
+
 class DailySalesStatus {
   DailySalesStatus({
     required this.id,
@@ -29,10 +31,11 @@ class DailySalesStatus {
 }
 
 class DailySalesStatusApi {
-  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/daily-sales-statuses';
+  static const _baseUrl = 'http://127.0.0.1:8000/api/daily-sales-statuses';
 
   Future<List<DailySalesStatus>> index(String date) async {
-    final response = await http.get(Uri.parse('$_baseUrl?date=$date'));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.get(Uri.parse('$_baseUrl?date=$date&account_id=$accountId'));
     _check(response);
     return (jsonDecode(response.body) as List)
         .map((item) => DailySalesStatus.fromJson(item as Map<String, dynamic>))
@@ -46,7 +49,9 @@ class DailySalesStatusApi {
     required int remainingQuantity,
     int? id,
   }) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final body = {
+      'account_id': accountId,
       'production_id': productionId,
       'status_date': statusDate,
       'sold_quantity': soldQuantity,
@@ -54,7 +59,7 @@ class DailySalesStatusApi {
     };
     final response = id == null
         ? await http.post(Uri.parse(_baseUrl), headers: {'Content-Type': 'application/json'}, body: jsonEncode(body))
-        : await http.put(Uri.parse('$_baseUrl/$id'), headers: {'Content-Type': 'application/json'}, body: jsonEncode({'sold_quantity': soldQuantity, 'remaining_quantity': remainingQuantity}));
+        : await http.put(Uri.parse('$_baseUrl/$id'), headers: {'Content-Type': 'application/json'}, body: jsonEncode({'account_id': accountId, 'sold_quantity': soldQuantity, 'remaining_quantity': remainingQuantity}));
     _check(response);
     return DailySalesStatus.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
   }

@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'umkm_account_context.dart';
+
 class ProductionProduct {
   ProductionProduct({
     required this.id,
@@ -40,10 +42,11 @@ class ProductionProduct {
 }
 
 class ProductionProductApi {
-  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/production-products';
+  static const _baseUrl = 'http://127.0.0.1:8000/api/production-products';
 
   Future<List<ProductionProduct>> index() async {
-    final response = await http.get(Uri.parse(_baseUrl));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.get(Uri.parse('$_baseUrl?account_id=$accountId'));
     _check(response);
     return (jsonDecode(response.body) as List)
         .map((item) => ProductionProduct.fromJson(item as Map<String, dynamic>))
@@ -51,23 +54,26 @@ class ProductionProductApi {
   }
 
   Future<ProductionProduct> create(ProductionProduct product) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.post(Uri.parse(_baseUrl),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(product.toJson()));
+        body: jsonEncode({...product.toJson(), 'account_id': accountId}));
     _check(response);
     return ProductionProduct.fromJson(jsonDecode(response.body));
   }
 
   Future<ProductionProduct> update(ProductionProduct product) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.put(Uri.parse('$_baseUrl/${product.id}'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(product.toJson()));
+        body: jsonEncode({...product.toJson(), 'account_id': accountId}));
     _check(response);
     return ProductionProduct.fromJson(jsonDecode(response.body));
   }
 
   Future<void> delete(String id) async {
-    final response = await http.delete(Uri.parse('$_baseUrl/$id'));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.delete(Uri.parse('$_baseUrl/$id?account_id=$accountId'));
     _check(response);
   }
 
@@ -116,10 +122,11 @@ class ProductionPlan {
 }
 
 class ProductionApi {
-  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/productions';
+  static const _baseUrl = 'http://127.0.0.1:8000/api/productions';
 
   Future<List<ProductionPlan>> index() async {
-    final response = await http.get(Uri.parse(_baseUrl));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.get(Uri.parse('$_baseUrl?account_id=$accountId'));
     _check(response);
     return (jsonDecode(response.body) as List)
         .map((item) => ProductionPlan.fromJson(item as Map<String, dynamic>))
@@ -127,23 +134,26 @@ class ProductionApi {
   }
 
   Future<ProductionPlan> create(ProductionPlan production) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.post(Uri.parse(_baseUrl),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(production.toJson()));
+        body: jsonEncode({...production.toJson(), 'account_id': accountId}));
     _check(response);
     return ProductionPlan.fromJson(jsonDecode(response.body));
   }
 
   Future<ProductionPlan> update(ProductionPlan production) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.put(Uri.parse('$_baseUrl/${production.id}'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(production.toJson()));
+        body: jsonEncode({...production.toJson(), 'account_id': accountId}));
     _check(response);
     return ProductionPlan.fromJson(jsonDecode(response.body));
   }
 
   Future<void> delete(String id) async {
-    final response = await http.delete(Uri.parse('$_baseUrl/$id'));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.delete(Uri.parse('$_baseUrl/$id?account_id=$accountId'));
     _check(response);
   }
 
@@ -207,10 +217,11 @@ class SurplusSale {
 }
 
 class SurplusSaleApi {
-  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/surplus-sales';
+  static const _baseUrl = 'http://127.0.0.1:8000/api/surplus-sales';
 
   Future<List<SurplusSale>> index() async {
-    final response = await http.get(Uri.parse(_baseUrl));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.get(Uri.parse('$_baseUrl?account_id=$accountId'));
     _check(response);
     return (jsonDecode(response.body) as List)
         .map((item) => SurplusSale.fromJson(item as Map<String, dynamic>))
@@ -218,21 +229,24 @@ class SurplusSaleApi {
   }
 
   Future<SurplusSale> create(SurplusSale sale) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.post(Uri.parse(_baseUrl),
-        headers: {'Content-Type': 'application/json'}, body: jsonEncode(sale.toJson()));
+        headers: {'Content-Type': 'application/json'}, body: jsonEncode({...sale.toJson(), 'account_id': accountId}));
     _check(response);
     return SurplusSale.fromJson(jsonDecode(response.body));
   }
 
   Future<SurplusSale> update(SurplusSale sale) async {
+    final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.put(Uri.parse('$_baseUrl/${sale.id}'),
-        headers: {'Content-Type': 'application/json'}, body: jsonEncode(sale.toJson()));
+        headers: {'Content-Type': 'application/json'}, body: jsonEncode({...sale.toJson(), 'account_id': accountId}));
     _check(response);
     return SurplusSale.fromJson(jsonDecode(response.body));
   }
 
   Future<void> delete(String id) async {
-    final response = await http.delete(Uri.parse('$_baseUrl/$id'));
+    final accountId = await UmkmAccountContext.requireAccountId();
+    final response = await http.delete(Uri.parse('$_baseUrl/$id?account_id=$accountId'));
     _check(response);
   }
 
