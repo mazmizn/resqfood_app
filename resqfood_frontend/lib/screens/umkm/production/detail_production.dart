@@ -11,13 +11,14 @@ class _ProductionDetailPageState extends State<_ProductionDetailPage> {
   final api = ProductionApi();
   late String productId = widget.production.productId;
   late final quantity = TextEditingController(text: widget.production.quantity.toString());
+  late final productName = TextEditingController(text: widget.production.productName);
   late final date = TextEditingController(text: widget.production.productionDate);
   late final time = TextEditingController(text: widget.production.productionTime);
   List<ProductionProduct> get products => widget.products;
   bool saving = false;
 
   @override
-  void dispose() { quantity.dispose(); date.dispose(); time.dispose(); super.dispose(); }
+  void dispose() { quantity.dispose(); productName.dispose(); date.dispose(); time.dispose(); super.dispose(); }
 
   Future<void> _update() async {
     final value = int.tryParse(quantity.text.trim());
@@ -61,7 +62,8 @@ class _ProductionDetailPageState extends State<_ProductionDetailPage> {
       ),
     ),
     children: [
-      _WorkflowDropdown(label: context.l10n.text('product_to_produce'), value: products.where((p) => p.id == productId).map((p) => p.productName).firstOrNull ?? widget.production.productName, values: products.map((p) => p.productName).toList(), onChanged: saving ? (_) {} : (value) { final selected = products.where((p) => p.productName == value).firstOrNull; if (selected != null) setState(() => productId = selected.id); }, enabled: !saving),
+      Center(child: Padding(padding: const EdgeInsets.only(bottom: 16), child: _productImage(widget.production.imagePath, size: 300))),
+      _WorkflowInput(label: context.l10n.text('product_to_produce'), hint: '', controller: productName, enabled: false),
       if (products.where((p) => p.id == productId).isNotEmpty) ...[
         Builder(builder: (context) {
           final prod = products.firstWhere((p) => p.id == productId);

@@ -14,12 +14,30 @@ class _ProductionPageState extends State<_ProductionPage> {
   List<ProductionPlan> productions = [];
   bool loadingProducts = true;
   bool loadingProductions = true;
+  bool storeClosed = false;
 
   @override
   void initState() {
     super.initState();
+    StoreDayStatus.closedDate.addListener(_onStoreClosed);
     _loadProducts();
     _loadProductions();
+    _loadStoreStatus();
+  }
+
+  void _onStoreClosed() => _loadStoreStatus();
+
+  @override
+  void dispose() {
+    StoreDayStatus.closedDate.removeListener(_onStoreClosed);
+    super.dispose();
+  }
+
+  Future<void> _loadStoreStatus() async {
+    final now = DateTime.now();
+    final date = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final closed = await StoreDayStatus.isClosed(date);
+    if (mounted) setState(() => storeClosed = closed);
   }
 
   Future<void> _loadProducts() async {
@@ -88,16 +106,17 @@ class _ProductionPageState extends State<_ProductionPage> {
     products: products,
     productions: productions,
     loading: loadingProducts || loadingProductions,
+    storeClosed: storeClosed,
     onProductionChanged: _loadProductions,
     onProductChanged: _loadProducts,
-    onStartProduction: () => Navigator.of(context).push(MaterialPageRoute(
+    onStartProduction: storeClosed ? null : () => Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => _StartProductionPage(
         products: products,
         productions: productions,
         onSubmit: _createProduction,
       ),
     )).then((_) => _loadProductions()),
-    onStartWithRecommendation: (product, qty) => Navigator.of(context).push(MaterialPageRoute(
+    onStartWithRecommendation: storeClosed ? null : (product, qty) => Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => _StartProductionPage(
         products: products,
         productions: productions,

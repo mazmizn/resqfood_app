@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\DailySalesStatusController;
 use App\Http\Controllers\Api\UmkmAccountController;
 use App\Http\Controllers\Api\UmkmAuthController;
 use App\Http\Controllers\Api\UmkmPasswordResetController;
+use App\Http\Controllers\Api\StoreDayStatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::apiResource('production-products', ProductionProductController::class);
@@ -20,3 +21,5 @@ Route::post('umkm/login', [UmkmAuthController::class, 'login']);
 Route::post('umkm/password/request-otp', [UmkmPasswordResetController::class, 'requestOtp']);
 Route::post('umkm/password/verify-otp', [UmkmPasswordResetController::class, 'verifyOtp']);
 Route::post('umkm/password/reset', [UmkmPasswordResetController::class, 'resetPassword']);
+Route::get('store-day-status', [StoreDayStatusController::class, 'show']);
+Route::post('store-day-status/close', [StoreDayStatusController::class, 'close']);

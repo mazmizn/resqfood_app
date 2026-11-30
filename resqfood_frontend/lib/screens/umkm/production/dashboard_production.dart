@@ -3,7 +3,7 @@ part of '../../umkm_home_screen.dart';
 class _ProductionDashboard extends StatelessWidget {
   const _ProductionDashboard(
     {
-      required this.onStartProduction, 
+      required this.onStartProduction,
       required this.onViewAll,
       required this.onAddProduct,
       required this.onProductionChanged, 
@@ -12,10 +12,11 @@ class _ProductionDashboard extends StatelessWidget {
       required this.productions, 
       required this.loading,
       this.onStartWithRecommendation,
+      this.storeClosed = false,
     }
   );
 
-  final VoidCallback onStartProduction;
+  final VoidCallback? onStartProduction;
   final VoidCallback onViewAll;
   final VoidCallback onAddProduct;
   final VoidCallback onProductionChanged;
@@ -24,6 +25,7 @@ class _ProductionDashboard extends StatelessWidget {
   final List<ProductionPlan> productions;
   final bool loading;
   final void Function(ProductionProduct product, int quantity)? onStartWithRecommendation;
+  final bool storeClosed;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class _ProductionDashboard extends StatelessWidget {
       children: [
         _ProductionActionButton(
           icon: Icons.add, 
-          label: l10n.text('start_new_production'), 
+          label: storeClosed ? 'Toko Tutup' : l10n.text('start_new_production'),
           onPressed: onStartProduction
         ),
         const SizedBox(height: 18),

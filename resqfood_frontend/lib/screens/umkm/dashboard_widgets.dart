@@ -160,7 +160,7 @@ class _NotificationTile extends StatelessWidget {
 class _DashboardHeader extends StatelessWidget {
   const _DashboardHeader({required this.title, required this.action, this.onTap});
   final String title;
-  final String action;
+  final String? action;
   final VoidCallback? onTap;
 
   @override
@@ -171,17 +171,18 @@ class _DashboardHeader extends StatelessWidget {
         title,
         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
-      InkWell(
-        onTap: onTap,
-        child: Text(
-          action,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.black87,
-            fontWeight: onTap != null ? FontWeight.w600 : FontWeight.normal,
+      if (action != null)
+        InkWell(
+          onTap: onTap,
+          child: Text(
+            action!,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.black87,
+              fontWeight: onTap != null ? FontWeight.w600 : FontWeight.normal,
+            ),
           ),
         ),
-      ),
     ],
   );
 }
@@ -325,11 +326,7 @@ class _OverviewCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CircleAvatar(
-          radius: 16,
-          backgroundColor: color,
-          child: Icon(icon, size: 17, color: AppColors.pdfText),
-        ),
+        Icon(icon, size: 17, color: AppColors.pdfText),
         const SizedBox(height: 13),
         Text(
           value,

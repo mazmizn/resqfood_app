@@ -7,6 +7,7 @@ import '../services/production_product_api.dart';
 import '../services/production_recommendation_service.dart';
 import '../services/daily_sales_status_api.dart';
 import '../services/umkm_auth_api.dart';
+import '../services/store_day_status.dart';
 
 import '../localization/app_localizations.dart';
 import '../localization/language_scope.dart';
@@ -32,6 +33,7 @@ part 'umkm/authentication/register/register_policy_section.dart';
 part 'umkm/homepage/home_screen.dart';
 part 'umkm/homepage/dashboard_home_screen.dart';
 part 'umkm/homepage/update_sales_status_page.dart';
+part 'umkm/homepage/homepage_rescue_history_widgets.dart';
 part 'umkm/production/production_page.dart';
 part 'umkm/production/dashboard_production.dart';
 part 'umkm/production/recommendation_production.dart';

@@ -16,6 +16,7 @@ class UmkmAccountController extends Controller
             'phone' => ['required', 'string', 'max:20', 'unique:umkm_accounts,phone'],
             'password' => ['required', 'string', 'min:8'],
             'store_name' => ['required', 'string', 'max:255'],
+            'store_image_path' => ['nullable', 'string', 'max:2048'],
             'description' => ['required', 'string'],
             'address' => ['required', 'string'],
             'food_category' => ['required', 'string', 'max:100'],

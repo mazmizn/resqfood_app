@@ -28,6 +28,21 @@ extension _RegisterFormSections on _RegisterScreenState {
         Text(l10n.text('store_information_subtitle'), style: const TextStyle(color: AppColors.pdfMuted)),
         const SizedBox(height: 24),
         _registerField(l10n.text('store_name'), 'Toko ResQFood', storeNameController),
+        _PdfLabel('Foto Toko'),
+        const SizedBox(height: 8),
+        GestureDetector(
+          onTap: _pickStoreImage,
+          child: Container(
+            height: 150,
+            width: double.infinity,
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.pdfBorder)),
+            clipBehavior: Clip.antiAlias,
+            child: storeImage == null
+                ? const Center(child: Text('Unggah Foto Toko'))
+                : Image.file(File(storeImage!.path), fit: BoxFit.cover),
+          ),
+        ),
+        const SizedBox(height: 16),
         _registerField(l10n.text('description'), 'Tell us briefly about your store...', descriptionController, maxLines: 3),
         _registerField(l10n.text('business_address'), 'Jl. Pajajaran No. 10', addressController),
         _PdfLabel(l10n.text('food_category')),

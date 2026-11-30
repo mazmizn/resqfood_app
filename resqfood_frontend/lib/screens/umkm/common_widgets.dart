@@ -30,7 +30,7 @@ class _PdfLabel extends StatelessWidget {
 class _PdfButton extends StatelessWidget {
   const _PdfButton({required this.label, required this.onPressed, this.height});
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final double? height;
 
   @override

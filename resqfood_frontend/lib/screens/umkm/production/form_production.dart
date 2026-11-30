@@ -21,17 +21,15 @@ class _StartProductionPage extends StatefulWidget {
 }
 
 class _StartProductionPageState extends State<_StartProductionPage> {
-  late String? productId = widget.initialProductId ??
-      (widget.products.isNotEmpty ? widget.products.first.id : null);
+  late String? productId = widget.initialProductId;
   late final quantity = TextEditingController(
     text: widget.initialQuantity != null ? widget.initialQuantity.toString() : '',
   );
   late final date = TextEditingController(
-    text: DateTime.now().toIso8601String().substring(0, 10),
+    text: '',
   );
   late final time = TextEditingController(
-    text:
-        '${DateTime.now().hour.toString().padLeft(2, '0')}:${DateTime.now().minute.toString().padLeft(2, '0')}',
+    text: '',
   );
   bool saving = false;
 
@@ -70,12 +68,8 @@ class _StartProductionPageState extends State<_StartProductionPage> {
     final parsedQuantity = int.tryParse(quantity.text.trim());
     final formValid = productId != null && parsedQuantity != null && parsedQuantity > 0 && date.text.trim().isNotEmpty && time.text.trim().isNotEmpty;
 
-    final selectedProduct = effectiveProducts.where((p) => p.id == productId).firstOrNull ??
-        effectiveProducts.firstOrNull;
+    final selectedProduct = effectiveProducts.where((p) => p.id == productId).firstOrNull;
     final selectedName = selectedProduct?.productName;
-    if (productId == null && selectedProduct != null) {
-      productId = selectedProduct.id;
-    }
 
     int? recQty;
     String? recReason;
@@ -95,10 +89,13 @@ class _StartProductionPageState extends State<_StartProductionPage> {
       onSubmit: _save,
       enabled: !saving && formValid,
       children: [
+        if (selectedProduct != null)
+          Center(child: Padding(padding: const EdgeInsets.only(bottom: 16), child: _productImage(selectedProduct.imagePath, size: 300))),
         _WorkflowDropdown(
           label: l10n.text('product_to_produce'),
-          value: selectedName ?? l10n.text('select_product'),
-          values: [l10n.text('select_product'), ...effectiveProducts.map((p) => p.productName)],
+          value: selectedName,
+          hint: l10n.text('select_product'),
+          values: effectiveProducts.map((p) => p.productName).toList(),
           onChanged: saving ? (_) {} : (value) {
             final selected = effectiveProducts.where((p) => p.productName == value).firstOrNull;
             setState(() => productId = selected?.id);

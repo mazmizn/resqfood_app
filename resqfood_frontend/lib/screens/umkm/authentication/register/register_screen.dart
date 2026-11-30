@@ -24,6 +24,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool registering = false;
   String foodCategory = '';
   String operationalHours = '';
+  XFile? storeImage;
+
+  Future<void> _pickStoreImage() async {
+    if (registering) return;
+    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (mounted && picked != null) setState(() => storeImage = picked);
+  }
 
   @override
   void dispose() {
@@ -71,6 +78,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         address: addressController.text.trim(),
         foodCategory: foodCategory,
         operationalHours: operationalHoursController.text.trim(),
+        storeImagePath: storeImage?.path,
       );
       if (!mounted) return;
       _message(context, l10n.text('registration_success'));

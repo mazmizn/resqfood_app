@@ -89,6 +89,8 @@ class ProductionPlan {
     required this.id,
     required this.productId,
     required this.productName,
+    this.imagePath,
+    this.initialPrice = 0,
     required this.quantity,
     required this.productionDate,
     required this.productionTime,
@@ -97,6 +99,8 @@ class ProductionPlan {
   String id;
   String productId;
   String productName;
+  String? imagePath;
+  int initialPrice;
   int quantity;
   String productionDate;
   String productionTime;
@@ -107,6 +111,8 @@ class ProductionPlan {
       id: json['id'] as String,
       productId: json['product_id'] as String,
       productName: product?['product_name'] as String? ?? 'Produk',
+      imagePath: product?['image_path'] as String?,
+      initialPrice: (product?['initial_price'] as num?)?.toInt() ?? 0,
       quantity: (json['quantity'] as num).toInt(),
       productionDate: json['production_date'] as String,
       productionTime: json['production_time'].toString().substring(0, 5),

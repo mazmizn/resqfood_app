@@ -50,13 +50,6 @@ class _ProductTile extends StatelessWidget {
   );
 }
 
-String _formatRupiah(int value) {
-  return value.toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => '.',
-  );
-}
-
 class _TileImage extends StatelessWidget {
   const _TileImage({required this.path, required this.fallback});
 

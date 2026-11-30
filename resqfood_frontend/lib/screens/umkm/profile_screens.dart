@@ -669,12 +669,14 @@ class _WorkflowDropdown extends StatelessWidget {
     required this.value,
     required this.values,
     required this.onChanged,
+    this.hint,
     this.enabled = true,
   });
   final String label;
-  final String value;
+  final String? value;
   final List<String> values;
   final ValueChanged<String> onChanged;
+  final String? hint;
   final bool enabled;
 
   @override
@@ -687,6 +689,7 @@ class _WorkflowDropdown extends StatelessWidget {
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: value,
+          hint: hint == null ? null : Text(hint!),
           items: values
               .map((item) => DropdownMenuItem(value: item, child: Text(item)))
               .toList(),
@@ -705,6 +708,7 @@ class _WorkflowInput extends StatelessWidget {
     required this.label,
     required this.hint,
     this.suffix,
+    this.prefix,
     this.icon,
     this.controller,
     this.maxLines = 1,
@@ -716,6 +720,7 @@ class _WorkflowInput extends StatelessWidget {
   final String label;
   final String hint;
   final String? suffix;
+  final String? prefix;
   final IconData? icon;
   final TextEditingController? controller;
   final int maxLines;
@@ -744,6 +749,7 @@ class _WorkflowInput extends StatelessWidget {
               : null,
           decoration: InputDecoration(
             hintText: hint,
+            prefixText: prefix == null ? null : '$prefix ',
             suffixText: suffix,
             suffixIcon: icon == null ? null : Icon(icon, size: 18),
           ),

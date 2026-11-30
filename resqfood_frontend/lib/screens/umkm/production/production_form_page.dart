@@ -19,6 +19,7 @@ class _ProductionFormPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.pdfBackground,
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
           children: [

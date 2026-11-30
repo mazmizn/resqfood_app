@@ -1,8 +1,7 @@
-﻿part of '../../umkm_home_screen.dart';
+part of '../../umkm_home_screen.dart';
 
 class _DashboardPage extends StatefulWidget {
   const _DashboardPage({super.key, this.onGoToProduction});
-
   final VoidCallback? onGoToProduction;
 
   @override
@@ -15,10 +14,13 @@ class _DashboardPageState extends State<_DashboardPage> {
   String ownerName = '';
   String storeName = '';
   String? storeImage;
+  List<ProductionPlan> productions = [];
+  List<DailySalesStatus> statuses = [];
   int producedToday = 0;
   int soldToday = 0;
   int remainingToday = 0;
   bool summaryLoading = true;
+  bool storeClosed = false;
 
   @override
   void initState() {
@@ -35,19 +37,17 @@ class _DashboardPageState extends State<_DashboardPage> {
 
   Future<void> _loadSummary() async {
     try {
-      final results = await Future.wait([
-        productionApi.index(),
-        statusApi.index(today),
-      ]);
-      final productions = (results[0] as List<ProductionPlan>)
-          .where((item) => item.productionDate == today)
-          .toList();
-      final statuses = results[1] as List<DailySalesStatus>;
+      final results = await Future.wait([productionApi.index(), statusApi.index(today), StoreDayStatus.isClosed(today)]);
+      final loadedProductions = (results[0] as List<ProductionPlan>).where((item) => item.productionDate == today).toList();
+      final loadedStatuses = results[1] as List<DailySalesStatus>;
       if (!mounted) return;
       setState(() {
-        producedToday = productions.fold(0, (total, item) => total + item.quantity);
-        soldToday = statuses.fold(0, (total, item) => total + item.soldQuantity);
-        remainingToday = statuses.fold(0, (total, item) => total + item.remainingQuantity);
+        productions = loadedProductions;
+        statuses = loadedStatuses;
+        storeClosed = results[2] as bool;
+        producedToday = loadedProductions.fold(0, (total, item) => total + item.quantity);
+        soldToday = loadedStatuses.fold(0, (total, item) => total + item.soldQuantity);
+        remainingToday = loadedStatuses.fold(0, (total, item) => total + item.remainingQuantity);
         summaryLoading = false;
       });
     } catch (_) {
@@ -56,9 +56,7 @@ class _DashboardPageState extends State<_DashboardPage> {
   }
 
   Future<void> _openSalesStatus() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => _DailySalesStatusPage(statusDate: today)),
-    );
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => _DailySalesStatusPage(statusDate: today)));
     _loadSummary();
   }
 
@@ -72,11 +70,14 @@ class _DashboardPageState extends State<_DashboardPage> {
     });
   }
 
-  String get firstName {
-    final trimmed = ownerName.trim();
-    if (trimmed.isEmpty) return 'Pemilik';
-    return trimmed.split(RegExp(r'\s+')).first;
-  }
+  String get firstName => ownerName.trim().isEmpty ? 'Pemilik' : ownerName.trim().split(RegExp(r'\s+')).first;
+
+  DailySalesStatus? _statusFor(String productionId) => statuses.where((item) => item.productionId == productionId).firstOrNull;
+
+  List<ProductionPlan> get rescueProductions => productions.where((item) {
+        final status = _statusFor(item.id);
+        return storeClosed && status != null && status.remainingQuantity > 0;
+      }).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -84,131 +85,59 @@ class _DashboardPageState extends State<_DashboardPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       children: [
-        Row(
-          children: [
-            CircleAvatar(
-              radius: 21,
-              backgroundColor: Colors.white,
-              backgroundImage: storeImage != null && storeImage!.isNotEmpty
-                  ? (storeImage!.startsWith('http://') || storeImage!.startsWith('https://')
-                      ? NetworkImage(storeImage!)
-                      : FileImage(File(storeImage!)))
-                  : null,
-              child: storeImage == null || storeImage!.isEmpty
-                  ? const Icon(Icons.storefront_outlined, color: AppColors.pdfOrange, size: 24)
-                  : null,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Selamat Datang, $firstName',
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  Text(
-                    storeName.isEmpty ? 'Nama Toko' : storeName,
-                    style: TextStyle(color: AppColors.pdfMuted, fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-            _RoundIcon(
-              icon: Icons.notifications_none_rounded,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const _NotificationsPage()),
-              ),
-            ),
-          ],
-        ),
+        Row(children: [
+          CircleAvatar(
+            radius: 21,
+            backgroundColor: Colors.white,
+            backgroundImage: storeImage != null && storeImage!.isNotEmpty
+                ? (storeImage!.startsWith('http') ? NetworkImage(storeImage!) : FileImage(File(storeImage!)))
+                : null,
+            child: storeImage == null || storeImage!.isEmpty ? const Icon(Icons.storefront_outlined, color: AppColors.pdfOrange, size: 24) : null,
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Selamat Datang, $firstName', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(storeName.isEmpty ? 'Nama Toko' : storeName, style: const TextStyle(color: AppColors.pdfMuted, fontSize: 12)),
+          ])),
+          _RoundIcon(icon: Icons.notifications_none_rounded, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _NotificationsPage()))),
+        ]),
         const SizedBox(height: 24),
-        _DashboardHeader(
-          title: l10n.text('todays_overview'),
-          action: l10n.text('view_detail'),
-        ),
+        _DashboardHeader(title: l10n.text('todays_overview'), action: null),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: _OverviewCard(
-                icon: Icons.bar_chart_rounded,
-                value: summaryLoading ? '-' : '$producedToday pcs',
-                label: l10n.text('produced'),
-                color: Color(0xFFE6F0FF),
-              ),
-            ),
-            SizedBox(width: 8),
-            Expanded(
-              child: _OverviewCard(
-                icon: Icons.shopping_cart_outlined,
-                value: summaryLoading ? '-' : '$soldToday pcs',
-                label: l10n.text('sold'),
-                color: Color(0xFFE4FAF1),
-              ),
-            ),
-            SizedBox(width: 8),
-            Expanded(
-              child: _OverviewCard(
-                icon: Icons.receipt_long_outlined,
-                value: summaryLoading ? '-' : '$remainingToday pcs',
-                label: l10n.text('remaining'),
-                color: Color(0xFFFFEEE8),
-              ),
-            ),
-          ],
-        ),
+        Row(children: [
+          Expanded(child: _OverviewCard(icon: Icons.bar_chart_rounded, value: summaryLoading ? '-' : '$producedToday pcs', label: l10n.text('produced'), color: const Color(0xFFE6F0FF))),
+          const SizedBox(width: 8),
+          Expanded(child: _OverviewCard(icon: Icons.shopping_cart_outlined, value: summaryLoading ? '-' : '$soldToday pcs', label: l10n.text('sold'), color: const Color(0xFFE4FAF1))),
+          const SizedBox(width: 8),
+          Expanded(child: _OverviewCard(icon: Icons.receipt_long_outlined, value: summaryLoading ? '-' : '$remainingToday pcs', label: l10n.text('remaining'), color: const Color(0xFFFFEEE8))),
+        ]),
         const SizedBox(height: 12),
-        _ProductionActionButton(
-          icon: Icons.edit_note_outlined,
-          label: 'Perbarui Status Penjualan',
-          onPressed: _openSalesStatus,
-        ),
-        const SizedBox(height: 20),
-        _DashboardHeader(
-          title: 'Rekomendasi Produksi',
-          action: 'Lihat Semua',
-            onTap: widget.onGoToProduction,
-        ),
-        const SizedBox(height: 10),
-        _DashboardRecommendationBanner(
-          productName: 'Choco Croissant',
-          recommendedQty: 28,
-          category: 'Pastry',
-          reason: 'Estimasi berbasis tren harian & histori surplus untuk meminimalkan food waste.',
-          onTap: widget.onGoToProduction,
-        ),
+        _ProductionActionButton(label: 'Perbarui Status Penjualan', onPressed: _openSalesStatus),
         const SizedBox(height: 22),
-        _DashboardHeader(
-          title: l10n.text('food_rescue'),
-          action: l10n.text('view_all'),
-        ),
+        _DashboardHeader(title: l10n.text('food_rescue'), action: 'Lihat Semua', onTap: rescueProductions.isEmpty ? null : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _HomepageAllRescuePage(productions: rescueProductions, statuses: statuses)))),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: _FoodCard(
-                title: 'Choco Croissant',
-                quantity: '5 pcs',
-                time: '${l10n.text('made_at')} 9:00',
-                color: const Color(0xFFF4D2B0),
-                icon: Icons.bakery_dining,
-                onTap: () => _message(context, 'Choco Croissant dipilih'),
-              ),
+        if (rescueProductions.isEmpty)
+          const Text('Belum ada produk tersisa setelah toko ditutup.', style: TextStyle(color: AppColors.pdfMuted))
+        else
+          SizedBox(
+            height: 285,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: rescueProductions.take(4).length,
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (_, index) {
+                final production = rescueProductions[index];
+                return _RescueProductTile(production: production, status: _statusFor(production.id)!, onRescue: () => _message(context, 'Produk siap diselamatkan'));
+              },
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _FoodCard(
-                title: 'Raspberry Danish',
-                quantity: '2 pcs',
-                time: '${l10n.text('made_at')} 9:00',
-                color: const Color(0xFFFFD3C4),
-                icon: Icons.cookie_outlined,
-                onTap: () => _message(context, 'Raspberry Danish dipilih'),
-              ),
-            ),
-          ],
-        ),
+          ),
+        const SizedBox(height: 22),
+        _DashboardHeader(title: 'Riwayat Produksi', action: storeClosed ? 'Lihat Semua' : null, onTap: storeClosed ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _HomepageAllHistoryPage(productions: productions, statuses: statuses))) : null),
+        const SizedBox(height: 10),
+        if (storeClosed)
+          ...productions.take(3).map((production) => Padding(padding: const EdgeInsets.only(bottom: 10), child: _ProductionHistoryTile(production: production, status: _statusFor(production.id))))
+        else
+          const SizedBox(height: 8),
       ],
     );
   }

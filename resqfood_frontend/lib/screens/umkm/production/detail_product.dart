@@ -46,7 +46,7 @@ class _ProductDetailPageState extends State<_ProductDetailPage> {
         _WorkflowInput(label: l10n.text('product_name'), hint: 'Nama produk', controller: name, enabled: !saving, onChanged: (_) => setState(() {})),
         _WorkflowInput(label: l10n.text('description'), hint: 'Deskripsi produk', maxLines: 3, controller: description, enabled: !saving, onChanged: (_) => setState(() {})),
         _WorkflowDropdown(label: l10n.text('category'), value: category, values: [l10n.text('pastry'), l10n.text('cake'), l10n.text('bread')], onChanged: (value) => setState(() => category = value), enabled: !saving),
-        _WorkflowInput(label: l10n.text('regular_price'), hint: '0', suffix: 'Rp', controller: price, enabled: !saving, onChanged: (_) => setState(() {})),
+        _WorkflowInput(label: l10n.text('regular_price'), hint: '0', prefix: 'Rp', controller: price, enabled: !saving, onChanged: (_) => setState(() {})),
       ],
     );
   }
