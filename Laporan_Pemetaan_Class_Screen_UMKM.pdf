@@ -1,0 +1,3613 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R] /Count 26 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 2773 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 16 Tf
+0 -4 Td
+(LAPORAN PEMETAAN CLASS SCREEN UMKM) Tj
+0 14 Td
+/F1 9 Tf
+(ResQFood - Dokumentasi class buatan sendiri, fields, methods, dan fungsi masing-masing.) Tj
+0 14 Td
+/F1 9 Tf
+(Catatan: SizedBox, Align, Icon, Column, Container, Text, Scaffold, TextField, dan widget) Tj
+0 14 Td
+/F1 9 Tf
+(bawaan Flutter tidak dicantumkan sebagai class aplikasi.) Tj
+0 14 Td
+/F1 13 Tf
+0 -2 Td
+(SCREEN LOGIN) Tj
+0 14 Td
+/F1 11 Tf
+(_LoginActions) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_actions.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian LoginActions.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final _UmkmLoginScreenState state) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: referensi state parent agar widget dapat membaca dan mengubah state.) Tj
+0 14 Td
+/F1 9 Tf
+(- final AppLocalizations l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _LoginActions\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _LoginActions.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Column\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Column.) Tj
+0 14 Td
+/F1 11 Tf
+(_LoginFields) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_form_fields.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian LoginFields.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final _UmkmLoginScreenState state) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: referensi state parent agar widget dapat membaca dan mengubah state.) Tj
+0 14 Td
+/F1 9 Tf
+(- final AppLocalizations l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool keyboardOpen) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status keyboardOpen yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _LoginFields\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _LoginFields.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Column\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Column.) Tj
+0 14 Td
+/F1 11 Tf
+(_LoginLanguageSelector) Tj
+0 14 Td
+/F1 9 Tf
+(File:) Tj
+0 14 Td
+/F1 9 Tf
+(resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_language_selector.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian LoginLanguageSelector.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2493 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- final AppLocalizations l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _LoginLanguageSelector\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _LoginLanguageSelector.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Align\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Align.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Icon\(Icons.language_outlined, size: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Icon.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 2\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Icon\(Icons.keyboard_arrow_down, size: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Icon.) Tj
+0 14 Td
+/F1 11 Tf
+(_LoginOptions) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_options.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian LoginOptions.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final _UmkmLoginScreenState state) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: referensi state parent agar widget dapat membaca dan mengubah state.) Tj
+0 14 Td
+/F1 9 Tf
+(- final AppLocalizations l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _LoginOptions\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _LoginOptions.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Row\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Row.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(UmkmLoginScreen) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Widget entry point untuk halaman login pemilik UMKM.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2743 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- UmkmLoginScreen\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses UmkmLoginScreen.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _UmkmLoginScreenState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_UmkmLoginScreenState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\login\\login_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: State utama yang mengelola input, validasi, proses login, dan penyimpanan sesi) Tj
+0 14 Td
+/F1 9 Tf
+(akun.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- bool rememberMe = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status rememberMe yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool submitting = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status submitting yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool _loginPasswordVisible = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status _loginPasswordVisible yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String? loginError) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status loginError yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String? phoneError) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status phoneError yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String? passwordError) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status passwordError yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final password = passwordController.text) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status password yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final account = loginResponse['data'] is Map) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status account yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final accountId = account['id']) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status accountId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final storeImage =) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- initState\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menjalankan inisialisasi ketika state dibuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- _restoreRememberedPhone\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _restoreRememberedPhone.) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _signIn\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi kredensial dan menjalankan proses login.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\) => buildLoginScreen\(this, context\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 13 Tf
+0 -2 Td
+(SCREEN REGISTER) Tj
+0 14 Td
+/F1 11 Tf
+(RegisterScreen) Tj
+0 14 Td
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2723 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\register\\register_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Widget entry point untuk form registrasi pemilik UMKM.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- RegisterScreen\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses RegisterScreen.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _RegisterScreenState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_RegisterScreenState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\authentication\\register\\register_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: State yang mengelola tiga langkah registrasi, validasi, foto toko, dan) Tj
+0 14 Td
+/F1 9 Tf
+(pengiriman data.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- int step = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status step yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool showPassword = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status showPassword yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool showConfirmPassword = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status showConfirmPassword yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool agreedToPolicies = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status agreedToPolicies yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool registering = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status registering yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String foodCategory = '') Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status foodCategory yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String operationalHours = '') Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status operationalHours yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- XFile? storeImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _pickStoreImage\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _pickStoreImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _continue\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _continue.) Tj
+0 14 Td
+/F1 9 Tf
+(- UmkmAuthApi\(\).register\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses UmkmAuthApi.) Tj
+0 14 Td
+/F1 9 Tf
+(- _showLogin\(\) => Navigator.of\(context\).pop\(\);\)) Tj
+0 14 Td
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2572 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: menangani proses _showLogin.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 22\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(RegistrationRoleSelectionScreen) Tj
+0 14 Td
+/F1 9 Tf
+(File:) Tj
+0 14 Td
+/F1 9 Tf
+(resqfood_frontend\\lib\\screens\\umkm\\authentication\\register\\registration_role_selection_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Halaman pemilihan jenis pengguna sebelum masuk ke registrasi UMKM.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- RegistrationRoleSelectionScreen\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses RegistrationRoleSelectionScreen.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 20\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 13 Tf
+0 -2 Td
+(SCREEN PRODUCTION) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionStatusCard) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\card_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionStatusCard.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionPlan production) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onChanged yang dipakai oleh class.) Tj
+0 14 Td
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2771 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionStatusCard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionStatusCard.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- InkWell\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses InkWell.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionDashboard) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\dashboard_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionDashboard.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback? onStartProduction) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onStartProduction yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onViewAll) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onViewAll yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onAddProduct) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onAddProduct yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onProductionChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onProductionChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onProductChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onProductChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionPlan> productions) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool loading) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang dimuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool storeClosed) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeClosed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionDashboard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionDashboard.) Tj
+0 14 Td
+/F1 9 Tf
+(- Function\(ProductionProduct product, int quantity\)? onStartWithRecommendation;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Function.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionBlankPage\(onCreate: onAddProduct\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionBlankPage.) Tj
+0 14 Td
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2470 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- ListView\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses ListView.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 20\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Spacer\(\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Spacer.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Wrap\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Wrap.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductListPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\dashboard_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductListPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductListPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductListPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- Center\(child: Text\('Belum ada produk'\)\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Center.) Tj
+0 14 Td
+/F1 9 Tf
+(- Wrap\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Wrap.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductDetailPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\detail_product.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductDetailPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionProduct product) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status product yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductDetailPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductDetailPage.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductDetailPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\detail_product.dart) Tj
+0 14 Td
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 2745 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductDetailPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- late String category=widget.product.category) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status category yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- XFile? selectedImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving=false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _pickImage\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _pickImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _update\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu memperbarui data.) Tj
+0 14 Td
+/F1 9 Tf
+(- _delete\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menghapus data setelah konfirmasi pengguna.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionDetailPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\detail_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionDetailPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionPlan production) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionDetailPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionDetailPage.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionDetailPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\detail_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionDetailPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- late String productId = widget.production.productId) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionProduct> get products => widget.products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2497 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- bool saving = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _update\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu memperbarui data.) Tj
+0 14 Td
+/F1 9 Tf
+(- _delete\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menghapus data setelah konfirmasi pengguna.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- Padding\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Padding.) Tj
+0 14 Td
+/F1 9 Tf
+(- Icon\(Icons.auto_awesome, color: Color\(0xFF16A34A\), size: 16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Icon.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_AddProductPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\form_add_product.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian AddProductPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionProductApi api) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status api yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _AddProductPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _AddProductPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- Function\(\) onCreated;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Function.) Tj
+0 14 Td
+/F1 11 Tf
+(_AddProductPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\form_add_product.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian AddProductPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- String category='') Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status category yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- XFile? selectedImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving=false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _pickImage\(\) async\)) Tj
+0 14 Td
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2882 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: menangani proses _pickImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _save\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu menyimpan data.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height:16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_StartProductionPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\form_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian StartProductionPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionPlan> productions) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final String? initialProductId) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status initialProductId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final int? initialQuantity) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status initialQuantity yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _StartProductionPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _StartProductionPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- Function\(String productId, int quantity, String date, String time\) onSubmit;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Function.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _StartProductionPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_StartProductionPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\form_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian StartProductionPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- late String? productId = widget.initialProductId) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 9 Tf
+(- final effectiveProducts = widget.products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status effectiveProducts yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final selectedName = selectedProduct?.productName) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedName yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- int? recQty) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status recQty yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String? recReason) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status recReason yang dipakai oleh class.) Tj
+0 14 Td
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 2512 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _save\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu menyimpan data.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- Icon\(Icons.auto_awesome, color: Color\(0xFF16A34A\), size: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Icon.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductTile) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\product_tile.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductTile.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionProduct product) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status product yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback? onChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductTile\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductTile.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\) => InkWell\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 11 Tf
+(_TileImage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\product_tile.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian TileImage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final String? path) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status path yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final Widget fallback) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status fallback yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final imagePath = path!) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status imagePath yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _TileImage\(\)) Tj
+0 14 Td
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2653 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: menangani proses _TileImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: double.infinity, height: 130, child: image\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionActionButton) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\product_tile.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionActionButton.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final String label) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status label yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback? onPressed) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onPressed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final IconData? icon) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status icon yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionActionButton\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionActionButton.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionFormPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\production_form_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionFormPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final String button) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status button yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onSubmit) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onSubmit yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<Widget> children) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status children yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final Widget? headerAction) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status headerAction yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool enabled) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status enabled yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 2606 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Text\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Text.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 24\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_SlashPainter) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\production_form_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian SlashPainter.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- paint\(Canvas canvas, Size size\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses paint.) Tj
+0 14 Td
+/F1 9 Tf
+(- shouldRepaint\(covariant CustomPainter oldDelegate\) => false;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses shouldRepaint.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\production_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Entry point menu produksi.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionPage\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _ProductionPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\production_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: State halaman produksi yang memuat data produk dan record produksi.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionProduct> products = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionPlan> productions = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool loadingProducts = true) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status loadingProducts yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool loadingProductions = true) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status loadingProductions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool storeClosed = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeClosed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 2840 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- initState\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menjalankan inisialisasi ketika state dibuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- _onStoreClosed\(\) => _loadStoreStatus\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _onStoreClosed.) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _loadStoreStatus\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _loadStoreStatus.) Tj
+0 14 Td
+/F1 9 Tf
+(- _loadProducts\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _loadProducts.) Tj
+0 14 Td
+/F1 9 Tf
+(- _loadProductions\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _loadProductions.) Tj
+0 14 Td
+/F1 9 Tf
+(- _createProduction\(String productId, int quantity, String date, String time\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _createProduction.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\) => _ProductionDashboard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionRecommendationCard) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\recommendation_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian) Tj
+0 14 Td
+/F1 9 Tf
+(ProductionRecommendationCard.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionPlan> productions) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionRecommendationCard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionRecommendationCard.) Tj
+0 14 Td
+/F1 9 Tf
+(- Function\(ProductionProduct product, int quantity\) onApply;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Function.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) =>\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionRecommendationCardState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\production\\recommendation_production.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian) Tj
+0 14 Td
+/F1 9 Tf
+(ProductionRecommendationCardState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- int _selectedProductIndex = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status _selectedProductIndex yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final effectiveProducts = widget.products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status effectiveProducts yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final product = effectiveProducts[_selectedProductIndex]) Tj
+0 14 Td
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 2490 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: data atau status product yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final isSelected = index == _selectedProductIndex) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status isSelected yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Container\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Container.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Text\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Text.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 14\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- ChoiceChip\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses ChoiceChip.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 12\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 4\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 12\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 13 Tf
+0 -2 Td
+(SCREEN SALES) Tj
+0 14 Td
+/F1 11 Tf
+(_CreateSalePage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\create_sale_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian CreateSalePage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final SurplusSaleApi api) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status api yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _CreateSalePage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _CreateSalePage.) Tj
+0 14 Td
+/F1 9 Tf
+(- Function\(\) onCreated;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Function.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _CreateSalePageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_CreateSalePageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\create_sale_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian CreateSalePageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 2588 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- String? productId) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- XFile? selectedImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _pickImage\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _pickImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _save\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu menyimpan data.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_SaleDetailPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sale_detail_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian SaleDetailPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final SurplusSale sale) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status sale yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _SaleDetailPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _SaleDetailPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _SaleDetailPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_SaleDetailPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sale_detail_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian SaleDetailPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- late String productId = widget.sale.productId) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productId yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- XFile? selectedImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 2455 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+/F1 9 Tf
+(- _pickImage\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _pickImage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _update\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu memperbarui data.) Tj
+0 14 Td
+/F1 9 Tf
+(- _delete\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menghapus data setelah konfirmasi pengguna.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_SalesDashboard) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sales_dashboard_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian SalesDashboard.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<SurplusSale> sales) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar penjualan surplus.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool loading) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang dimuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onCreate) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onCreate yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _SalesDashboard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _SalesDashboard.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- ListView\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses ListView.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 22\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_SaleTile) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sales_dashboard_screen.dart) Tj
+0 14 Td
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 2460 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian SaleTile.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final SurplusSale sale) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status sale yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionProduct> products) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback onChanged) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onChanged yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final imagePath = sale.imagePath ?? product?.imagePath) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status imagePath yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _SaleTile\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _SaleTile.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- InkWell\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses InkWell.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 4\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_SalesPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sales_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Entry point menu penjualan.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _SalesPage\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _SalesPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _SalesPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_SalesPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\sales\\sales_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: State menu penjualan yang memuat produk dan penjualan surplus.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- List<SurplusSale> sales = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar penjualan surplus.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionProduct> products = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: daftar produk yang tersedia.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool loading = true) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang dimuat.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- initState\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menjalankan inisialisasi ketika state dibuat.) Tj
+0 14 Td
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 2696 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- _load\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: mengambil dan memuat data dari API.) Tj
+0 14 Td
+/F1 9 Tf
+(- _openCreateSale\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _openCreateSale.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\) => _SalesDashboard\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 13 Tf
+0 -2 Td
+(SCREEN HOMEPAGE) Tj
+0 14 Td
+/F1 11 Tf
+(_DashboardPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\dashboard_home_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Entry point homepage UMKM.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback? onGoToProduction) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onGoToProduction yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _DashboardPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _DashboardPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _DashboardPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_DashboardPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\dashboard_home_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: State homepage yang memuat ringkasan, status penjualan, rescue, dan riwayat) Tj
+0 14 Td
+/F1 9 Tf
+(produksi.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- String ownerName = '') Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status ownerName yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String storeName = '') Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeName yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String? storeImage) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeImage yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionPlan> productions = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<DailySalesStatus> statuses = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statuses yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- int producedToday = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status producedToday yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- int soldToday = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status soldToday yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- int remainingToday = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status remainingToday yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool summaryLoading = true) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status summaryLoading yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool storeClosed = false) Tj
+0 14 Td
+ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 2638 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: data atau status storeClosed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- String get today {) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status { yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final loadedStatuses = results[1] as List<DailySalesStatus>) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status loadedStatuses yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final l10n = context.l10n) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: objek lokalisasi untuk mengambil teks sesuai bahasa aktif.) Tj
+0 14 Td
+/F1 9 Tf
+(- final production = rescueProductions[index]) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- initState\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menjalankan inisialisasi ketika state dibuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- twoDigits\(int value\) => value.toString\(\).padLeft\(2, '0'\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses twoDigits.) Tj
+0 14 Td
+/F1 9 Tf
+(- _loadSummary\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _loadSummary.) Tj
+0 14 Td
+/F1 9 Tf
+(- _openSalesStatus\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _openSalesStatus.) Tj
+0 14 Td
+/F1 9 Tf
+(- _loadAccount\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _loadAccount.) Tj
+0 14 Td
+/F1 9 Tf
+(- _statusFor\(String productionId\) => statuses.where\(\(item\) => item.productionId ==) Tj
+0 14 Td
+/F1 9 Tf
+(productionId\).firstOrNull;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _statusFor.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- ListView\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses ListView.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 24\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 12\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 22\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Text\('Belum ada produk tersisa setelah toko ditutup.', style: TextStyle\(color:) Tj
+0 14 Td
+/F1 9 Tf
+(AppColors.pdfMuted\)\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Text.) Tj
+0 14 Td
+ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 2709 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- _RescueProductTile\(production: production, status: _statusFor\(production.id\)!,) Tj
+0 14 Td
+/F1 9 Tf
+(onRescue: \(\) => _message\(context, 'Produk siap diselamatkan'\)\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _RescueProductTile.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(UmkmHomeScreen) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\home_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian UmkmHomeScreen.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- Tidak memiliki field khusus.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- UmkmHomeScreen\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses UmkmHomeScreen.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _UmkmHomeScreenState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_UmkmHomeScreenState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\home_screen.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian UmkmHomeScreenState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- int selectedIndex = 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status selectedIndex yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final tabs = const ['Home', 'Production', 'Sales', 'Rescue', 'Profile']) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status tabs yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionPage\(\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _SalesPage\(\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _SalesPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _RescuePage\(\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _RescuePage.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProfilePage\(\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProfilePage.) Tj
+0 14 Td
+/F1 11 Tf
+(_RescueProductTile) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\homepage_rescue_history_widgets.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian RescueProductTile.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionPlan production) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 2624 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- final DailySalesStatus status) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status status yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final VoidCallback? onRescue) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status onRescue yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _RescueProductTile\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _RescueProductTile.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Container\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Container.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 5\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 4\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_ProductionHistoryTile) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\homepage_rescue_history_widgets.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian ProductionHistoryTile.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionPlan production) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final DailySalesStatus? status) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status status yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final sold = status?.soldQuantity ?? 0) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status sold yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final remaining = status?.remainingQuantity ?? production.quantity) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status remaining yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final loss = remaining * production.initialPrice) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status loss yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionHistoryTile\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionHistoryTile.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Container\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Container.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 10\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 8\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 2742 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- SizedBox\(height: 5\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 22\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 11 Tf
+(_HomepageAllHistoryPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\homepage_rescue_history_widgets.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian HomepageAllHistoryPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionPlan> productions) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<DailySalesStatus> statuses) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statuses yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _HomepageAllHistoryPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _HomepageAllHistoryPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- statusFor\(String id\) => statuses.where\(\(item\) => item.productionId ==) Tj
+0 14 Td
+/F1 9 Tf
+(id\).firstOrNull;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses statusFor.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 11 Tf
+(_HomepageAllRescuePage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\homepage_rescue_history_widgets.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian HomepageAllRescuePage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<ProductionPlan> productions) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final List<DailySalesStatus> statuses) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statuses yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _HomepageAllRescuePage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _HomepageAllRescuePage.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- statusFor\(String id\) => statuses.where\(\(item\) => item.productionId ==) Tj
+0 14 Td
+/F1 9 Tf
+(id\).firstOrNull;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses statusFor.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 11 Tf
+(_DailySalesStatusPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\update_sales_status_page.dart) Tj
+0 14 Td
+ET
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 2665 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian DailySalesStatusPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final String statusDate) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statusDate yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _DailySalesStatusPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _DailySalesStatusPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _DailySalesStatusPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_DailySalesStatusPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\update_sales_status_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian DailySalesStatusPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- List<ProductionPlan> productions = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status productions yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- List<DailySalesStatus> statuses = []) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statuses yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool loading = true) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang dimuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool storeClosed = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeClosed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final production = productions[index]) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- initState\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menjalankan inisialisasi ketika state dibuat.) Tj
+0 14 Td
+/F1 9 Tf
+(- _load\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: mengambil dan memuat data dari API.) Tj
+0 14 Td
+/F1 9 Tf
+(- _statusFor\(String id\) => statuses.where\(\(item\) => item.productionId ==) Tj
+0 14 Td
+/F1 9 Tf
+(id\).firstOrNull;\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _statusFor.) Tj
+0 14 Td
+/F1 9 Tf
+(- _openProduction\(ProductionPlan production\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _openProduction.) Tj
+0 14 Td
+/F1 9 Tf
+(- _closeStore\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _closeStore.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- Scaffold\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Scaffold.) Tj
+0 14 Td
+/F1 9 Tf
+(- InkWell\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses InkWell.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(width: 12\),\)) Tj
+0 14 Td
+ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 51 0 R >>
+endobj
+53 0 obj
+<< /Length 2843 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 3\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- Icon\(Icons.chevron_right\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses Icon.) Tj
+0 14 Td
+/F1 11 Tf
+(_DailySalesStatusFormPage) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\update_sales_status_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian DailySalesStatusFormPage.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- final ProductionPlan production) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status production yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final String statusDate) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status statusDate yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final DailySalesStatus? existingStatus) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status existingStatus yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final DailySalesStatusApi api) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status api yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final bool storeClosed) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status storeClosed yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- _DailySalesStatusFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _DailySalesStatusFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- createState\(\) => _DailySalesStatusFormPageState\(\);\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses createState.) Tj
+0 14 Td
+/F1 11 Tf
+(_DailySalesStatusFormPageState) Tj
+0 14 Td
+/F1 9 Tf
+(File: resqfood_frontend\\lib\\screens\\umkm\\homepage\\update_sales_status_page.dart) Tj
+0 14 Td
+/F1 9 Tf
+(Fungsi: Class pendukung untuk membangun atau mengelola bagian) Tj
+0 14 Td
+/F1 9 Tf
+(DailySalesStatusFormPageState.) Tj
+0 14 Td
+/F1 10 Tf
+(FIELDS / VARIABEL) Tj
+0 14 Td
+/F1 9 Tf
+(- bool saving = false) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: status apakah data sedang disimpan.) Tj
+0 14 Td
+/F1 9 Tf
+(- int get remainingQuantity => widget.production.quantity - soldQuantity) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status remainingQuantity yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- bool get formValid => soldQuantity >= 0 && soldQuantity <= widget.production.quantity) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status formValid yang dipakai oleh class.) Tj
+0 14 Td
+/F1 9 Tf
+(- final disabled = saving || widget.storeClosed) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: data atau status disabled yang dipakai oleh class.) Tj
+0 14 Td
+/F1 10 Tf
+(METHODS) Tj
+0 14 Td
+/F1 9 Tf
+(- dispose\(\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membersihkan controller atau resource.) Tj
+0 14 Td
+ET
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 53 0 R >>
+endobj
+55 0 obj
+<< /Length 806 >>
+stream
+BT
+/F1 10 Tf
+42 790 Td
+14 TL
+/F1 9 Tf
+(- _save\(\) async\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: memvalidasi lalu menyimpan data.) Tj
+0 14 Td
+/F1 9 Tf
+(- build\(BuildContext context\)\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: membangun tampilan widget.) Tj
+0 14 Td
+/F1 9 Tf
+(- _ProductionFormPage\(\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses _ProductionFormPage.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 16\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 18\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 6\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+/F1 9 Tf
+(- SizedBox\(height: 20\),\)) Tj
+0 14 Td
+/F1 9 Tf
+(Kegunaan: menangani proses SizedBox.) Tj
+0 14 Td
+ET
+endstream
+endobj
+56 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 55 0 R >>
+endobj
+xref
+0 57
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000290 00000 n 
+0000000360 00000 n 
+0000000428 00000 n 
+0000003253 00000 n 
+0000003389 00000 n 
+0000005934 00000 n 
+0000006070 00000 n 
+0000008865 00000 n 
+0000009002 00000 n 
+0000011778 00000 n 
+0000011916 00000 n 
+0000014541 00000 n 
+0000014679 00000 n 
+0000017503 00000 n 
+0000017641 00000 n 
+0000020164 00000 n 
+0000020302 00000 n 
+0000023100 00000 n 
+0000023238 00000 n 
+0000025788 00000 n 
+0000025926 00000 n 
+0000028861 00000 n 
+0000028999 00000 n 
+0000031564 00000 n 
+0000031702 00000 n 
+0000034408 00000 n 
+0000034546 00000 n 
+0000037205 00000 n 
+0000037343 00000 n 
+0000040236 00000 n 
+0000040374 00000 n 
+0000042917 00000 n 
+0000043055 00000 n 
+0000045696 00000 n 
+0000045834 00000 n 
+0000048342 00000 n 
+0000048480 00000 n 
+0000050993 00000 n 
+0000051131 00000 n 
+0000053880 00000 n 
+0000054018 00000 n 
+0000056709 00000 n 
+0000056847 00000 n 
+0000059609 00000 n 
+0000059747 00000 n 
+0000062424 00000 n 
+0000062562 00000 n 
+0000065357 00000 n 
+0000065495 00000 n 
+0000068213 00000 n 
+0000068351 00000 n 
+0000071247 00000 n 
+0000071385 00000 n 
+0000072243 00000 n 
+trailer
+<< /Size 57 /Root 1 0 R >>
+startxref
+72381
+%%EOF
