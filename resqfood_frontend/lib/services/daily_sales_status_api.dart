@@ -29,7 +29,7 @@ class DailySalesStatus {
 }
 
 class DailySalesStatusApi {
-  static const _baseUrl = 'http://127.0.0.1:8000/api/daily-sales-statuses';
+  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/daily-sales-statuses';
 
   Future<List<DailySalesStatus>> index(String date) async {
     final response = await http.get(Uri.parse('$_baseUrl?date=$date'));
