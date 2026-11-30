@@ -21,34 +21,32 @@ class _ProductDetailPageState extends State<_ProductDetailPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final parsedPrice = int.tryParse(price.text.replaceAll('.', '').replaceAll(',', '').trim());
+    final hasImage = selectedImage != null || (widget.product.imagePath?.trim().isNotEmpty ?? false);
+    final formValid = hasImage && name.text.trim().isNotEmpty && description.text.trim().isNotEmpty && parsedPrice != null && parsedPrice >= 0;
     return _ProductionFormPage(
-      button: saving ? 'Menyimpan...' : 'Simpan Perubahan',
-      onSubmit: saving ? () {} : _update,
+      button: saving ? 'Memproses...' : formValid ? 'Simpan Perubahan' : 'Silakan Lengkapi Form',
+      onSubmit: _update,
+      enabled: !saving && formValid,
+      headerAction: Container(
+        decoration: BoxDecoration(
+          color: Colors.red,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: IconButton(
+          padding: EdgeInsets.zero,
+          visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+          onPressed: saving ? null : _delete,
+          icon: const Icon(Icons.delete_outline, color: Colors.white, size: 20),
+        ),
+      ),
       children: [
-        _PdfLabel(l10n.text('product_image')),
-        const SizedBox(height: 8),
-        Container(
-          height: 100,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
-          child: Center(
-            child: FilledButton.icon(
-              onPressed: _pickImage,
-              icon: const Icon(Icons.file_upload_outlined, size: 18),
-              label: Text(selectedImage?.name ?? l10n.text('upload_image')),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.pdfText, shape: const StadiumBorder()),
-            ),
-          ),
-        ),
+        _PhotoPickerBox(height: 300, selectedPath: selectedImage?.path, existingPath: widget.product.imagePath, onTap: _pickImage, enabled: !saving),
         const SizedBox(height: 16),
-        _WorkflowInput(label: l10n.text('product_name'), hint: 'Nama produk', controller: name),
-        _WorkflowInput(label: l10n.text('description'), hint: 'Deskripsi produk', maxLines: 3, controller: description),
-        _WorkflowDropdown(label: l10n.text('category'), value: category, values: [l10n.text('pastry'), l10n.text('cake'), l10n.text('bread')], onChanged: (value) => setState(() => category = value)),
-        _WorkflowInput(label: l10n.text('regular_price'), hint: '0', suffix: 'Rp', controller: price),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(onPressed: saving ? null : _delete, icon: const Icon(Icons.delete_outline), label: const Text('Hapus Produk')),
-        ),
+        _WorkflowInput(label: l10n.text('product_name'), hint: 'Nama produk', controller: name, enabled: !saving, onChanged: (_) => setState(() {})),
+        _WorkflowInput(label: l10n.text('description'), hint: 'Deskripsi produk', maxLines: 3, controller: description, enabled: !saving, onChanged: (_) => setState(() {})),
+        _WorkflowDropdown(label: l10n.text('category'), value: category, values: [l10n.text('pastry'), l10n.text('cake'), l10n.text('bread')], onChanged: (value) => setState(() => category = value), enabled: !saving),
+        _WorkflowInput(label: l10n.text('regular_price'), hint: '0', suffix: 'Rp', controller: price, enabled: !saving, onChanged: (_) => setState(() {})),
       ],
     );
   }

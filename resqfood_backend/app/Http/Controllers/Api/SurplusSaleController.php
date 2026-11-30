@@ -69,10 +69,9 @@ class SurplusSaleController extends Controller
 
     private function ensureDiscount(int $salePrice, int $normalPrice): void
     {
-        $minimum = (int) ceil($normalPrice * 0.85);
-        $maximum = (int) floor($normalPrice * 0.90);
-        if ($salePrice < $minimum || $salePrice > $maximum) {
-            abort(422, "Harga jual harus diskon 10-15% dari harga normal (Rp{$minimum}-Rp{$maximum}).");
+        $expectedPrice = (int) round($normalPrice * 0.90);
+        if ($salePrice !== $expectedPrice) {
+            abort(422, "Harga jual harus diskon tepat 10% dari harga normal (Rp{$expectedPrice}).");
         }
     }
 

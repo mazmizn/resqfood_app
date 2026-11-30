@@ -96,8 +96,25 @@ class _UmkmLoginScreenState extends State<UmkmLoginScreen> {
 
     setState(() => submitting = true);
     try {
-      await UmkmAuthApi().login(phone: phone, password: password);
+      final loginResponse = await UmkmAuthApi().login(phone: phone, password: password);
+      final account = loginResponse['data'] is Map
+          ? Map<String, dynamic>.from(loginResponse['data'] as Map)
+          : <String, dynamic>{};
       final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(
+        'resqfood.account_full_name',
+        (account['full_name'] as String?)?.trim() ?? '',
+      );
+      await preferences.setString(
+        'resqfood.account_store_name',
+        (account['store_name'] as String?)?.trim() ?? '',
+      );
+      final storeImage = (account['store_image_path'] ?? account['store_image']) as String?;
+      if (storeImage != null && storeImage.trim().isNotEmpty) {
+        await preferences.setString('resqfood.account_store_image', storeImage.trim());
+      } else {
+        await preferences.remove('resqfood.account_store_image');
+      }
       if (rememberMe) {
         await preferences.setString('resqfood.remembered_phone', phone);
       } else {

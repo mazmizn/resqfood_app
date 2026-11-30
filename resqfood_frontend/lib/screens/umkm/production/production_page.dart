@@ -107,6 +107,9 @@ class _ProductionPageState extends State<_ProductionPage> {
       ),
     )).then((_) => _loadProductions()),
     onViewAll: () => Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => _ProductListPage(products: products, onChanged: _loadProducts),
+    )),
+    onAddProduct: () => Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => _AddProductPage(api: productApi, onCreated: _loadProducts),
     )),
   );

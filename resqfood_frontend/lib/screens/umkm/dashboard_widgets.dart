@@ -177,7 +177,7 @@ class _DashboardHeader extends StatelessWidget {
           action,
           style: TextStyle(
             fontSize: 12,
-            color: onTap != null ? AppColors.pdfOrange : Colors.black87,
+            color: Colors.black87,
             fontWeight: onTap != null ? FontWeight.w600 : FontWeight.normal,
           ),
         ),
@@ -240,26 +240,14 @@ class _DashboardRecommendationBanner extends StatelessWidget {
                 const SizedBox(width: 9),
                 const Expanded(
                   child: Text(
-                    'Rekomendasi Produksi Cerdas',
+                    'Target Produksi Hari Ini',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF16A34A),
                     ),
                   ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF0FDF4),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF86EFAC)),
-                  ),
-                  child: const Text(
-                    'Target Hari Ini',
-                    style: TextStyle(fontSize: 10, color: Color(0xFF15803D), fontWeight: FontWeight.w600),
-                  ),
-                ),
+                )
               ],
             ),
             const SizedBox(height: 12),
@@ -307,27 +295,7 @@ class _DashboardRecommendationBanner extends StatelessWidget {
                   ],
                 ),
               ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  'Buka Tab Produksi & Mulai',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.pdfOrange,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 15,
-                  color: AppColors.pdfOrange,
-                ),
-              ],
-            ),
+            )
           ],
         ),
       ),

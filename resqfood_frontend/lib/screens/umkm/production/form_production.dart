@@ -67,6 +67,8 @@ class _StartProductionPageState extends State<_StartProductionPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final effectiveProducts = widget.products;
+    final parsedQuantity = int.tryParse(quantity.text.trim());
+    final formValid = productId != null && parsedQuantity != null && parsedQuantity > 0 && date.text.trim().isNotEmpty && time.text.trim().isNotEmpty;
 
     final selectedProduct = effectiveProducts.where((p) => p.id == productId).firstOrNull ??
         effectiveProducts.firstOrNull;
@@ -89,14 +91,15 @@ class _StartProductionPageState extends State<_StartProductionPage> {
     }
 
     return _ProductionFormPage(
-      button: saving ? 'Menyimpan...' : l10n.text('start_production'),
-      onSubmit: saving ? () {} : _save,
+      button: saving ? 'Memproses...' : formValid ? l10n.text('start_production') : 'Silakan Lengkapi Form',
+      onSubmit: _save,
+      enabled: !saving && formValid,
       children: [
         _WorkflowDropdown(
           label: l10n.text('product_to_produce'),
           value: selectedName ?? l10n.text('select_product'),
           values: [l10n.text('select_product'), ...effectiveProducts.map((p) => p.productName)],
-          onChanged: (value) {
+          onChanged: saving ? (_) {} : (value) {
             final selected = effectiveProducts.where((p) => p.productName == value).firstOrNull;
             setState(() => productId = selected?.id);
           },
@@ -148,7 +151,7 @@ class _StartProductionPageState extends State<_StartProductionPage> {
                       backgroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
-                    onPressed: () {
+                    onPressed: saving ? null : () {
                       setState(() {
                         quantity.text = recQty.toString();
                       });
@@ -161,9 +164,9 @@ class _StartProductionPageState extends State<_StartProductionPage> {
             ),
           ),
         ],
-        _WorkflowInput(label: l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity),
-        _WorkflowInput(label: l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date),
-        _WorkflowInput(label: l10n.text('production_time'), hint: 'HH:MM', controller: time),
+        _WorkflowInput(label: l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity, enabled: !saving, onChanged: (_) => setState(() {})),
+        _WorkflowInput(label: l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date, enabled: !saving, readOnly: true, onTap: () => _pickDate(context, date, onPicked: () => setState(() {}))),
+        _WorkflowInput(label: l10n.text('production_time'), hint: 'HH:MM', controller: time, enabled: !saving, readOnly: true, onTap: () => _pickTime(context, time, onPicked: () => setState(() {}))),
       ],
     );
   }

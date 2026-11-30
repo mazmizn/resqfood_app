@@ -14,7 +14,9 @@ class _ProductionStatusCard extends StatelessWidget {
   final VoidCallback onChanged;
 
   @override
-  Widget build(BuildContext context) => InkWell(
+  Widget build(BuildContext context) {
+    final product = products.where((item) => item.id == production.productId).firstOrNull;
+    return InkWell(
     borderRadius: BorderRadius.circular(24),
     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _ProductionDetailPage(production: production, products: products))).then((_) => onChanged()),
     child: Container(
@@ -22,7 +24,7 @@ class _ProductionStatusCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         color: Colors.white, 
-        borderRadius: BorderRadius.circular(24)
+        borderRadius: BorderRadius.circular(10)
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, 
@@ -36,37 +38,38 @@ class _ProductionStatusCard extends StatelessWidget {
             maxLines: 1, 
             overflow: TextOverflow.ellipsis
           ),
-          const SizedBox(height: 4),
-          Text(
-            '${production.quantity} pcs', 
-            style: const TextStyle(
-              color: AppColors.pdfMuted
+          const SizedBox(height: 10),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: _TileImage(
+                path: product?.imagePath,
+                fallback: const Center(child: Icon(Icons.bakery_dining_outlined, size: 130, color: AppColors.pdfOrange)),
+              ),
             )
           ),
-          const Expanded(
-            child: Center(
-              child: Icon(
-                Icons.bakery_dining_outlined, 
-                size: 130, 
-                color: AppColors.pdfOrange
-              )
-            )
-          ),
-          Text(
-            'ID ${production.id}', 
-            style: const TextStyle(
-              color: AppColors.pdfMuted, 
-              fontSize: 12
-            )
-          ),
-          Text(
-            '${production.productionDate}  ${production.productionTime}', 
-            style: const TextStyle(
-              fontSize: 12
-            )
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                '${production.productionDate}  ${production.productionTime}', 
+                style: const TextStyle(
+                  fontSize: 12
+                )
+              ),
+              Text(
+                '${production.quantity} pcs', 
+                style: const TextStyle(
+                  color: AppColors.pdfMuted
+                )
+              ),
+            ],
           ),
         ]
       ),
     ),
-  );
+    );
+  }
 }

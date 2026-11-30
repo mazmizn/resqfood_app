@@ -41,13 +41,27 @@ class _ProductionDetailPageState extends State<_ProductionDetailPage> {
   }
 
   @override
-  Widget build(BuildContext context) => _ProductionFormPage(
-    button: saving ? 'Menyimpan...' : 'Simpan Perubahan',
-    onSubmit: saving ? () {} : _update,
+  Widget build(BuildContext context) {
+    final parsedQuantity = int.tryParse(quantity.text.trim());
+    final formValid = productId.isNotEmpty && parsedQuantity != null && parsedQuantity > 0 && date.text.trim().isNotEmpty && time.text.trim().isNotEmpty;
+    return _ProductionFormPage(
+    button: saving ? 'Memproses...' : formValid ? 'Simpan Perubahan' : 'Silakan Lengkapi Form',
+    onSubmit: _update,
+    enabled: !saving && formValid,
+    headerAction: Container(
+      decoration: BoxDecoration(
+        color: Colors.red,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: IconButton(
+        padding: EdgeInsets.zero,
+        visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+        onPressed: saving ? null : _delete,
+        icon: const Icon(Icons.delete_outline, color: Colors.white, size: 20),
+      ),
+    ),
     children: [
-      Text(widget.production.productName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
-      const SizedBox(height: 12),
-      _WorkflowDropdown(label: context.l10n.text('product_to_produce'), value: products.where((p) => p.id == productId).map((p) => p.productName).firstOrNull ?? widget.production.productName, values: products.map((p) => p.productName).toList(), onChanged: (value) { final selected = products.where((p) => p.productName == value).firstOrNull; if (selected != null) setState(() => productId = selected.id); }),
+      _WorkflowDropdown(label: context.l10n.text('product_to_produce'), value: products.where((p) => p.id == productId).map((p) => p.productName).firstOrNull ?? widget.production.productName, values: products.map((p) => p.productName).toList(), onChanged: saving ? (_) {} : (value) { final selected = products.where((p) => p.productName == value).firstOrNull; if (selected != null) setState(() => productId = selected.id); }, enabled: !saving),
       if (products.where((p) => p.id == productId).isNotEmpty) ...[
         Builder(builder: (context) {
           final prod = products.firstWhere((p) => p.id == productId);
@@ -74,11 +88,10 @@ class _ProductionDetailPageState extends State<_ProductionDetailPage> {
           );
         }),
       ],
-      _WorkflowInput(label: context.l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity),
-      _WorkflowInput(label: context.l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date),
-      _WorkflowInput(label: context.l10n.text('production_time'), hint: 'HH:MM', controller: time),
-      const SizedBox(height: 8),
-      SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: saving ? null : _delete, icon: const Icon(Icons.delete_outline), label: const Text('Hapus Produksi'))),
+      _WorkflowInput(label: context.l10n.text('production_quantity'), hint: '0', suffix: 'pcs', controller: quantity, enabled: !saving, onChanged: (_) => setState(() {})),
+      _WorkflowInput(label: context.l10n.text('production_date'), hint: 'YYYY-MM-DD', controller: date, enabled: !saving, readOnly: true, onTap: () => _pickDate(context, date, onPicked: () => setState(() {}))),
+      _WorkflowInput(label: context.l10n.text('production_time'), hint: 'HH:MM', controller: time, enabled: !saving, readOnly: true, onTap: () => _pickTime(context, time, onPicked: () => setState(() {}))),
     ],
   );
+  }
 }

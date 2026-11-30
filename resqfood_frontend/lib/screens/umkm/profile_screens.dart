@@ -669,11 +669,13 @@ class _WorkflowDropdown extends StatelessWidget {
     required this.value,
     required this.values,
     required this.onChanged,
+    this.enabled = true,
   });
   final String label;
   final String value;
   final List<String> values;
   final ValueChanged<String> onChanged;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -688,9 +690,9 @@ class _WorkflowDropdown extends StatelessWidget {
           items: values
               .map((item) => DropdownMenuItem(value: item, child: Text(item)))
               .toList(),
-          onChanged: (item) {
+          onChanged: enabled ? (item) {
             if (item != null) onChanged(item);
-          },
+          } : null,
           icon: const Icon(Icons.keyboard_arrow_down, size: 20),
         ),
       ],
@@ -706,6 +708,10 @@ class _WorkflowInput extends StatelessWidget {
     this.icon,
     this.controller,
     this.maxLines = 1,
+    this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
+    this.onChanged,
   });
   final String label;
   final String hint;
@@ -713,6 +719,10 @@ class _WorkflowInput extends StatelessWidget {
   final IconData? icon;
   final TextEditingController? controller;
   final int maxLines;
+  final bool enabled;
+  final bool readOnly;
+  final VoidCallback? onTap;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -724,6 +734,10 @@ class _WorkflowInput extends StatelessWidget {
         const SizedBox(height: 8),
         TextField(
           controller: controller,
+          enabled: enabled,
+          readOnly: readOnly,
+          onTap: onTap,
+          onChanged: onChanged,
           maxLines: maxLines,
           keyboardType: label.contains('Quantity')
               ? TextInputType.number

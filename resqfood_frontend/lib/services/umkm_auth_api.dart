@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 class UmkmAuthApi {
   static const _baseUrl = 'http://127.0.0.1:8000/api/umkm';
 
-  Future<void> login({required String phone, required String password}) async {
+  Future<Map<String, dynamic>> login({required String phone, required String password}) async {
     final response = await http.post(
       Uri.parse('$_baseUrl/login'),
       headers: {'Content-Type': 'application/json'},
@@ -15,6 +15,8 @@ class UmkmAuthApi {
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception('Login gagal');
     }
+    if (response.body.isEmpty) return {};
+    return jsonDecode(response.body) as Map<String, dynamic>;
   }
 
   Future<void> register({
