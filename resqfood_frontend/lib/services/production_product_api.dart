@@ -42,7 +42,7 @@ class ProductionProduct {
 }
 
 class ProductionProductApi {
-  static const _baseUrl = 'http://127.0.0.1:8000/api/production-products';
+  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/production-products';
 
   Future<List<ProductionProduct>> index() async {
     final accountId = await UmkmAccountContext.requireAccountId();
@@ -128,7 +128,7 @@ class ProductionPlan {
 }
 
 class ProductionApi {
-  static const _baseUrl = 'http://127.0.0.1:8000/api/productions';
+  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/productions';
 
   Future<List<ProductionPlan>> index() async {
     final accountId = await UmkmAccountContext.requireAccountId();
@@ -223,7 +223,7 @@ class SurplusSale {
 }
 
 class SurplusSaleApi {
-  static const _baseUrl = 'http://127.0.0.1:8000/api/surplus-sales';
+  static const _baseUrl = 'https://resqfoodapp-production.up.railway.app/api/surplus-sales';
 
   Future<List<SurplusSale>> index() async {
     final accountId = await UmkmAccountContext.requireAccountId();

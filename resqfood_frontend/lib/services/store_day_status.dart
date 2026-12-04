@@ -11,7 +11,7 @@ class StoreDayStatus {
   static Future<bool> isClosed(String date) async {
     final accountId = await UmkmAccountContext.requireAccountId();
     try {
-      final response = await http.get(Uri.parse('http://127.0.0.1:8000/api/store-day-status?account_id=$accountId&date=$date'));
+      final response = await http.get(Uri.parse('https://resqfoodapp-production.up.railway.app/api/store-day-status?account_id=$accountId&date=$date'));
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final closed = (jsonDecode(response.body) as Map<String, dynamic>)['closed'] == true;
         final preferences = await SharedPreferences.getInstance();
@@ -26,7 +26,7 @@ class StoreDayStatus {
   static Future<void> close(String date) async {
     final accountId = await UmkmAccountContext.requireAccountId();
     final response = await http.post(
-      Uri.parse('http://127.0.0.1:8000/api/store-day-status/close'),
+      Uri.parse('https://resqfoodapp-production.up.railway.app/api/store-day-status/close'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({'account_id': accountId, 'date': date}),
     );
